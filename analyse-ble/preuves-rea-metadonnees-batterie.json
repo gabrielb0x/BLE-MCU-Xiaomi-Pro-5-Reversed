@@ -1,0 +1,278 @@
+[
+  {
+    "evidence_id": "ev_ec251aa740d29f6e9570736f36d375cc107f8ec03fb70a33d02ae6469b6576b4",
+    "subject": {
+      "name": "app-decoded.bin",
+      "digest": {
+        "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
+      },
+      "local_path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+      "format": "unknown",
+      "architecture": null
+    },
+    "provider": {
+      "id": "rizin",
+      "name": "Rizin",
+      "version": null
+    },
+    "analysis_profile": null,
+    "predicate_type": "rea.reverse-engineering.command-observation",
+    "operation": "execute_rizin_command",
+    "parameters": {
+      "path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+      "command": "pd 28 @ 0x81ba80; pd 13 @ 0x81c05a; pxw 4 @ 0x81c3b0; psz @ 0x81be30",
+      "asm_arch": "arm",
+      "asm_bits": 16,
+      "asm_cpu": "cortexm",
+      "base_address": "0x0080E000",
+      "command_timeout_ms": 14000,
+      "max_output_bytes": 7000,
+      "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+      "command_arguments": [
+        "-N",
+        "-q",
+        "-e",
+        "scr.color=0",
+        "-a",
+        "arm",
+        "-b",
+        "16",
+        "-e",
+        "asm.cpu=cortexm",
+        "-n",
+        "-m",
+        "0x0080E000",
+        "-c",
+        "pd 28 @ 0x81ba80; pd 13 @ 0x81c05a; pxw 4 @ 0x81c3b0; psz @ 0x81be30",
+        "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+      ]
+    },
+    "raw_result": {
+      "stdout": "            0x0081ba80      push  {r4, r5, r6, r7, lr}\r\n            0x0081ba82      sub   sp, 0x24\r\n            0x0081ba84      mov   r5, r2\r\n            0x0081ba86      mov   r4, r1\r\n            0x0081ba88      movs  r3, 0\r\n            0x0081ba8a      mov   r6, sp\r\n        ,=< 0x0081ba8c      b     0x81baa4\r\n       .--> 0x0081ba8e      ldrb  r1, [r0, r3]\r\n       :|   0x0081ba90      lsrs  r2, r1, 4\r\n       :|   0x0081ba92      strb.w r2, [r6, r3, lsl 1]\r\n       :|   0x0081ba96      add.w r2, r6, r3, lsl 1\r\n       :|   0x0081ba9a      and   r1, r1, 0xf\r\n       :|   0x0081ba9e      adds  r3, r3, 1\r\n       :|   0x0081baa0      strb  r1, [r2, 1]\r\n       :|   0x0081baa2      uxtb  r3, r3\r\n       :`-> 0x0081baa4      cmp   r3, r4\r\n       `==< 0x0081baa6      blo   0x81ba8e\r\n            0x0081baa8      movs  r7, 0\r\n        ,=< 0x0081baaa      b     0x81baba\r\n       .--> 0x0081baac      ldrb  r2, [r6, r7]\r\n       :|   0x0081baae      adds  r0, r5, r7\r\n       :|   0x0081bab0      adr   r1, 0x37c                            ; \"%x\"\r\n       :|                                                              ; 0x81be30\r\n       :|   0x0081bab2      bl    0x828bd4\r\n       :|   0x0081bab6      adds  r7, r7, 1\r\n       :|   0x0081bab8      uxtb  r7, r7\r\n       :`-> 0x0081baba      cmp.w r7, r4, lsl 1\r\n       `==< 0x0081babe      blo   0x81baac\r\n            0x0081bac0      add   sp, 0x24\r\n            0x0081c05a      ldr   r0, [0x0081c3b0]                     ; [0x81c3b0:4]=0x20ad0e\r\n            0x0081c05c      movs  r1, 0xa\r\n            0x0081c05e      mov   r2, sp\r\n            0x0081c060      adds  r0, 0xe8\r\n        ,=< 0x0081c062      b     0x81c06c\r\n        |   0x0081c064      ldr   r0, [0x0081c3b0]                     ; [0x81c3b0:4]=0x20ad0e\r\n        |   0x0081c066      mov   r2, sp\r\n        |   0x0081c068      movs  r1, 8\r\n        |   0x0081c06a      adds  r0, 0xf2\r\n        `-> 0x0081c06c      bl    0x81ba80\r\n            0x0081c070      mov   r0, sp\r\n            0x0081c072      bl    0x82fe38\r\n            0x0081c076      str   r0, [r4, 8]\r\n0x0081c3b0  0x0020ad0e                                   .. .\r\n",
+      "stderr": "ERROR: Command 'psz' does not exist.\r\nERROR: Displaying the help of command 'ps'.\r\n\r\nERROR: Usage: ps[?]   # Print string at the current offset.\r\n| ps[j] <encoding>=settings <delimiter>=null # Print the string at the current offset in the block.\r\n| ps+[j]                     # Print libc++ std::string (same-endian, ascii, zero-terminated)\r\n| psb[q]                     # Print all the strings in current block\r\n| psc[?]                     # Generate a C/C++ string\r\n| psi[?]                     # Print the first string in the current block\r\n| psp[j] <bits>=8            # Print the pascal string at the current offset\r\n| pss[?]                     # Print string at the current offset in screen (wrap width)\r\n| psu[j]                     # Print buffer as a utf8 string (alias for 'ps utf8 null').\r\n| psm[j]                     # Print buffer as a utf16be string (alias for 'ps utf16be null').\r\n| psM[j]                     # Print buffer as a utf32be string (alias for 'ps utf32be null').\r\n| psn[j]                     # Print string with escaped new lines\r\n| psw[j]                     # Print buffer as a utf16le string (alias for 'ps utf16le null').\r\n| psW[j]                     # Print buffer as a utf32le string (alias for 'ps utf32le null').\r\n\r\nDetailed help for ps <encoding>=settings <delimiter>=null is provided by ps??.\r\n",
+      "exit_code": 0,
+      "signal": null,
+      "output_budget_bytes": 7000,
+      "output_budget_source": "request",
+      "output_truncated": false,
+      "completion_status": "complete",
+      "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+      "artifact_changed": false
+    },
+    "normalized_result": {
+      "stdout": "            0x0081ba80      push  {r4, r5, r6, r7, lr}\r\n            0x0081ba82      sub   sp, 0x24\r\n            0x0081ba84      mov   r5, r2\r\n            0x0081ba86      mov   r4, r1\r\n            0x0081ba88      movs  r3, 0\r\n            0x0081ba8a      mov   r6, sp\r\n        ,=< 0x0081ba8c      b     0x81baa4\r\n       .--> 0x0081ba8e      ldrb  r1, [r0, r3]\r\n       :|   0x0081ba90      lsrs  r2, r1, 4\r\n       :|   0x0081ba92      strb.w r2, [r6, r3, lsl 1]\r\n       :|   0x0081ba96      add.w r2, r6, r3, lsl 1\r\n       :|   0x0081ba9a      and   r1, r1, 0xf\r\n       :|   0x0081ba9e      adds  r3, r3, 1\r\n       :|   0x0081baa0      strb  r1, [r2, 1]\r\n       :|   0x0081baa2      uxtb  r3, r3\r\n       :`-> 0x0081baa4      cmp   r3, r4\r\n       `==< 0x0081baa6      blo   0x81ba8e\r\n            0x0081baa8      movs  r7, 0\r\n        ,=< 0x0081baaa      b     0x81baba\r\n       .--> 0x0081baac      ldrb  r2, [r6, r7]\r\n       :|   0x0081baae      adds  r0, r5, r7\r\n       :|   0x0081bab0      adr   r1, 0x37c                            ; \"%x\"\r\n       :|                                                              ; 0x81be30\r\n       :|   0x0081bab2      bl    0x828bd4\r\n       :|   0x0081bab6      adds  r7, r7, 1\r\n       :|   0x0081bab8      uxtb  r7, r7\r\n       :`-> 0x0081baba      cmp.w r7, r4, lsl 1\r\n       `==< 0x0081babe      blo   0x81baac\r\n            0x0081bac0      add   sp, 0x24\r\n            0x0081c05a      ldr   r0, [0x0081c3b0]                     ; [0x81c3b0:4]=0x20ad0e\r\n            0x0081c05c      movs  r1, 0xa\r\n            0x0081c05e      mov   r2, sp\r\n            0x0081c060      adds  r0, 0xe8\r\n        ,=< 0x0081c062      b     0x81c06c\r\n        |   0x0081c064      ldr   r0, [0x0081c3b0]                     ; [0x81c3b0:4]=0x20ad0e\r\n        |   0x0081c066      mov   r2, sp\r\n        |   0x0081c068      movs  r1, 8\r\n        |   0x0081c06a      adds  r0, 0xf2\r\n        `-> 0x0081c06c      bl    0x81ba80\r\n            0x0081c070      mov   r0, sp\r\n            0x0081c072      bl    0x82fe38\r\n            0x0081c076      str   r0, [r4, 8]\r\n0x0081c3b0  0x0020ad0e                                   .. .\r\n",
+      "stderr": "ERROR: Command 'psz' does not exist.\r\nERROR: Displaying the help of command 'ps'.\r\n\r\nERROR: Usage: ps[?]   # Print string at the current offset.\r\n| ps[j] <encoding>=settings <delimiter>=null # Print the string at the current offset in the block.\r\n| ps+[j]                     # Print libc++ std::string (same-endian, ascii, zero-terminated)\r\n| psb[q]                     # Print all the strings in current block\r\n| psc[?]                     # Generate a C/C++ string\r\n| psi[?]                     # Print the first string in the current block\r\n| psp[j] <bits>=8            # Print the pascal string at the current offset\r\n| pss[?]                     # Print string at the current offset in screen (wrap width)\r\n| psu[j]                     # Print buffer as a utf8 string (alias for 'ps utf8 null').\r\n| psm[j]                     # Print buffer as a utf16be string (alias for 'ps utf16be null').\r\n| psM[j]                     # Print buffer as a utf32be string (alias for 'ps utf32be null').\r\n| psn[j]                     # Print string with escaped new lines\r\n| psw[j]                     # Print buffer as a utf16le string (alias for 'ps utf16le null').\r\n| psW[j]                     # Print buffer as a utf32le string (alias for 'ps utf32le null').\r\n\r\nDetailed help for ps <encoding>=settings <delimiter>=null is provided by ps??.\r\n",
+      "exit_code": 0,
+      "signal": null,
+      "output_budget_bytes": 7000,
+      "output_budget_source": "request",
+      "output_truncated": false,
+      "completion_status": "complete",
+      "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+      "artifact_changed": false
+    },
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "environment": null,
+    "limitations": [
+      "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+      "A non-zero process exit is preserved as an observed command result.",
+      "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+      "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+      "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+      "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+    ],
+    "relationship_coverage": null,
+    "locations": [
+      {
+        "kind": "artifact-path",
+        "path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+      }
+    ],
+    "evidence_links": []
+  },
+  {
+    "evidence_id": "ev_332d8c6f6188efbea46e429ac0f8a6b9a6b5abff0a8f2f2491f837b634d9e8e3",
+    "subject": {
+      "name": "app-decoded.bin",
+      "digest": {
+        "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
+      },
+      "local_path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+      "format": "unknown",
+      "architecture": null
+    },
+    "provider": {
+      "id": "rizin",
+      "name": "Rizin",
+      "version": null
+    },
+    "analysis_profile": null,
+    "predicate_type": "rea.reverse-engineering.command-observation",
+    "operation": "execute_rizin_command",
+    "parameters": {
+      "path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+      "command": "pd 6 @ 0x811e7e; pd 8 @ 0x811eb2; pd 15 @ 0x82730e",
+      "asm_arch": "arm",
+      "asm_bits": 16,
+      "asm_cpu": "cortexm",
+      "base_address": "0x0080E000",
+      "command_timeout_ms": 14000,
+      "max_output_bytes": 7000,
+      "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+      "command_arguments": [
+        "-N",
+        "-q",
+        "-e",
+        "scr.color=0",
+        "-a",
+        "arm",
+        "-b",
+        "16",
+        "-e",
+        "asm.cpu=cortexm",
+        "-n",
+        "-m",
+        "0x0080E000",
+        "-c",
+        "pd 6 @ 0x811e7e; pd 8 @ 0x811eb2; pd 15 @ 0x82730e",
+        "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+      ]
+    },
+    "raw_result": {
+      "stdout": "            0x00811e7e      ldr   r1, [0x00812250]                     ; [0x812250:4]=0x20869f\r\n            0x00811e80      add.w r0, r4, 0x100\r\n            0x00811e84      ldr   r2, [r1, 3]!\r\n            0x00811e88      str   r2, [r0, 0x67]!\r\n            0x00811e8c      ldr   r1, [r1, 4]\r\n            0x00811e8e      str   r1, [r0, 4]\r\n            0x00811eb2      ldr   r1, [0x00812250]                     ; [0x812250:4]=0x20869f\r\n            0x00811eb4      ldr   r0, [0x00812254]                     ; [0x812254:4]=0x208300\r\n            0x00811eb6      ldr   r2, [r1, 3]!\r\n            0x00811eba      str   r2, [r0, 0x5d]!\r\n            0x00811ebe      ldr   r2, [r1, 4]\r\n            0x00811ec0      str   r2, [r0, 4]\r\n            0x00811ec2      ldrh  r1, [r1, 8]\r\n            0x00811ec4      strh  r1, [r0, 8]\r\n            0x0082730e      ldr   r6, [0x00827648]                     ; [0x827648:4]=0x20834e\r\n            0x00827310      ldr   r0, [0x00827644]                     ; [0x827644:4]=0x20acac\r\n            0x00827312      subs  r6, 0x46\r\n            0x00827314      add.w r1, r0, 0x100\r\n            0x00827318      ldr.w r2, [r6, 0x55]\r\n            0x0082731c      str.w r2, [r0, 0x14a]\r\n            0x00827320      ldr.w r2, [r6, 0x59]\r\n            0x00827324      str.w r2, [r0, 0x14e]\r\n            0x00827328      ldrh.w r2, [r6, 0x5d]\r\n            0x0082732c      strh.w r2, [r0, 0x152]\r\n            0x00827330      ldr.w r0, [r6, 0x5f]\r\n            0x00827334      str   r0, [r1, 0x54]\r\n            0x00827336      ldr   r5, [0x00827678]                     ; [0x827678:4]=0x20826c\r\n            0x00827338      ldr.w r0, [r6, 0x63]\r\n            0x0082733c      str   r0, [r1, 0x58]\r\n",
+      "stderr": "",
+      "exit_code": 0,
+      "signal": null,
+      "output_budget_bytes": 7000,
+      "output_budget_source": "request",
+      "output_truncated": false,
+      "completion_status": "complete",
+      "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+      "artifact_changed": false
+    },
+    "normalized_result": {
+      "stdout": "            0x00811e7e      ldr   r1, [0x00812250]                     ; [0x812250:4]=0x20869f\r\n            0x00811e80      add.w r0, r4, 0x100\r\n            0x00811e84      ldr   r2, [r1, 3]!\r\n            0x00811e88      str   r2, [r0, 0x67]!\r\n            0x00811e8c      ldr   r1, [r1, 4]\r\n            0x00811e8e      str   r1, [r0, 4]\r\n            0x00811eb2      ldr   r1, [0x00812250]                     ; [0x812250:4]=0x20869f\r\n            0x00811eb4      ldr   r0, [0x00812254]                     ; [0x812254:4]=0x208300\r\n            0x00811eb6      ldr   r2, [r1, 3]!\r\n            0x00811eba      str   r2, [r0, 0x5d]!\r\n            0x00811ebe      ldr   r2, [r1, 4]\r\n            0x00811ec0      str   r2, [r0, 4]\r\n            0x00811ec2      ldrh  r1, [r1, 8]\r\n            0x00811ec4      strh  r1, [r0, 8]\r\n            0x0082730e      ldr   r6, [0x00827648]                     ; [0x827648:4]=0x20834e\r\n            0x00827310      ldr   r0, [0x00827644]                     ; [0x827644:4]=0x20acac\r\n            0x00827312      subs  r6, 0x46\r\n            0x00827314      add.w r1, r0, 0x100\r\n            0x00827318      ldr.w r2, [r6, 0x55]\r\n            0x0082731c      str.w r2, [r0, 0x14a]\r\n            0x00827320      ldr.w r2, [r6, 0x59]\r\n            0x00827324      str.w r2, [r0, 0x14e]\r\n            0x00827328      ldrh.w r2, [r6, 0x5d]\r\n            0x0082732c      strh.w r2, [r0, 0x152]\r\n            0x00827330      ldr.w r0, [r6, 0x5f]\r\n            0x00827334      str   r0, [r1, 0x54]\r\n            0x00827336      ldr   r5, [0x00827678]                     ; [0x827678:4]=0x20826c\r\n            0x00827338      ldr.w r0, [r6, 0x63]\r\n            0x0082733c      str   r0, [r1, 0x58]\r\n",
+      "stderr": "",
+      "exit_code": 0,
+      "signal": null,
+      "output_budget_bytes": 7000,
+      "output_budget_source": "request",
+      "output_truncated": false,
+      "completion_status": "complete",
+      "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+      "artifact_changed": false
+    },
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "environment": null,
+    "limitations": [
+      "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+      "A non-zero process exit is preserved as an observed command result.",
+      "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+      "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+      "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+      "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+    ],
+    "relationship_coverage": null,
+    "locations": [
+      {
+        "kind": "artifact-path",
+        "path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+      }
+    ],
+    "evidence_links": []
+  },
+  {
+    "evidence_id": "ev_e2481fe270fe089ae590c056d28daed1f18c69353006592fed92ccfc6ea54db9",
+    "subject": {
+      "name": "secondary.bin",
+      "digest": {
+        "sha256": "e655f3d61d4995b34294b87ca54d0b2b03ec523018d41e9be80e6bdc8527f4b6"
+      },
+      "local_path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin",
+      "format": "unknown",
+      "architecture": null
+    },
+    "provider": {
+      "id": "rizin",
+      "name": "Rizin",
+      "version": null
+    },
+    "analysis_profile": null,
+    "predicate_type": "rea.reverse-engineering.command-observation",
+    "operation": "execute_rizin_command",
+    "parameters": {
+      "path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin",
+      "command": "pd 7 @ 0x5862; pd 7 @ 0x58aa",
+      "asm_arch": "arm",
+      "asm_bits": 16,
+      "asm_cpu": "cortexm",
+      "base_address": "0x00000000",
+      "command_timeout_ms": 14000,
+      "max_output_bytes": 7000,
+      "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+      "command_arguments": [
+        "-N",
+        "-q",
+        "-e",
+        "scr.color=0",
+        "-a",
+        "arm",
+        "-b",
+        "16",
+        "-e",
+        "asm.cpu=cortexm",
+        "-n",
+        "-m",
+        "0x00000000",
+        "-c",
+        "pd 7 @ 0x5862; pd 7 @ 0x58aa",
+        "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin"
+      ]
+    },
+    "raw_result": {
+      "stdout": "        .-> 0x00005862      adds  r5, r1, r3\r\n        :   0x00005864      adds  r6, r0, r3\r\n        :   0x00005866      ldrb  r5, [r5, 3]\r\n        :   0x00005868      strb  r5, [r6, 4]\r\n        :   0x0000586a      adds  r3, r3, 1\r\n        :   0x0000586c      cmp   r3, r4\r\n        `=< 0x0000586e      blt   0x5862\r\n        .-> 0x000058aa      adds  r5, r1, r3\r\n        :   0x000058ac      adds  r6, r0, r3\r\n        :   0x000058ae      ldrb  r5, [r5, 3]\r\n        :   0x000058b0      strb  r5, [r6, 4]\r\n        :   0x000058b2      adds  r3, r3, 1\r\n        :   0x000058b4      cmp   r3, r4\r\n        `=< 0x000058b6      blt   0x58aa\r\n",
+      "stderr": "",
+      "exit_code": 0,
+      "signal": null,
+      "output_budget_bytes": 7000,
+      "output_budget_source": "request",
+      "output_truncated": false,
+      "completion_status": "complete",
+      "artifact_sha256_after": "e655f3d61d4995b34294b87ca54d0b2b03ec523018d41e9be80e6bdc8527f4b6",
+      "artifact_changed": false
+    },
+    "normalized_result": {
+      "stdout": "        .-> 0x00005862      adds  r5, r1, r3\r\n        :   0x00005864      adds  r6, r0, r3\r\n        :   0x00005866      ldrb  r5, [r5, 3]\r\n        :   0x00005868      strb  r5, [r6, 4]\r\n        :   0x0000586a      adds  r3, r3, 1\r\n        :   0x0000586c      cmp   r3, r4\r\n        `=< 0x0000586e      blt   0x5862\r\n        .-> 0x000058aa      adds  r5, r1, r3\r\n        :   0x000058ac      adds  r6, r0, r3\r\n        :   0x000058ae      ldrb  r5, [r5, 3]\r\n        :   0x000058b0      strb  r5, [r6, 4]\r\n        :   0x000058b2      adds  r3, r3, 1\r\n        :   0x000058b4      cmp   r3, r4\r\n        `=< 0x000058b6      blt   0x58aa\r\n",
+      "stderr": "",
+      "exit_code": 0,
+      "signal": null,
+      "output_budget_bytes": 7000,
+      "output_budget_source": "request",
+      "output_truncated": false,
+      "completion_status": "complete",
+      "artifact_sha256_after": "e655f3d61d4995b34294b87ca54d0b2b03ec523018d41e9be80e6bdc8527f4b6",
+      "artifact_changed": false
+    },
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "environment": null,
+    "limitations": [
+      "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+      "A non-zero process exit is preserved as an observed command result.",
+      "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+      "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+      "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+      "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+    ],
+    "relationship_coverage": null,
+    "locations": [
+      {
+        "kind": "artifact-path",
+        "path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin"
+      }
+    ],
+    "evidence_links": []
+  }
+]

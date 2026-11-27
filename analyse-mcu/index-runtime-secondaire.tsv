@@ -1,0 +1,36 @@
+adresse	offset_paquet	fonction_C	ligne	origine
+0x00E8	0x19968	diviser_non_signe_32	25	Ghidra, recoupé par émulation Thumb
+0x0114	0x19994	diviser_signe_32	38	Ghidra, recoupé par émulation Thumb
+0x013C	0x199BC	diviser_non_signe_64	56	Ghidra, recoupé par émulation Thumb
+0x019C	0x19A1C	diviser_signe_64	69	Ghidra, recoupé par émulation Thumb
+0x01E8	0x19A68	copier_vers_adresses_croissantes	87	Ghidra, recoupé par émulation Thumb
+0x020C	0x19A8C	remplir_octets	108	Ghidra, recoupé par émulation Thumb
+0x021A	0x19A9A	mettre_octets_a_zero	117	Ghidra, recoupé par émulation Thumb
+0x021E	0x19A9E	remplir_et_retourner_destination	123	Ghidra, recoupé par émulation Thumb
+0x0230	0x19AB0	additionner_binary32	268	Ghidra, recoupé par émulation Thumb
+0x02D2	0x19B52	soustraire_binary32	311	REA/Thumb, entrée supplémentaire
+0x02DA	0x19B5A	soustraire_binary32_inverse	317	Ghidra, recoupé par émulation Thumb
+0x02E2	0x19B62	multiplier_binary32	323	Ghidra, recoupé par émulation Thumb
+0x035C	0x19BDC	diviser_binary32	353	Ghidra, recoupé par émulation Thumb
+0x03D8	0x19C58	additionner_binary64	445	Ghidra, recoupé par émulation Thumb
+0x0520	0x19DA0	soustraire_binary64	488	REA/Thumb, entrée supplémentaire
+0x052C	0x19DAC	soustraire_binary64_inverse	494	REA/Thumb, entrée supplémentaire
+0x053C	0x19DBC	multiplier_binary64	500	Ghidra, recoupé par émulation Thumb
+0x060C	0x19E8C	diviser_binary64	514	Ghidra, recoupé par émulation Thumb
+0x06FC	0x19F7C	ajuster_exposant_binary64	551	Ghidra, recoupé par émulation Thumb
+0x0728	0x19FA8	coder_binary32_depuis_signe_32	581	Ghidra, recoupé par émulation Thumb
+0x073E	0x19FBE	coder_binary32_depuis_non_signe_32	588	Ghidra, recoupé par émulation Thumb
+0x074C	0x19FCC	coder_binary64_depuis_signe_32	605	Ghidra, recoupé par émulation Thumb
+0x0774	0x19FF4	coder_binary64_depuis_non_signe_32	612	Ghidra, recoupé par émulation Thumb
+0x0790	0x1A010	tronquer_binary32_vers_mot_signe	618	Ghidra, recoupé par émulation Thumb
+0x07C4	0x1A044	tronquer_magnitude_binary64_vers_mot	631	Ghidra, recoupé par émulation Thumb
+0x0800	0x1A080	decaler_gauche_64	167	Ghidra, recoupé par émulation Thumb
+0x0820	0x1A0A0	decaler_droite_64	179	Ghidra, recoupé par émulation Thumb
+0x0842	0x1A0C2	decaler_droite_signee_64	191	Ghidra, recoupé par émulation Thumb
+0x0868	0x1A0E8	arrondir_avec_residu_32	217	Ghidra, recoupé par émulation Thumb
+0x0878	0x1A0F8	normaliser_binary32	243	Ghidra, recoupé par émulation Thumb
+0x08EA	0x1A16A	arrondir_avec_residu_64	230	Ghidra, recoupé par émulation Thumb
+0x0904	0x1A184	normaliser_binary64	390	Ghidra, recoupé par émulation Thumb
+0x82A4	0x21B24	compter_zeros_de_tete	204	Ghidra, recoupé par émulation Thumb
+0x82D2	0x21B52	calculer_cible_switch8	645	Ghidra, recoupé par émulation Thumb
+0x83D4	0x21C54	mettre_mots_a_zero	653	Ghidra, recoupé par émulation Thumb

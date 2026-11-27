@@ -1,0 +1,60 @@
+# Arithmétique logicielle de l’AppPatch BLE
+
+Les calculs du trajet et les conversions de l’instantané utilisent une famille d’auxiliaires binary64. L’AppPatch transmet un flottant de 64 bits sous forme de deux mots, mot bas dans `r0` et mot haut dans `r1`. Une opération binaire utilise `r2:r3` pour le second argument, dans le même ordre bas puis haut. Les conversions retournent le résultat dans `r0` lorsqu’il tient dans un mot. [Relevés REA](preuves-rea-arithmetique-ble.json) · [Pseudo-C](pseudo-source-ble-arithmetique.c)
+
+## Routines et résultats vérifiés
+
+| Adresse | Opération | Comportement | Comparaisons exactes |
+| --- | --- | --- | ---: |
+| `0x008353E4` | Entier signé vers binary64 | Conversion exacte sur toute la largeur d’un entier signé de 32 bits. | 8 374 |
+| `0x0083542C` | Entier non signé vers binary64 | Conversion exacte. Un mot dont le bit 31 est haut représente une valeur positive. | 8 374 |
+| `0x00835308` | Binary64 vers entier non signé | Troncature vers zéro entre 0 et `2^32`. Les valeurs négatives et les NaN donnent zéro. À partir de `2^32`, le résultat sature à `0xFFFFFFFF`. | 36 937 |
+| `0x00834DF8` | Binary64 vers binary32 | L’arrondi choisit la valeur la plus proche. Au milieu exact, il choisit le dernier bit pair. Les NaN deviennent silencieux et conservent leur signe et les bits hauts de leur charge utile. | 36 937 |
+| `0x00835D98` | Binary32 vers binary64 | Conversion exacte des valeurs finies, y compris des subnormaux. Les NaN deviennent silencieux et conservent leur signe et leur charge utile dans les bits hauts. | 24 592 |
+| `0x008350BC` | Addition binary64 | L’addition de deux infinis de signes opposés donne le NaN silencieux positif canonique `0x7FF8000000000000`. | 33 393 |
+| `0x00835794` | Soustraction binary64 | La soustraction de deux infinis de même signe donne le NaN canonique. Le signe d’un NaN venant du second argument est préservé. | 33 393 |
+| `0x00835454` | Multiplication binary64 | Le produit d’un infini et de zéro donne le même NaN canonique. | 33 393 |
+
+Pour les trois opérations binaires, la routine choisit le premier NaN signalant dans l’ordre des arguments, sinon le premier NaN silencieux. Elle pose le bit silencieux sur la valeur retenue et conserve le reste de sa représentation. Les deux largeurs conservent le signe de zéro lors d’une conversion flottante. Le pseudo-C rend explicites les décisions liées aux NaN et à la saturation, puis emploie l’arithmétique IEEE 754 de l’hôte pour les calculs finis.
+
+L’entrée de soustraction à `0x00835794` débute par un prologue après le retour du bloc précédent et un demi-mot d’alignement. Elle est absente de l’inventaire automatique et son usage applicatif reste à établir. Son contrat a été comparé au Thumb en appelant directement ce prologue.
+
+La première campagne utilise `FPSCR=0` et compare les mots de résultat bit à bit. Elle comprend des motifs pseudo-aléatoires déterministes, les transitions de puissance de deux pour les entiers, les subnormaux, les infinis, les zéros signés, les deux catégories de NaN et des voisins immédiats des milieux d’arrondi. Les opérations binaires sont aussi comparées sur des paires de signes opposés de même exposant. Ce premier total est de **215 393 comparaisons**. [Vérificateur](verifier_arithmetique_ble.py)
+
+## Décomposition, arrondi et registre FPSCR
+
+Les entrées `0x00835780` et `0x00835716` séparent respectivement un ou deux opérandes en significandes, exposants et signes. Le significande fini non nul est ramené à 53 bits utiles, y compris pour un subnormal. Pour ce dernier, l’exposant interne peut devenir négatif. Le motif nul donne un significande nul et l’exposant interne −72 dans l’appel isolé. La variante à deux opérandes renvoie les deux signes dans les bits hauts de `r6`, l’exposant du premier dans `r4` et celui du second dans `r5`. Les deux entrées conservent le FPSCR dans les essais.
+
+Deux entrées supplémentaires ont été retrouvées hors de l’inventaire automatique. `0x00835786` construit un infini binary64 en reprenant le signe de `r1`. `0x00835F0E` construit un infini binary32 avec le signe de `r0`. Chacune aboutit à son propre retour Thumb et les conversions relues s’y branchent. [Relevés REA sur les conversions et le FPSCR](preuves-rea-fpscr-ble.json)
+
+`0x00835F04` remet le registre de contrôle flottant FPSCR à zéro. `0x00836054` retourne la valeur précédente. Il applique d’abord l’effacement des bits demandés, puis l’inversion des bits demandés, dans les deux cas hors du masque préservé `0xF63F6060`. La relecture du registre dépend des bits implémentés par le cœur émulé. Le pseudo-C représente la valeur remise à l’instruction `VMSR`.
+
+| Conversion | Résultat et indicateurs observés |
+| --- | --- |
+| Binary64 → binary32 | Le code applique l’un des quatre arrondis indiqués par le FPSCR. Un résultat exact conserve les indicateurs antérieurs. Une fraction perdue ajoute l’indicateur d’inexactitude. Un dépassement peut donner le dernier flottant fini ou l’infini selon le signe et l’arrondi. Au voisinage du plus petit normal, la perte de précision peut signaler un sous-dépassement même si l’arrondi livre la valeur normale. |
+| Binary64 → u32 | La troncature ignore le mode d’arrondi. Une valeur entre −1 et 1, hors zéro signé, donne zéro avec l’indicateur d’inexactitude. Une valeur au plus égale à −1 ou un NaN donnent zéro avec l’indicateur d’opération invalide. À partir de `2^32`, le résultat positif sature et l’opération est signalée invalide. |
+| Binary32 → binary64 | Les valeurs finies et subnormales sont élargies exactement. Un NaN signalant devient silencieux et pose l’indicateur d’opération invalide. |
+
+Pour la réduction binary64 → binary32, le mode qui force les subnormaux à zéro renvoie le zéro du signe d’origine quand l’entrée finie non nulle est sous le seuil normal. Ce chemin conserve les indicateurs antérieurs. Le bit de NaN par défaut ne supprime pas les bits hauts de la charge utile dans les deux conversions flottantes étudiées. Les essais couvrent toutes les combinaisons de ces bits et des quatre arrondis.
+
+| Entrées comparées avec observation du FPSCR | Cas exacts |
+| --- | ---: |
+| Réduction `0x00834DF8` et conversion u32 `0x00835308` | 83 104 par entrée |
+| Élargissement `0x00835D98` | 32 960 |
+| Gestion du registre `0x00835F04`, `0x00836054` | 2 048 par entrée |
+| Infinis signés `0x00835786`, `0x00835F0E` | 2 060 par entrée |
+| Décomposition `0x00835716`, `0x00835780` | 5 506 par entrée |
+
+Les **218 396 comparaisons** de cette campagne ajoutent la vérification du FPSCR et des registres de sortie internes. Les pièges d’exception et les autres modes d’arrondi pour l’addition, la soustraction et la multiplication restent à caractériser. [Résultats et relevés REA](preuves-rea-fpscr-ble.json)
+
+## Où les calculs sont utilisés
+
+- Dans le calcul du trajet, `0x00817A0E` convertit le résidu en binary64, `0x00817A1A` le multiplie, `0x00817A42` et `0x00817A4A` additionnent les contributions et `0x00817A5A` ramène le résultat en binary32. [Cadence et calcul du trajet](trajet.md#publication-et-demande-de-sauvegarde)
+- Dans l’instantané, `0x00827516 → 0x00827522 → 0x00827526` élargit la distance en binary64, applique son facteur d’échelle et enregistre le résultat binary32. Le calcul de durée qui suit réutilise le même triplet de conversions. [Origine et conversion des mesures](telemetrie-sortante.md#origine-et-conversion-des-mesures)
+
+Sous Windows, les comparaisons se relancent depuis la racine avec Zig et le module Python Unicorn disponibles localement.
+
+```powershell
+zig cc -std=c11 -O2 -ffp-contract=off -shared '-Wl,--export-all-symbols' analyse-ble/pseudo-source-ble-arithmetique.c -o "$env:TEMP/pro5-arithmetique.dll"
+python analyse-ble/verifier_arithmetique_ble.py "$env:TEMP/pro5-arithmetique.dll"
+```

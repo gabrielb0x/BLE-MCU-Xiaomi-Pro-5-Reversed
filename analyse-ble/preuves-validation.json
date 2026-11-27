@@ -1,0 +1,182 @@
+[
+  {
+    "evidence_id": "ev_ba97e6755f9c2224f063f1d844ab6773bdaeab0f78c47ee70bfe3e7d7abda815",
+    "subject": {
+      "name": "app-decoded.bin",
+      "digest": {
+        "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
+      },
+      "local_path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+      "format": "unknown",
+      "architecture": null
+    },
+    "provider": {
+      "id": "rizin",
+      "name": "Rizin",
+      "version": null
+    },
+    "analysis_profile": null,
+    "predicate_type": "rea.reverse-engineering.command-observation",
+    "operation": "execute_rizin_command",
+    "parameters": {
+      "path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+      "command": "pd 28 @ 0x00831fd0; pxw 4 @ 0x0083200c",
+      "asm_arch": "arm",
+      "asm_bits": 16,
+      "asm_cpu": "cortex",
+      "base_address": "0x0080e000",
+      "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+      "command_arguments": [
+        "-N",
+        "-q",
+        "-e",
+        "scr.color=0",
+        "-a",
+        "arm",
+        "-b",
+        "16",
+        "-e",
+        "asm.cpu=cortex",
+        "-n",
+        "-m",
+        "0x0080e000",
+        "-c",
+        "pd 28 @ 0x00831fd0; pxw 4 @ 0x0083200c",
+        "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+      ]
+    },
+    "raw_result": {
+      "stdout": "        ,=< 0x00831fd0      cbz   r2, 0x831ffe\r\n        |   0x00831fd2      mvns  r2, r2\r\n       ,==< 0x00831fd4      cbz   r1, 0x832006\r\n      .---> 0x00831fd6      push  {r4, r5}\r\n      :||   0x00831fd8      subs  r0, 1\r\n      :||   0x00831fda      ldr   r4, [0x0083200c]                     ; [0x83200c:4]=0xedb88320\r\n      :||   0x00831fdc      adds  r5, r0, r1\r\n     .----> 0x00831fde      ldrb  r3, [r0, 1]!\r\n     ::||   0x00831fe2      movs  r1, 8\r\n     ::||   0x00831fe4      eors  r3, r2\r\n    .-----> 0x00831fe6      lsrs  r2, r3, 1\r\n    :::||   0x00831fe8      lsls  r3, r3, 0x1f\r\n    :::||   0x00831fea      it    mi\r\n    :::||   0x00831fec      eormi r2, r4\r\n    :::||   0x00831fee      subs  r1, 1\r\n    :::||   0x00831ff0      mov   r3, r2\r\n    `=====< 0x00831ff2      bne   0x831fe6\r\n     ::||   0x00831ff4      cmp   r5, r0\r\n     `====< 0x00831ff6      bne   0x831fde\r\n      :||   0x00831ff8      mvns  r0, r2\r\n      :||   0x00831ffa      pop   {r4, r5}\r\n      :||   0x00831ffc      bx    lr\r\n      :|`-> 0x00831ffe      mov.w r2, 0xffffffff\r\n      :|    0x00832002      cmp   r1, 0\r\n      `===< 0x00832004      bne   0x831fd6\r\n       `--> 0x00832006      mvns  r0, r2\r\n            0x00832008      bx    lr\r\n            0x0083200a      nop\r\n0x0083200c  0xedb88320                                    ...\r\n",
+      "stderr": "",
+      "exit_code": 0,
+      "signal": null,
+      "output_budget_bytes": 16777216,
+      "output_budget_source": "default",
+      "output_truncated": false,
+      "completion_status": "complete",
+      "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+      "artifact_changed": false
+    },
+    "normalized_result": {
+      "stdout": "        ,=< 0x00831fd0      cbz   r2, 0x831ffe\r\n        |   0x00831fd2      mvns  r2, r2\r\n       ,==< 0x00831fd4      cbz   r1, 0x832006\r\n      .---> 0x00831fd6      push  {r4, r5}\r\n      :||   0x00831fd8      subs  r0, 1\r\n      :||   0x00831fda      ldr   r4, [0x0083200c]                     ; [0x83200c:4]=0xedb88320\r\n      :||   0x00831fdc      adds  r5, r0, r1\r\n     .----> 0x00831fde      ldrb  r3, [r0, 1]!\r\n     ::||   0x00831fe2      movs  r1, 8\r\n     ::||   0x00831fe4      eors  r3, r2\r\n    .-----> 0x00831fe6      lsrs  r2, r3, 1\r\n    :::||   0x00831fe8      lsls  r3, r3, 0x1f\r\n    :::||   0x00831fea      it    mi\r\n    :::||   0x00831fec      eormi r2, r4\r\n    :::||   0x00831fee      subs  r1, 1\r\n    :::||   0x00831ff0      mov   r3, r2\r\n    `=====< 0x00831ff2      bne   0x831fe6\r\n     ::||   0x00831ff4      cmp   r5, r0\r\n     `====< 0x00831ff6      bne   0x831fde\r\n      :||   0x00831ff8      mvns  r0, r2\r\n      :||   0x00831ffa      pop   {r4, r5}\r\n      :||   0x00831ffc      bx    lr\r\n      :|`-> 0x00831ffe      mov.w r2, 0xffffffff\r\n      :|    0x00832002      cmp   r1, 0\r\n      `===< 0x00832004      bne   0x831fd6\r\n       `--> 0x00832006      mvns  r0, r2\r\n            0x00832008      bx    lr\r\n            0x0083200a      nop\r\n0x0083200c  0xedb88320                                    ...\r\n",
+      "stderr": "",
+      "exit_code": 0,
+      "signal": null,
+      "output_budget_bytes": 16777216,
+      "output_budget_source": "default",
+      "output_truncated": false,
+      "completion_status": "complete",
+      "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+      "artifact_changed": false
+    },
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "environment": null,
+    "limitations": [
+      "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+      "A non-zero process exit is preserved as an observed command result.",
+      "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+      "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+      "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+      "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+    ],
+    "relationship_coverage": null,
+    "locations": [
+      {
+        "kind": "artifact-path",
+        "path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+      }
+    ],
+    "evidence_links": []
+  },
+  {
+    "evidence_id": "ev_d37984738c1d698de9f28743288230cd296c9a5f7e9051bfdfe8efdce5ad7d57",
+    "subject": {
+      "name": "xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
+      "digest": {
+        "sha256": "061d34cac06fb31d93ff8f47650cd09d61fa46e7a883b35c23f35cabff1e6df7"
+      },
+      "local_path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
+      "format": "unknown",
+      "architecture": null
+    },
+    "provider": {
+      "id": "rizin",
+      "name": "Rizin",
+      "version": null
+    },
+    "analysis_profile": null,
+    "predicate_type": "rea.reverse-engineering.command-observation",
+    "operation": "execute_rizin_command",
+    "parameters": {
+      "path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
+      "command": "pd 3 @ 0x2dc0; pd 3 @ 0x2dde; pd 3 @ 0x2e06; pd 3 @ 0x2e88; pd 3 @ 0x2ed8; pxw 16 @ 0x1c",
+      "asm_arch": "arm",
+      "asm_bits": 16,
+      "asm_cpu": "cortex",
+      "base_address": "0x0",
+      "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+      "command_arguments": [
+        "-N",
+        "-q",
+        "-e",
+        "scr.color=0",
+        "-a",
+        "arm",
+        "-b",
+        "16",
+        "-e",
+        "asm.cpu=cortex",
+        "-n",
+        "-m",
+        "0x0",
+        "-c",
+        "pd 3 @ 0x2dc0; pd 3 @ 0x2dde; pd 3 @ 0x2e06; pd 3 @ 0x2e88; pd 3 @ 0x2ed8; pxw 16 @ 0x1c",
+        "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-ble-2.7.0_0015.bin"
+      ]
+    },
+    "raw_result": {
+      "stdout": "            0x00002dc0      movw  ip, 0x429d\r\n            0x00002dc4      movt  ip, 0x20\r\n            0x00002dc8      bx    ip\r\n            0x00002dde      movw  ip, 0x4703\r\n            0x00002de2      movt  ip, 0x20\r\n            0x00002de6      bx    ip\r\n            0x00002e06      movw  ip, 0x45b1\r\n            0x00002e0a      movt  ip, 0x20\r\n            0x00002e0e      bx    ip\r\n            0x00002e88      movw  ip, 0x6219\r\n            0x00002e8c      movt  ip, 0x20\r\n            0x00002e90      bx    ip\r\n            0x00002ed8      movw  ip, 0x41d5\r\n            0x00002edc      movt  ip, 0x20\r\n            0x00002ee0      bx    ip\r\n0x0000001c  0x00203800 0x01805fc8 0x00002e00 0x01803000  .8 .._.......0..\r\n",
+      "stderr": "",
+      "exit_code": 0,
+      "signal": null,
+      "output_budget_bytes": 16777216,
+      "output_budget_source": "default",
+      "output_truncated": false,
+      "completion_status": "complete",
+      "artifact_sha256_after": "061d34cac06fb31d93ff8f47650cd09d61fa46e7a883b35c23f35cabff1e6df7",
+      "artifact_changed": false
+    },
+    "normalized_result": {
+      "stdout": "            0x00002dc0      movw  ip, 0x429d\r\n            0x00002dc4      movt  ip, 0x20\r\n            0x00002dc8      bx    ip\r\n            0x00002dde      movw  ip, 0x4703\r\n            0x00002de2      movt  ip, 0x20\r\n            0x00002de6      bx    ip\r\n            0x00002e06      movw  ip, 0x45b1\r\n            0x00002e0a      movt  ip, 0x20\r\n            0x00002e0e      bx    ip\r\n            0x00002e88      movw  ip, 0x6219\r\n            0x00002e8c      movt  ip, 0x20\r\n            0x00002e90      bx    ip\r\n            0x00002ed8      movw  ip, 0x41d5\r\n            0x00002edc      movt  ip, 0x20\r\n            0x00002ee0      bx    ip\r\n0x0000001c  0x00203800 0x01805fc8 0x00002e00 0x01803000  .8 .._.......0..\r\n",
+      "stderr": "",
+      "exit_code": 0,
+      "signal": null,
+      "output_budget_bytes": 16777216,
+      "output_budget_source": "default",
+      "output_truncated": false,
+      "completion_status": "complete",
+      "artifact_sha256_after": "061d34cac06fb31d93ff8f47650cd09d61fa46e7a883b35c23f35cabff1e6df7",
+      "artifact_changed": false
+    },
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "environment": null,
+    "limitations": [
+      "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+      "A non-zero process exit is preserved as an observed command result.",
+      "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+      "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+      "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+      "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+    ],
+    "relationship_coverage": null,
+    "locations": [
+      {
+        "kind": "artifact-path",
+        "path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-ble-2.7.0_0015.bin"
+      }
+    ],
+    "evidence_links": []
+  }
+]

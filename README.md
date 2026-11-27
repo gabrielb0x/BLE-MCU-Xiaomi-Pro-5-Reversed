@@ -1,0 +1,74 @@
+# Reverse de la Xiaomi Electric Scooter 5 Pro
+
+Le projet analyse localement le BLE `2.7.0_0015` et le paquet MCU `0007`, qui contient une image BMS et une image moteur. La [synthèse](SYNTHESE.md) relie les rapports, le pseudo-C et les preuves REA conservées dans le dossier.
+
+## Entrées locales
+
+Pour rejouer les vérifications depuis un clone, placer les deux fichiers d’origine à la racine. Ils sont conservés localement. Les empreintes identifient les versions analysées.
+
+| Fichier | SHA-256 |
+| --- | --- |
+| `xiaomi.scooter.5pro-ble-2.7.0_0015.bin` | `061d34cac06fb31d93ff8f47650cd09d61fa46e7a883b35c23f35cabff1e6df7` |
+| `xiaomi.scooter.5pro-mcu-0007.bin` | `ddcd65400c4fbdb45cb4cdbec2e812026d7bc6cb755fd9dd0180800caed5f9b8` |
+
+## Banc d’émulation
+
+Depuis la racine, lancer `python -m dashboard.serveur` et ouvrir le banc local. Trois scénarios comparent les sorties du Thumb avec celles du pseudo-C compilé. Le graphique se lit point par point et le tableau de progression reprend les index du dépôt. [Ouvrir le banc local](http://127.0.0.1:8765/) · [Installation et scénarios](dashboard/README.md)
+
+## Progression du reverse
+
+L’estimation retenue est la part des **entrées connues relues individuellement avec une référence**. Le tableau donne aussi la disponibilité d’un rendu C et le nombre d’entrées dont au moins un comportement a été comparé au Thumb en émulation. Les pourcentages se calculent sur les entrées connues de chaque image.
+
+<!-- progression-reverse:debut -->
+| Image | Entrées connues | Avec C | Relues | Comparées en émulation |
+| --- | ---: | ---: | ---: | ---: |
+| AppPatch | 950 | 377 (39,7 %) | 181 (19,1 %) | 75 (7,9 %) |
+| RomPatch 1 | 168 | 11 (6,5 %) | 8 (4,8 %) | 5 (3,0 %) |
+| RomPatch 2 | 134 | 20 (14,9 %) | 20 (14,9 %) | 19 (14,2 %) |
+| MCU BMS | 778 | 714 (91,8 %) | 121 (15,6 %) | 52 (6,7 %) |
+| MCU moteur | 152 | 138 (90,8 %) | 76 (50,0 %) | 64 (42,1 %) |
+| **Total** | 2182 | 1260 (57,7 %) | 406 (18,6 %) | 215 (9,9 %) |
+<!-- progression-reverse:fin -->
+
+- **Entrées connues** compte les adresses uniques des index publiés, les entrées supplémentaires du [runtime moteur](analyse-mcu/index-runtime-secondaire.tsv) et les points d’entrée établis dans le suivi. Les sous-branches internes restent rattachées à leur fonction.
+- **Avec C** compte les corps disponibles dans les exports, les renvois au pseudo-C annoté et les reconstructions comparées. Un corps décompilé peut contenir des appels abstraits et des types encore incertains.
+- **Relues** compte les entrées annotées de l’export BLE, les entrées recoupées du runtime moteur et les revues ciblées inscrites dans le [suivi](suivi-reverse.tsv). Le chiffre est une estimation minimale de la revue documentée.
+- **Comparées en émulation** compte les entrées dont au moins un calcul ou une transition a été reproduit avec le Thumb d’origine. Les compteurs portent sur les fonctions, indépendamment du nombre de cas exécutés par fonction.
+
+Le dénominateur peut augmenter lorsque de nouvelles fonctions sont identifiées. La ROM absente, la zone opaque du RomPatch et les destinations indirectes encore inconnues empêchent de chiffrer une part fiable du firmware complet. Le total cumule les adresses connues et pondère chaque image par son nombre d’entrées.
+
+### Lot du 21 novembre 2026
+
+Le reverse a relié le statut moteur au champ `fault` et à son rendu sur l’afficheur. Il a aussi retrouvé le chemin des deux blocs hexadécimaux côté batterie et reconstruit les interpolations des deux voies thermiques du moteur. [Défauts BLE](analyse-ble/diagnostics.md) · [Métadonnées batterie](analyse-ble/telemetrie-sortante.md#les-deux-blocs-de-métadonnées-batterie) · [Mesures et diagnostics MCU](analyse-mcu/telemetrie-moteur.md)
+
+L’étude du câble officiel établit que le BLE partage un UART entre télémétrie et mise à jour, tandis que le moteur initialise deux voies à 19 200 bauds. L’AppPatch comporte un état de test de production. Le rattachement de la prise à l’une de ces voies et les contrôles appliqués à une image reçue par le câble restent inconnus. [UART et état de test côté BLE](analyse-ble/architecture-ble.md#uart-interne-et-câble-officiel) · [Voies côté moteur](analyse-mcu/image-secondaire.md#attribution-des-deux-voies-série) · [Réceptions côté BMS](analyse-mcu/image-principale.md#les-deux-réceptions-série-du-bms)
+
+Les trois rappels `FactoryTest` ont été retrouvés et comparés au Thumb. Une routine distincte remet les paramètres applicatifs à zéro et demande leur sauvegarde. Le pseudo-C du tableau de bord couvre maintenant les écritures GPIO, les motifs fixes et l’animation de charge. La revue BMS relie les 13 mesures de cellule au résumé utilisé lors de la qualification de démarrage. [FactoryTest et restauration](analyse-ble/factory-test.md) · [Pilote d’afficheur](analyse-ble/telemetrie-sortante.md#pilote-gpio-motifs-fixes-et-animation-de-charge) · [Statistiques des cellules](analyse-mcu/revue-fonctions-principales.md#des-lectures-individuelles-au-contrôle-de-démarrage)
+
+Le trajet BLE est suivi du temporisateur à la vue historique de dix lignes. Les deux plages lisibles du RomPatch livrent un calcul de phase et plusieurs utilitaires de files et de tableaux. Côté BMS, le pseudo-C couvre l’intégration du courant et la correction thermique. Côté moteur, trois voies thermiques sont suivies du tampon ADC jusqu’aux blocs série. [Trajet BLE](analyse-ble/trajet.md) · [Utilitaires RomPatch](analyse-ble/rompatch-utilitaires.md) · [Intégration du courant BMS](analyse-mcu/revue-fonctions-principales.md#intégration-du-courant-et-publication) · [Voies thermiques du moteur](analyse-mcu/telemetrie-moteur.md#acquisition-et-conversion-des-trois-voies-thermiques-locales)
+
+Huit routines arithmétiques de l’AppPatch ont été comparées bit à bit au Thumb, dont une entrée de soustraction retrouvée hors inventaire. Le BMS interpole une grille de 540 valeurs selon trois axes avant des calculs d’estimation. Son lissage différencie la montée, la descente et la correction périodique. [Arithmétique BLE](analyse-ble/arithmetique-logicielle.md) · [Grille et lissage BMS](analyse-mcu/estimation-bms.md)
+
+### Lot du 22 novembre 2026
+
+Le reverse BLE suit maintenant les dix archives de trajet, leur rotation, le ratio de départ et la relecture demandée en charge. Il couvre aussi le calendrier logiciel, l’horloge RTC et des opérations de chaînes. Côté BMS, l’amorce relie les extrêmes des cellules à une estimation brute puis corrigée. Côté moteur, six routines établissent la surveillance des différences, le compteur IRQ et les calculs de SysTick. [Archives BLE](analyse-ble/archives-trajets.md) · [Calendrier et chaînes](analyse-ble/calendrier-et-chaines.md) · [Amorce BMS](analyse-mcu/amorce-bms.md) · [Surveillance moteur](analyse-mcu/mesures-periodiques-moteur.md)
+
+### Lot du 27 novembre 2026
+
+L’AppPatch est couvert sur les quatre modes d’arrondi de trois conversions, la préparation des opérandes et le registre FPSCR. Le premier bloc du RomPatch livre quatre suites de rappels et leurs effets en RAM. Le second livre ses deux lectures de compteur, la préparation des lignes de phase et l’initialisation de la file fixe. Le BMS livre ses variantes de tables à un et deux axes. Le MCU moteur livre la préparation de l’ADC, l’enchaînement des rangs et les écritures simulées du transfert. [Conversion et FPSCR BLE](analyse-ble/arithmetique-logicielle.md#décomposition-arrondi-et-registre-fpscr) · [Rappels du RomPatch 1](analyse-ble/rompatch-rappels.md) · [Compteurs et ordonnancement RomPatch 2](analyse-ble/rompatch-ordonnancement.md) · [Grilles du BMS](analyse-mcu/grilles-mesures-bms.md) · [Pilote ADC moteur](analyse-mcu/pilote-acquisition-moteur.md)
+
+Les copies binaires BLE couvrent les deux sens de recouvrement et la construction du mot de remplissage. Les aides SysTick du moteur couvrent les deux préparations de coefficients et l’ordre des lectures et écritures pendant l’attente. [Blocs d’octets du BLE](analyse-ble/calendrier-et-chaines.md#copies-et-remplissage-de-blocs-binaires) · [Délais du MCU moteur](analyse-mcu/delais-moteur.md)
+
+## Références
+
+| Image | Rapports et index |
+| --- | --- |
+| BLE | [Architecture](analyse-ble/architecture-ble.md) · [Cartographie des sorties](analyse-ble/telemetrie-sortante.md) · [Index des fonctions](analyse-ble/decompilation/README.md) |
+| MCU BMS | [Image principale](analyse-mcu/image-principale.md) · [Revue des mesures et diagnostics](analyse-mcu/revue-fonctions-principales.md) · [Index des fonctions](analyse-mcu/decompilation-principale/README.md) |
+| MCU moteur | [Image secondaire](analyse-mcu/image-secondaire.md) · [Télémétrie](analyse-mcu/telemetrie-moteur.md) · [Index des fonctions](analyse-mcu/decompilation-secondaire/README.md) |
+
+## Mise à jour après chaque lot
+
+Ajouter au [suivi des entrées](suivi-reverse.tsv) les adresses paires et le document qui établit le comportement. Utiliser `relue` pour une entrée indexée, `comparee` quand un comportement de cette entrée est comparé en émulation, et `entree` ou `entree_comparee` pour un point d’entrée natif confirmé en dehors des index. Plusieurs adresses séparées par des espaces peuvent partager la même référence.
+
+Exécuter `python actualiser_progression.py` après chaque lot. `python actualiser_progression.py --check` vérifie que le tableau du README correspond aux données locales.

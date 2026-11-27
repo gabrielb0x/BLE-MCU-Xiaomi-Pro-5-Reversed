@@ -1,0 +1,182 @@
+[
+  {
+    "evidence_id": "ev_80aeba7939e9a120ac3127c2c2821f18fea144196e37187e24a0049a3f6ddcce",
+    "subject": {
+      "name": "app-decoded.bin",
+      "digest": {
+        "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
+      },
+      "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+      "format": "unknown",
+      "architecture": null
+    },
+    "provider": {
+      "id": "rizin",
+      "name": "Rizin",
+      "version": null
+    },
+    "analysis_profile": null,
+    "predicate_type": "rea.reverse-engineering.command-observation",
+    "operation": "execute_rizin_command",
+    "parameters": {
+      "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+      "command": "pdj 8 @ 0x00817940",
+      "asm_arch": "arm",
+      "asm_bits": 16,
+      "asm_cpu": "cortex",
+      "base_address": "0x80e000",
+      "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+      "command_arguments": [
+        "-N",
+        "-q",
+        "-e",
+        "scr.color=0",
+        "-a",
+        "arm",
+        "-b",
+        "16",
+        "-e",
+        "asm.cpu=cortex",
+        "-n",
+        "-m",
+        "0x80e000",
+        "-c",
+        "pdj 8 @ 0x00817940",
+        "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+      ]
+    },
+    "raw_result": {
+      "stdout": "[{\"offset\":8485184,\"esil\":\"\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"vstr s0, [r0, 4]\",\"disasm\":\"vstr s0, [r0, 4]\",\"bytes\":\"80ed010a\",\"family\":\"cpu\",\"type\":\"null\",\"reloc\":false,\"type_num\":0,\"type2_num\":0},{\"offset\":8485188,\"esil\":\"\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"vldr s1, [r4, 0x2c]\",\"disasm\":\"vldr s1, [r4, 0x2c]\",\"bytes\":\"d4ed0b0a\",\"family\":\"cpu\",\"type\":\"null\",\"reloc\":false,\"type_num\":0,\"type2_num\":0},{\"offset\":8485192,\"esil\":\"r4,2,+,[1],r0,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldrb r0, [r4, 2]\",\"disasm\":\"ldrb r0, [r4, 2]\",\"bytes\":\"a078\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8485194,\"esil\":\",$z,zf,:=,31,$s,nf,:=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"vcmpe.f32 s1, s0\",\"disasm\":\"vcmpe.f32 s1, s0\",\"bytes\":\"f4eec00a\",\"family\":\"cpu\",\"type\":\"null\",\"reloc\":false,\"type_num\":0,\"type2_num\":0},{\"offset\":8485198,\"esil\":\",$z,zf,:=,31,$s,nf,:=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"vmrs APSR_nzcv, fpscr\",\"disasm\":\"vmrs APSR_nzcv, fpscr\",\"bytes\":\"f1ee10fa\",\"family\":\"cpu\",\"type\":\"null\",\"reloc\":false,\"type_num\":0,\"type2_num\":0},{\"offset\":8485202,\"esil\":\"cf,?{,8485212,pc,=,}\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"bhs 0x81795c\",\"disasm\":\"bhs 0x81795c\",\"bytes\":\"03d2\",\"family\":\"cpu\",\"type\":\"cjmp\",\"reloc\":false,\"type_num\":2147483649,\"type2_num\":0,\"jump\":8485212,\"fail\":8485204},{\"offset\":8485204,\"esil\":\"\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"vdiv.f32 s1, s0, s22\",\"disasm\":\"vdiv.f32 s1, s0, s22\",\"bytes\":\"c0ee0b0a\",\"family\":\"cpu\",\"type\":\"div\",\"reloc\":false,\"type_num\":21,\"type2_num\":0},{\"offset\":8485208,\"esil\":\"\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"vstr s1, [r4, 0x2c]\",\"disasm\":\"vstr s1, [r4, 0x2c]\",\"bytes\":\"c4ed0b0a\",\"family\":\"cpu\",\"type\":\"null\",\"reloc\":false,\"type_num\":0,\"type2_num\":0}]\r\n",
+      "stderr": "",
+      "exit_code": 0,
+      "signal": null,
+      "output_budget_bytes": 16777216,
+      "output_budget_source": "default",
+      "output_truncated": false,
+      "completion_status": "complete",
+      "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+      "artifact_changed": false
+    },
+    "normalized_result": {
+      "stdout": "[{\"offset\":8485184,\"esil\":\"\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"vstr s0, [r0, 4]\",\"disasm\":\"vstr s0, [r0, 4]\",\"bytes\":\"80ed010a\",\"family\":\"cpu\",\"type\":\"null\",\"reloc\":false,\"type_num\":0,\"type2_num\":0},{\"offset\":8485188,\"esil\":\"\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"vldr s1, [r4, 0x2c]\",\"disasm\":\"vldr s1, [r4, 0x2c]\",\"bytes\":\"d4ed0b0a\",\"family\":\"cpu\",\"type\":\"null\",\"reloc\":false,\"type_num\":0,\"type2_num\":0},{\"offset\":8485192,\"esil\":\"r4,2,+,[1],r0,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldrb r0, [r4, 2]\",\"disasm\":\"ldrb r0, [r4, 2]\",\"bytes\":\"a078\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8485194,\"esil\":\",$z,zf,:=,31,$s,nf,:=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"vcmpe.f32 s1, s0\",\"disasm\":\"vcmpe.f32 s1, s0\",\"bytes\":\"f4eec00a\",\"family\":\"cpu\",\"type\":\"null\",\"reloc\":false,\"type_num\":0,\"type2_num\":0},{\"offset\":8485198,\"esil\":\",$z,zf,:=,31,$s,nf,:=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"vmrs APSR_nzcv, fpscr\",\"disasm\":\"vmrs APSR_nzcv, fpscr\",\"bytes\":\"f1ee10fa\",\"family\":\"cpu\",\"type\":\"null\",\"reloc\":false,\"type_num\":0,\"type2_num\":0},{\"offset\":8485202,\"esil\":\"cf,?{,8485212,pc,=,}\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"bhs 0x81795c\",\"disasm\":\"bhs 0x81795c\",\"bytes\":\"03d2\",\"family\":\"cpu\",\"type\":\"cjmp\",\"reloc\":false,\"type_num\":2147483649,\"type2_num\":0,\"jump\":8485212,\"fail\":8485204},{\"offset\":8485204,\"esil\":\"\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"vdiv.f32 s1, s0, s22\",\"disasm\":\"vdiv.f32 s1, s0, s22\",\"bytes\":\"c0ee0b0a\",\"family\":\"cpu\",\"type\":\"div\",\"reloc\":false,\"type_num\":21,\"type2_num\":0},{\"offset\":8485208,\"esil\":\"\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"vstr s1, [r4, 0x2c]\",\"disasm\":\"vstr s1, [r4, 0x2c]\",\"bytes\":\"c4ed0b0a\",\"family\":\"cpu\",\"type\":\"null\",\"reloc\":false,\"type_num\":0,\"type2_num\":0}]\r\n",
+      "stderr": "",
+      "exit_code": 0,
+      "signal": null,
+      "output_budget_bytes": 16777216,
+      "output_budget_source": "default",
+      "output_truncated": false,
+      "completion_status": "complete",
+      "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+      "artifact_changed": false
+    },
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "environment": null,
+    "limitations": [
+      "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+      "A non-zero process exit is preserved as an observed command result.",
+      "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+      "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+      "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+      "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+    ],
+    "relationship_coverage": null,
+    "locations": [
+      {
+        "kind": "artifact-path",
+        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+      }
+    ],
+    "evidence_links": []
+  },
+  {
+    "evidence_id": "ev_90cbb3b2bedf314422cf6a0df39a7111b0cc8fe3573609f915995bc5beb23658",
+    "subject": {
+      "name": "app-decoded.bin",
+      "digest": {
+        "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
+      },
+      "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+      "format": "unknown",
+      "architecture": null
+    },
+    "provider": {
+      "id": "rizin",
+      "name": "Rizin",
+      "version": null
+    },
+    "analysis_profile": null,
+    "predicate_type": "rea.reverse-engineering.command-observation",
+    "operation": "execute_rizin_command",
+    "parameters": {
+      "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+      "command": "pdj 1 @ 0x00817910",
+      "asm_arch": "arm",
+      "asm_bits": 16,
+      "asm_cpu": "cortex",
+      "base_address": "0x80e000",
+      "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+      "command_arguments": [
+        "-N",
+        "-q",
+        "-e",
+        "scr.color=0",
+        "-a",
+        "arm",
+        "-b",
+        "16",
+        "-e",
+        "asm.cpu=cortex",
+        "-n",
+        "-m",
+        "0x80e000",
+        "-c",
+        "pdj 1 @ 0x00817910",
+        "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+      ]
+    },
+    "raw_result": {
+      "stdout": "[{\"offset\":8485136,\"esil\":\"10.000000,s22,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"vmov.f32 s22, 1.000000e+01\",\"disasm\":\"vmov.f32 s22, 1.000000e+01\",\"bytes\":\"b2ee04ba\",\"family\":\"fpu\",\"type\":\"mov\",\"reloc\":false,\"type_num\":9,\"type2_num\":0}]\r\n",
+      "stderr": "",
+      "exit_code": 0,
+      "signal": null,
+      "output_budget_bytes": 16777216,
+      "output_budget_source": "default",
+      "output_truncated": false,
+      "completion_status": "complete",
+      "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+      "artifact_changed": false
+    },
+    "normalized_result": {
+      "stdout": "[{\"offset\":8485136,\"esil\":\"10.000000,s22,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"vmov.f32 s22, 1.000000e+01\",\"disasm\":\"vmov.f32 s22, 1.000000e+01\",\"bytes\":\"b2ee04ba\",\"family\":\"fpu\",\"type\":\"mov\",\"reloc\":false,\"type_num\":9,\"type2_num\":0}]\r\n",
+      "stderr": "",
+      "exit_code": 0,
+      "signal": null,
+      "output_budget_bytes": 16777216,
+      "output_budget_source": "default",
+      "output_truncated": false,
+      "completion_status": "complete",
+      "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+      "artifact_changed": false
+    },
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "environment": null,
+    "limitations": [
+      "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+      "A non-zero process exit is preserved as an observed command result.",
+      "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+      "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+      "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+      "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+    ],
+    "relationship_coverage": null,
+    "locations": [
+      {
+        "kind": "artifact-path",
+        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+      }
+    ],
+    "evidence_links": []
+  }
+]

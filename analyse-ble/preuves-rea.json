@@ -1,0 +1,654 @@
+[
+  {
+    "evidence_id": "ev_5935eeb8293bd48ed112010b1ff791388a1120f36a972d67023e2ce9c66900e3",
+    "subject": {
+      "name": "xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
+      "digest": {
+        "sha256": "061d34cac06fb31d93ff8f47650cd09d61fa46e7a883b35c23f35cabff1e6df7"
+      },
+      "local_path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
+      "format": "file",
+      "architecture": null
+    },
+    "provider": {
+      "id": "byte-entropy",
+      "name": "REA byte entropy",
+      "version": "1"
+    },
+    "analysis_profile": null,
+    "predicate_type": "rea.analysis",
+    "operation": "inspect_byte_entropy",
+    "parameters": {
+      "path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
+      "block_size": 4096,
+      "offset": 12232,
+      "length": 11776
+    },
+    "raw_result": null,
+    "normalized_result": {
+      "artifact": {
+        "path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
+        "bytes": 152552,
+        "sha256": "061d34cac06fb31d93ff8f47650cd09d61fa46e7a883b35c23f35cabff1e6df7"
+      },
+      "block_size": 4096,
+      "window": {
+        "offset": 12232,
+        "length": 11776
+      },
+      "file_entropy": 7.9357,
+      "thresholds": {
+        "high": 7.2,
+        "low": 1
+      },
+      "blocks": [
+        {
+          "offset": 12232,
+          "length": 4096,
+          "entropy": 7.9532
+        },
+        {
+          "offset": 16328,
+          "length": 4096,
+          "entropy": 7.9464
+        },
+        {
+          "offset": 20424,
+          "length": 3584,
+          "entropy": 7.9569
+        }
+      ],
+      "runs": [
+        {
+          "offset": 12232,
+          "length": 11776,
+          "classification": "high"
+        }
+      ],
+      "limitations": [
+        "Entropy does not prove encryption; compressed and encrypted bytes cannot be distinguished by this measure.",
+        "Entropy is rounded to four decimal places; thresholds classify those reported values. Small blocks can underestimate entropy.",
+        "The file-wide hash and entropy cover the entire file; blocks and runs cover only the selected window. Empty input has entropy 0 by convention."
+      ]
+    },
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "environment": null,
+    "limitations": [
+      "Entropy does not prove encryption; compressed and encrypted bytes cannot be distinguished by this measure.",
+      "Entropy is rounded to four decimal places; thresholds classify those reported values. Small blocks can underestimate entropy.",
+      "The file-wide hash and entropy cover the entire file; blocks and runs cover only the selected window. Empty input has entropy 0 by convention."
+    ],
+    "relationship_coverage": null,
+    "locations": [
+      {
+        "kind": "artifact-path",
+        "path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-ble-2.7.0_0015.bin"
+      }
+    ],
+    "evidence_links": [],
+    "caller_input_path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-ble-2.7.0_0015.bin"
+  },
+  {
+    "evidence_id": "ev_3d4165785e630f71331a57eb744b1e43e7249b2605094288bc43e1c62556e100",
+    "subject": {
+      "name": "xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
+      "digest": {
+        "sha256": "061d34cac06fb31d93ff8f47650cd09d61fa46e7a883b35c23f35cabff1e6df7"
+      },
+      "local_path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
+      "format": "file",
+      "architecture": null
+    },
+    "provider": {
+      "id": "byte-entropy",
+      "name": "REA byte entropy",
+      "version": "1"
+    },
+    "analysis_profile": null,
+    "predicate_type": "rea.analysis",
+    "operation": "inspect_byte_entropy",
+    "parameters": {
+      "path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
+      "block_size": 4096,
+      "offset": 0
+    },
+    "raw_result": null,
+    "normalized_result": {
+      "artifact": {
+        "path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
+        "bytes": 152552,
+        "sha256": "061d34cac06fb31d93ff8f47650cd09d61fa46e7a883b35c23f35cabff1e6df7"
+      },
+      "block_size": 4096,
+      "window": {
+        "offset": 0,
+        "length": 152552
+      },
+      "file_entropy": 7.9357,
+      "thresholds": {
+        "high": 7.2,
+        "low": 1
+      },
+      "blocks": [
+        {
+          "offset": 0,
+          "length": 4096,
+          "entropy": 6.2797
+        },
+        {
+          "offset": 4096,
+          "length": 4096,
+          "entropy": 6.7619
+        },
+        {
+          "offset": 8192,
+          "length": 4096,
+          "entropy": 6.6807
+        },
+        {
+          "offset": 12288,
+          "length": 4096,
+          "entropy": 7.9531
+        },
+        {
+          "offset": 16384,
+          "length": 4096,
+          "entropy": 7.9474
+        },
+        {
+          "offset": 20480,
+          "length": 4096,
+          "entropy": 7.8077
+        },
+        {
+          "offset": 24576,
+          "length": 4096,
+          "entropy": 6.9762
+        },
+        {
+          "offset": 28672,
+          "length": 4096,
+          "entropy": 6.9373
+        },
+        {
+          "offset": 32768,
+          "length": 4096,
+          "entropy": 6.9937
+        },
+        {
+          "offset": 36864,
+          "length": 4096,
+          "entropy": 6.9802
+        },
+        {
+          "offset": 40960,
+          "length": 4096,
+          "entropy": 7.9532
+        },
+        {
+          "offset": 45056,
+          "length": 4096,
+          "entropy": 7.9533
+        },
+        {
+          "offset": 49152,
+          "length": 4096,
+          "entropy": 7.9526
+        },
+        {
+          "offset": 53248,
+          "length": 4096,
+          "entropy": 7.9597
+        },
+        {
+          "offset": 57344,
+          "length": 4096,
+          "entropy": 7.9561
+        },
+        {
+          "offset": 61440,
+          "length": 4096,
+          "entropy": 7.9543
+        },
+        {
+          "offset": 65536,
+          "length": 4096,
+          "entropy": 7.9599
+        },
+        {
+          "offset": 69632,
+          "length": 4096,
+          "entropy": 7.9564
+        },
+        {
+          "offset": 73728,
+          "length": 4096,
+          "entropy": 7.9541
+        },
+        {
+          "offset": 77824,
+          "length": 4096,
+          "entropy": 7.9592
+        },
+        {
+          "offset": 81920,
+          "length": 4096,
+          "entropy": 7.9497
+        },
+        {
+          "offset": 86016,
+          "length": 4096,
+          "entropy": 7.9534
+        },
+        {
+          "offset": 90112,
+          "length": 4096,
+          "entropy": 7.9504
+        },
+        {
+          "offset": 94208,
+          "length": 4096,
+          "entropy": 7.9534
+        },
+        {
+          "offset": 98304,
+          "length": 4096,
+          "entropy": 7.9561
+        },
+        {
+          "offset": 102400,
+          "length": 4096,
+          "entropy": 7.9539
+        },
+        {
+          "offset": 106496,
+          "length": 4096,
+          "entropy": 7.9575
+        },
+        {
+          "offset": 110592,
+          "length": 4096,
+          "entropy": 7.9568
+        },
+        {
+          "offset": 114688,
+          "length": 4096,
+          "entropy": 7.9525
+        },
+        {
+          "offset": 118784,
+          "length": 4096,
+          "entropy": 7.954
+        },
+        {
+          "offset": 122880,
+          "length": 4096,
+          "entropy": 7.9499
+        },
+        {
+          "offset": 126976,
+          "length": 4096,
+          "entropy": 7.9555
+        },
+        {
+          "offset": 131072,
+          "length": 4096,
+          "entropy": 7.9511
+        },
+        {
+          "offset": 135168,
+          "length": 4096,
+          "entropy": 7.9572
+        },
+        {
+          "offset": 139264,
+          "length": 4096,
+          "entropy": 7.9567
+        },
+        {
+          "offset": 143360,
+          "length": 4096,
+          "entropy": 7.9526
+        },
+        {
+          "offset": 147456,
+          "length": 4096,
+          "entropy": 7.9532
+        },
+        {
+          "offset": 151552,
+          "length": 1000,
+          "entropy": 7.8142
+        }
+      ],
+      "runs": [
+        {
+          "offset": 12288,
+          "length": 12288,
+          "classification": "high"
+        },
+        {
+          "offset": 40960,
+          "length": 111592,
+          "classification": "high"
+        }
+      ],
+      "limitations": [
+        "Entropy does not prove encryption; compressed and encrypted bytes cannot be distinguished by this measure.",
+        "Entropy is rounded to four decimal places; thresholds classify those reported values. Small blocks can underestimate entropy.",
+        "The file-wide hash and entropy cover the entire file; blocks and runs cover only the selected window. Empty input has entropy 0 by convention."
+      ]
+    },
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "environment": null,
+    "limitations": [
+      "Entropy does not prove encryption; compressed and encrypted bytes cannot be distinguished by this measure.",
+      "Entropy is rounded to four decimal places; thresholds classify those reported values. Small blocks can underestimate entropy.",
+      "The file-wide hash and entropy cover the entire file; blocks and runs cover only the selected window. Empty input has entropy 0 by convention."
+    ],
+    "relationship_coverage": null,
+    "locations": [
+      {
+        "kind": "artifact-path",
+        "path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-ble-2.7.0_0015.bin"
+      }
+    ],
+    "evidence_links": [],
+    "caller_input_path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-ble-2.7.0_0015.bin"
+  },
+  {
+    "evidence_id": "ev_1effd1f813bbba40c57d5d1596d9036d138368cc8b5dc3e9533dce06aff9f0d8",
+    "subject": {
+      "name": "app-decoded.bin",
+      "digest": {
+        "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
+      },
+      "local_path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+      "format": "file",
+      "architecture": null
+    },
+    "provider": {
+      "id": "byte-entropy",
+      "name": "REA byte entropy",
+      "version": "1"
+    },
+    "analysis_profile": null,
+    "predicate_type": "rea.analysis",
+    "operation": "inspect_byte_entropy",
+    "parameters": {
+      "path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+      "block_size": 4096,
+      "offset": 0
+    },
+    "raw_result": null,
+    "normalized_result": {
+      "artifact": {
+        "path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "bytes": 181612,
+        "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
+      },
+      "block_size": 4096,
+      "window": {
+        "offset": 0,
+        "length": 181612
+      },
+      "file_entropy": 7.1441,
+      "thresholds": {
+        "high": 7.2,
+        "low": 1
+      },
+      "blocks": [
+        {
+          "offset": 0,
+          "length": 4096,
+          "entropy": 5.9571
+        },
+        {
+          "offset": 4096,
+          "length": 4096,
+          "entropy": 6.8984
+        },
+        {
+          "offset": 8192,
+          "length": 4096,
+          "entropy": 7.0074
+        },
+        {
+          "offset": 12288,
+          "length": 4096,
+          "entropy": 7.0579
+        },
+        {
+          "offset": 16384,
+          "length": 4096,
+          "entropy": 7.0062
+        },
+        {
+          "offset": 20480,
+          "length": 4096,
+          "entropy": 6.8795
+        },
+        {
+          "offset": 24576,
+          "length": 4096,
+          "entropy": 6.8168
+        },
+        {
+          "offset": 28672,
+          "length": 4096,
+          "entropy": 6.9858
+        },
+        {
+          "offset": 32768,
+          "length": 4096,
+          "entropy": 6.86
+        },
+        {
+          "offset": 36864,
+          "length": 4096,
+          "entropy": 7.0196
+        },
+        {
+          "offset": 40960,
+          "length": 4096,
+          "entropy": 6.4053
+        },
+        {
+          "offset": 45056,
+          "length": 4096,
+          "entropy": 6.7804
+        },
+        {
+          "offset": 49152,
+          "length": 4096,
+          "entropy": 6.7746
+        },
+        {
+          "offset": 53248,
+          "length": 4096,
+          "entropy": 6.185
+        },
+        {
+          "offset": 57344,
+          "length": 4096,
+          "entropy": 6.8021
+        },
+        {
+          "offset": 61440,
+          "length": 4096,
+          "entropy": 6.3032
+        },
+        {
+          "offset": 65536,
+          "length": 4096,
+          "entropy": 6.96
+        },
+        {
+          "offset": 69632,
+          "length": 4096,
+          "entropy": 6.8843
+        },
+        {
+          "offset": 73728,
+          "length": 4096,
+          "entropy": 6.7504
+        },
+        {
+          "offset": 77824,
+          "length": 4096,
+          "entropy": 6.6169
+        },
+        {
+          "offset": 81920,
+          "length": 4096,
+          "entropy": 7.0046
+        },
+        {
+          "offset": 86016,
+          "length": 4096,
+          "entropy": 6.7915
+        },
+        {
+          "offset": 90112,
+          "length": 4096,
+          "entropy": 6.8124
+        },
+        {
+          "offset": 94208,
+          "length": 4096,
+          "entropy": 6.7254
+        },
+        {
+          "offset": 98304,
+          "length": 4096,
+          "entropy": 6.9738
+        },
+        {
+          "offset": 102400,
+          "length": 4096,
+          "entropy": 7.0244
+        },
+        {
+          "offset": 106496,
+          "length": 4096,
+          "entropy": 6.7755
+        },
+        {
+          "offset": 110592,
+          "length": 4096,
+          "entropy": 6.8348
+        },
+        {
+          "offset": 114688,
+          "length": 4096,
+          "entropy": 6.9187
+        },
+        {
+          "offset": 118784,
+          "length": 4096,
+          "entropy": 6.961
+        },
+        {
+          "offset": 122880,
+          "length": 4096,
+          "entropy": 6.9577
+        },
+        {
+          "offset": 126976,
+          "length": 4096,
+          "entropy": 6.9925
+        },
+        {
+          "offset": 131072,
+          "length": 4096,
+          "entropy": 6.9505
+        },
+        {
+          "offset": 135168,
+          "length": 4096,
+          "entropy": 6.9414
+        },
+        {
+          "offset": 139264,
+          "length": 4096,
+          "entropy": 6.9945
+        },
+        {
+          "offset": 143360,
+          "length": 4096,
+          "entropy": 7.0181
+        },
+        {
+          "offset": 147456,
+          "length": 4096,
+          "entropy": 6.9114
+        },
+        {
+          "offset": 151552,
+          "length": 4096,
+          "entropy": 6.8793
+        },
+        {
+          "offset": 155648,
+          "length": 4096,
+          "entropy": 6.7885
+        },
+        {
+          "offset": 159744,
+          "length": 4096,
+          "entropy": 6.4928
+        },
+        {
+          "offset": 163840,
+          "length": 4096,
+          "entropy": 6.8294
+        },
+        {
+          "offset": 167936,
+          "length": 4096,
+          "entropy": 6.3854
+        },
+        {
+          "offset": 172032,
+          "length": 4096,
+          "entropy": 5.1883
+        },
+        {
+          "offset": 176128,
+          "length": 4096,
+          "entropy": 5.3816
+        },
+        {
+          "offset": 180224,
+          "length": 1388,
+          "entropy": 4.7932
+        }
+      ],
+      "runs": [],
+      "limitations": [
+        "Entropy does not prove encryption; compressed and encrypted bytes cannot be distinguished by this measure.",
+        "Entropy is rounded to four decimal places; thresholds classify those reported values. Small blocks can underestimate entropy.",
+        "The file-wide hash and entropy cover the entire file; blocks and runs cover only the selected window. Empty input has entropy 0 by convention."
+      ]
+    },
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "environment": null,
+    "limitations": [
+      "Entropy does not prove encryption; compressed and encrypted bytes cannot be distinguished by this measure.",
+      "Entropy is rounded to four decimal places; thresholds classify those reported values. Small blocks can underestimate entropy.",
+      "The file-wide hash and entropy cover the entire file; blocks and runs cover only the selected window. Empty input has entropy 0 by convention."
+    ],
+    "relationship_coverage": null,
+    "locations": [
+      {
+        "kind": "artifact-path",
+        "path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+      }
+    ],
+    "evidence_links": [],
+    "caller_input_path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+  }
+]

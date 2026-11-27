@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Comparer les routines Xiaomi Electric Scooter 5 Pro à leur reconstruction C dans un banc d’émulation local.">
+  <title>Banc d’émulation · Xiaomi 5 Pro</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Accueil du banc d’émulation">
+        <span class="brand-mark" aria-hidden="true">⌁</span>
+        <span><strong>5 Pro Lab</strong><small>Reverse firmware</small></span>
+      </a>
+      <nav aria-label="Sections">
+        <a class="nav-active" href="#emulation">Émulation</a>
+        <a href="#progression">Progression</a>
+      </nav>
+      <span class="local"><i aria-hidden="true"></i> Exécution locale</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="titre">
+      <div>
+        <p class="eyebrow">XIAOMI ELECTRIC SCOOTER 5 PRO</p>
+        <h1 id="titre">Banc d’émulation<span>.</span></h1>
+        <p class="intro-text">Visualise une routine du firmware et compare sa sortie au pseudo-C reconstruit.</p>
+      </div>
+      <dl class="versions" aria-label="Images utilisées">
+        <div><dt>BLE</dt><dd>2.7.0_0015</dd></div>
+        <div><dt>MCU</dt><dd>0007</dd></div>
+      </dl>
+    </section>
+
+    <section id="emulation" aria-labelledby="titre-emulation">
+      <h2 class="sr-only" id="titre-emulation">Exécuter un scénario</h2>
+      <div class="scenario-list" id="scenarios" role="group" aria-label="Scénarios">
+        <p class="loading-label">Chargement des scénarios…</p>
+      </div>
+
+      <div class="workbench">
+        <section class="panel visual" aria-labelledby="titre-graphique">
+          <header class="panel-heading">
+            <div class="chart-heading">
+              <p class="eyebrow" id="routine">ROUTINE THUMB</p>
+              <h2 id="titre-graphique">Sortie du scénario</h2>
+            </div>
+            <span class="status neutral" id="statut">En attente</span>
+          </header>
+          <div class="chart-area" id="chart-area">
+            <canvas id="graphique" role="img" aria-label="Comparaison des sorties Thumb et C"></canvas>
+            <div id="message-graphique" class="chart-empty">Les résultats apparaissent ici après exécution.</div>
+          </div>
+          <footer class="chart-footer">
+            <div class="legend" id="legende" aria-label="Séries du graphique"></div>
+            <div class="playback" id="lecture" hidden>
+              <button type="button" class="button icon-button" id="lire" aria-label="Lire les points du graphique">▶</button>
+              <label class="sr-only" for="point">Position dans le graphique</label>
+              <input id="point" type="range" min="0" max="1" step="1" value="1">
+              <output id="abscisse" for="point"></output>
+            </div>
+          </footer>
+        </section>
+
+        <section class="panel controls" aria-labelledby="titre-entrees">
+          <header class="panel-heading">
+            <div>
+              <p class="eyebrow">SCÉNARIO ACTIF</p>
+              <h2 id="titre-entrees">Entrées</h2>
+            </div>
+            <button class="button button-quiet" type="button" id="defauts" disabled>Réinitialiser</button>
+          </header>
+          <p class="scenario-description" id="description"></p>
+          <form id="formulaire">
+            <div class="fields" id="champs"></div>
+            <button type="submit" class="button button-primary" id="executer" disabled>
+              <span aria-hidden="true">▶</span> Exécuter
+            </button>
+          </form>
+          <p id="note-scenario" class="field-note">Les entrées sont synthétiques. Le Thumb s’exécute sur des périphériques simulés.</p>
+        </section>
+      </div>
+      <p id="annonce" class="sr-only" role="status" aria-live="polite"></p>
+      <p id="erreur" class="error" role="alert" hidden></p>
+
+      <div class="output-grid">
+        <section class="panel measures" aria-labelledby="titre-mesures">
+          <header class="panel-heading"><h2 id="titre-mesures">Comparaison</h2><span class="micro" id="nombre-cas"></span></header>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Mesure</th><th scope="col">Thumb</th><th scope="col">Pseudo-C</th></tr></thead>
+              <tbody id="mesures"><tr><td colspan="3" class="muted">En attente d’exécution</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="panel trace" aria-labelledby="titre-journal">
+          <header class="panel-heading"><h2 id="titre-journal">Journal d’émulation</h2></header>
+          <ol id="journal"><li class="muted">En attente d’exécution</li></ol>
+        </section>
+      </div>
+    </section>
+
+    <section id="progression" class="progress-section" aria-labelledby="titre-progression">
+      <header class="section-heading">
+        <div><p class="eyebrow">COUVERTURE DU DÉPÔT</p><h2 id="titre-progression">Progression du reverse</h2></div>
+        <p id="total-progression" class="micro"></p>
+      </header>
+      <div class="panel table-wrap">
+        <table>
+          <thead><tr><th scope="col">Image</th><th scope="col">Entrées connues</th><th scope="col">Avec C</th><th scope="col">Relues</th><th scope="col">Comparées</th></tr></thead>
+          <tbody id="progression-corps"><tr><td colspan="5" class="muted">Chargement…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="field-note">La couverture est calculée sur les entrées connues dans les images du dépôt.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell">5 Pro Lab<span>Thumb original · pseudo-C compilé</span></div></footer>
+</body>
+</html>

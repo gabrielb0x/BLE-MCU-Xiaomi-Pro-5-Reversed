@@ -1,0 +1,787 @@
+MCU 0007 — inventaire de l’image principale DEPRD5C
+SHA-256 source   ddcd65400c4fbdb45cb4cdbec2e812026d7bc6cb755fd9dd0180800caed5f9b8
+Conversion       VA = 0x08002000 + offset dans le fichier source
+Ghidra 12.1.3    777 fonctions récupérées, toutes décompilées, 33 899 instructions reconnues, 82 180 adresses de corps
+REA / Rizin      202 fonctions découvertes à partir de points d’entrée sélectionnés, 202 adresses communes à Ghidra
+Octets et noms   Ghidra, et annotations sur les fonctions relues. Rizin a ses propres frontières de fonctions.
+Appels directs   Nombre d’appels sortants uniques résolus par Ghidra. Les pointeurs et vecteurs peuvent omettre des liens.
+
+Adresse     Offset    Octets  Appelants  Appels  Outil(s)       Nom Ghidra / annotation
+0x08003148  0x01148       8          0       1  Ghidra + REA   Runtime_Entry_Stub / Amorce runtime et MSP
+0x08003150  0x01150       4          1       1  Ghidra         Runtime_Entry
+0x0800315C  0x0115C       8          0       1  Ghidra + REA   Reset_Handler / Reset
+0x08003172  0x01172       2          0       0  Ghidra         PendSV_Handler
+0x08003176  0x01176       2          0       0  Ghidra         Default_Handler
+0x08003180  0x01180      20          1       0  Ghidra         FUN_08003180
+0x080031A4  0x011A4      36         45       0  Ghidra + REA   FUN_080031a4
+0x080031C8  0x011C8      14          3       0  Ghidra         FUN_080031c8
+0x080031D6  0x011D6       4         32       1  Ghidra + REA   FUN_080031d6
+0x080031DA  0x011DA      18          0       1  Ghidra         FUN_080031da
+0x080031EC  0x011EC      14          3       0  Ghidra         FUN_080031ec
+0x080031FA  0x011FA      30          1       0  Ghidra         FUN_080031fa
+0x08003218  0x01218      34          1       1  Ghidra         FUN_08003218
+0x0800323A  0x0123A      50          1       1  Ghidra         FUN_0800323a
+0x0800326C  0x0126C      32          2       0  Ghidra         FUN_0800326c
+0x080032AA  0x012AA     186          2       2  Ghidra         FUN_080032aa
+0x08003346  0x01346     322          2       3  Ghidra         FUN_08003346
+0x0800348E  0x0148E       6          1       1  Ghidra         FUN_0800348e
+0x08003494  0x01494      48          1       0  Ghidra         FUN_08003494
+0x080034C4  0x014C4      36          1       2  Ghidra         FUN_080034c4 / Chargement des régions RAM
+0x080034E8  0x014E8      30          2       0  Ghidra         FUN_080034e8
+0x08003506  0x01506      36          1       0  Ghidra         FUN_08003506
+0x0800352A  0x0152A      86          1       0  Ghidra         FUN_0800352a / Expansion des données initialisées
+0x08003580  0x01580      42          1       2  Ghidra + REA   FUN_08003580
+0x080035AA  0x015AA     198          1       0  Ghidra + REA   FUN_080035aa
+0x08003670  0x01670      86          1       4  Ghidra + REA   FUN_08003670 / DMA ADC
+0x080036D4  0x016D4      42          2       3  Ghidra         FUN_080036d4
+0x0800370C  0x0170C      68          2       2  Ghidra         FUN_0800370c
+0x0800375C  0x0175C      42          2       4  Ghidra + REA   FUN_0800375c / Configuration ADC
+0x0800378C  0x0178C      98          2       6  Ghidra + REA   FUN_0800378c / Attente et calibrage ADC
+0x080037F4  0x017F4      28          1       1  Ghidra         FUN_080037f4
+0x08003814  0x01814      22          1       0  Ghidra         FUN_08003814
+0x0800382A  0x0182A      22          1       0  Ghidra         FUN_0800382a
+0x08003840  0x01840      22          1       0  Ghidra         FUN_08003840
+0x08003858  0x01858      40          1       2  Ghidra + REA   FUN_08003858
+0x08003884  0x01884      26          1       0  Ghidra         FUN_08003884
+0x0800389E  0x0189E      18          1       0  Ghidra         FUN_0800389e
+0x080038B0  0x018B0      66          1       0  Ghidra + REA   FUN_080038b0
+0x080038FC  0x018FC      60          1       2  Ghidra + REA   FUN_080038fc
+0x08003940  0x01940      52          2       3  Ghidra + REA   FUN_08003940
+0x08003974  0x01974      14          1       0  Ghidra         FUN_08003974
+0x08003984  0x01984     102          1       3  Ghidra         FUN_08003984
+0x080039F4  0x019F4     100          1       0  Ghidra         FUN_080039f4
+0x08003A68  0x01A68      70          1       0  Ghidra         FUN_08003a68
+0x08003ABC  0x01ABC      12          1       2  Ghidra         FUN_08003abc
+0x08003AC8  0x01AC8     268          1       1  Ghidra + REA   FUN_08003ac8
+0x08003BDC  0x01BDC      64         13       1  Ghidra + REA   FUN_08003bdc
+0x08003C1C  0x01C1C      64          3       1  Ghidra + REA   FUN_08003c1c
+0x08003C60  0x01C60      26          7       1  Ghidra         FUN_08003c60
+0x08003C7A  0x01C7A     112          2       2  Ghidra         FUN_08003c7a
+0x08003CEA  0x01CEA      12          1       2  Ghidra         FUN_08003cea
+0x08003CF6  0x01CF6     128          1       7  Ghidra + REA   FUN_08003cf6
+0x08003D78  0x01D78     112          3       1  Ghidra + REA   FUN_08003d78
+0x08003DEC  0x01DEC       8          1       1  Ghidra         FUN_08003dec
+0x08003DF4  0x01DF4      64          1      15  Ghidra + REA   FUN_08003df4
+0x08003E34  0x01E34      30          1       0  Ghidra         FUN_08003e34
+0x08003E52  0x01E52      32          3       1  Ghidra         FUN_08003e52
+0x08003E72  0x01E72      32          4       1  Ghidra + REA   FUN_08003e72
+0x08003E94  0x01E94     324          1       0  Ghidra         FUN_08003e94
+0x08003FE0  0x01FE0     200          1       3  Ghidra         FUN_08003fe0
+0x080040D8  0x020D8      84          1       2  Ghidra         FUN_080040d8
+0x0800414C  0x0214C      60          1       1  Ghidra         FUN_0800414c
+0x0800418C  0x0218C      76          1       1  Ghidra         FUN_0800418c
+0x080041DC  0x021DC      16          1       1  Ghidra         FUN_080041dc
+0x080042F4  0x022F4      16          1       1  Ghidra         FUN_080042f4
+0x0800436C  0x0236C      74          1       1  Ghidra         FUN_0800436c
+0x080043C4  0x023C4     866          1       0  Ghidra         FUN_080043c4
+0x08004730  0x02730      60          1       1  Ghidra + REA   FUN_08004730
+0x08004770  0x02770     152          1       2  Ghidra + REA   FUN_08004770
+0x0800480C  0x0280C     452          1       3  Ghidra + REA   FUN_0800480c
+0x080049D4  0x029D4      14          1       0  Ghidra         FUN_080049d4
+0x080049E8  0x029E8     104          1       2  Ghidra         FUN_080049e8
+0x08004A5C  0x02A5C      16          3       1  Ghidra + REA   FUN_08004a5c
+0x08004A6C  0x02A6C      28          1       2  Ghidra         FUN_08004a6c
+0x08004A94  0x02A94     132          2      10  Ghidra + REA   FUN_08004a94 / Configuration USART1 et DMA
+0x08004B2C  0x02B2C     124          1       9  Ghidra         FUN_08004b2c / Configuration USART3 et DMA
+0x08004BBC  0x02BBC     328          1       1  Ghidra + REA   FUN_08004bbc
+0x08004D14  0x02D14       8          1       1  Ghidra         FUN_08004d14
+0x08004D1C  0x02D1C      20          6       0  Ghidra + REA   FUN_08004d1c / Entrée section critique
+0x08004D34  0x02D34      36          6       0  Ghidra + REA   FUN_08004d34 / Sortie section critique
+0x08004D5C  0x02D5C      16          2       2  Ghidra + REA   FUN_08004d5c
+0x08004D70  0x02D70     130          1       4  Ghidra         FUN_08004d70
+0x08004E0C  0x02E0C     112          1       4  Ghidra         FUN_08004e0c
+0x08004E84  0x02E84     414          1       8  Ghidra         FUN_08004e84
+0x08005034  0x03034      62          1      11  Ghidra + REA   FUN_08005034 / Initialisation périphériques
+0x0800507C  0x0307C      42          3       1  Ghidra + REA   FUN_0800507c
+0x080050A6  0x030A6      58          1       4  Ghidra         FUN_080050a6
+0x080050E0  0x030E0      44          2       4  Ghidra + REA   FUN_080050e0
+0x0800510C  0x0310C      68          1       8  Ghidra + REA   FUN_0800510c
+0x08005150  0x03150      24          1       1  Ghidra + REA   FUN_08005150
+0x08005168  0x03168      96          1       4  Ghidra         FUN_08005168
+0x080051DC  0x031DC      66          1       2  Ghidra + REA   FUN_080051dc
+0x08005220  0x03220      84          3       3  Ghidra + REA   FUN_08005220
+0x08005278  0x03278      38          2       1  Ghidra + REA   FUN_08005278
+0x0800529E  0x0329E      86          2       4  Ghidra + REA   FUN_0800529e
+0x080052F4  0x032F4      54          2       4  Ghidra         FUN_080052f4
+0x0800532C  0x0332C     574         10       7  Ghidra + REA   FUN_0800532c
+0x08005588  0x03588      84          1       2  Ghidra + REA   FUN_08005588
+0x080055EC  0x035EC      18          1       0  Ghidra         FUN_080055ec
+0x08005600  0x03600      96          2       2  Ghidra + REA   FUN_08005600
+0x08005668  0x03668     122          1       2  Ghidra         FUN_08005668
+0x080056F4  0x036F4      12          1       2  Ghidra + REA   FUN_080056f4
+0x08005700  0x03700      54          0       2  Ghidra         FUN_08005700
+0x080058EC  0x038EC      84          0       2  Ghidra         FUN_080058ec
+0x08005940  0x03940      22          0       1  Ghidra         FUN_08005940
+0x08005994  0x03994      52          1       0  Ghidra         FUN_08005994
+0x08005B00  0x03B00      26          1       0  Ghidra + REA   FUN_08005b00
+0x08005B20  0x03B20      10          1       1  Ghidra + REA   FUN_08005b20
+0x08005B2A  0x03B2A      20          1       4  Ghidra + REA   FUN_08005b2a
+0x08005B3E  0x03B3E       2          0       0  Ghidra         thunk_FUN_08005b40
+0x08005B40  0x03B40       2          0       0  Ghidra         FUN_08005b40
+0x08005B42  0x03B42      64          3       0  Ghidra + REA   FUN_08005b42
+0x08005B82  0x03B82      66          3       0  Ghidra + REA   FUN_08005b82 / CRC-16 initialisé à zéro
+0x08005BC4  0x03BC4      62          2       0  Ghidra + REA   FUN_08005bc4 / CRC-16 avec état initial transmis
+0x08005C04  0x03C04      68          1       0  Ghidra         FUN_08005c04
+0x08005C4C  0x03C4C      42          1       0  Ghidra         FUN_08005c4c
+0x08005C7C  0x03C7C      46          2       0  Ghidra + REA   FUN_08005c7c
+0x08005CAC  0x03CAC     232          1       5  Ghidra         FUN_08005cac
+0x08005DE4  0x03DE4     252          1       3  Ghidra         FUN_08005de4
+0x08005F00  0x03F00     906          1       8  Ghidra         FUN_08005f00
+0x080062B8  0x042B8     118          1       1  Ghidra + REA   FUN_080062b8
+0x08006344  0x04344     324          1       2  Ghidra         FUN_08006344
+0x080064C0  0x044C0      58          1       0  Ghidra         FUN_080064c0
+0x08006508  0x04508     264          1       3  Ghidra         FUN_08006508
+0x08006630  0x04630     146          1       3  Ghidra         FUN_08006630
+0x080066EC  0x046EC     452          1       0  Ghidra         FUN_080066ec / Agrégation drapeaux de défaut
+0x080068D8  0x048D8      32          3       0  Ghidra + REA   FUN_080068d8
+0x080068F8  0x048F8     142          1       4  Ghidra         FUN_080068f8
+0x08006994  0x04994      18          1       1  Ghidra         FUN_08006994
+0x080069AC  0x049AC       8          1       0  Ghidra         FUN_080069ac
+0x080069B8  0x049B8      70          1       6  Ghidra         FUN_080069b8
+0x08006A04  0x04A04      24          3       0  Ghidra + REA   FUN_08006a04
+0x08006A30  0x04A30      26          1       3  Ghidra + REA   FUN_08006a30 / Traitement file USART3
+0x08006A4C  0x04A4C     160          1       7  Ghidra + REA   FUN_08006a4c / Dispatch réception USART1
+0x08006B04  0x04B04      28          1       3  Ghidra + REA   FUN_08006b04 / Retrait d’une trame USART1
+0x08006B20  0x04B20     150          1       1  Ghidra         FUN_08006b20
+0x08006BC0  0x04BC0      36          1       2  Ghidra + REA   FUN_08006bc0 / Enregistrement callback
+0x08006BE8  0x04BE8      36          1       0  Ghidra + REA   FUN_08006be8 / Initialisation table des tâches
+0x08006C14  0x04C14     100          1       0  Ghidra + REA   FUN_08006c14 / Échéances des tâches SysTick
+0x08006C84  0x04C84      48          5       2  Ghidra + REA   FUN_08006c84 / Planification d’une tâche
+0x08006CBC  0x04CBC     122          1       2  Ghidra + REA   FUN_08006cbc / Exécution d’une tâche prête
+0x08006D48  0x04D48     138          1       0  Ghidra         FUN_08006d48
+0x08006DE0  0x04DE0      40          1       1  Ghidra         FUN_08006de0
+0x08006E08  0x04E08      32          1       1  Ghidra         FUN_08006e08
+0x08006E28  0x04E28       8          0       1  Ghidra         IRQ_15
+0x08006E30  0x04E30       8          0       1  Ghidra         IRQ_17
+0x08006E38  0x04E38       4          2       0  Ghidra         FUN_08006e38
+0x08006E3C  0x04E3C      18          1       0  Ghidra + REA   FUN_08006e3c
+0x08006E50  0x04E50     226          4       0  Ghidra + REA   FUN_08006e50
+0x08006F38  0x04F38      24          6       0  Ghidra + REA   FUN_08006f38
+0x08006F50  0x04F50       8          2       0  Ghidra         FUN_08006f50
+0x08006F58  0x04F58      24          2       0  Ghidra         FUN_08006f58
+0x08006F70  0x04F70      60          2       0  Ghidra + REA   FUN_08006f70
+0x08006FAC  0x04FAC      14          2       0  Ghidra + REA   FUN_08006fac
+0x08006FBA  0x04FBA       4          2       0  Ghidra         FUN_08006fba
+0x08006FC0  0x04FC0      52          1       2  Ghidra         FUN_08006fc0
+0x08007000  0x05000      56          1       2  Ghidra         FUN_08007000
+0x08007044  0x05044      38          1       0  Ghidra         FUN_08007044
+0x0800706A  0x0506A      70          1       0  Ghidra         FUN_0800706a
+0x080070B0  0x050B0     128          1       0  Ghidra         FUN_080070b0
+0x08007134  0x05134     162          1       1  Ghidra         FUN_08007134
+0x080071D6  0x051D6       2          0       0  Ghidra         DebugMon_Handler
+0x080071D8  0x051D8     106          1       2  Ghidra + REA   FUN_080071d8
+0x08007268  0x05268       2          1       0  Ghidra         thunk_FUN_0800726e
+0x0800726E  0x0526E      10          0       0  Ghidra         FUN_0800726e
+0x08007274  0x05274     174          1       4  Ghidra         FUN_08007274
+0x08007330  0x05330     186          1       7  Ghidra         FUN_08007330
+0x080075C8  0x055C8     218          0       3  Ghidra         FUN_080075c8
+0x080076BC  0x056BC     174          0       2  Ghidra         FUN_080076bc
+0x0800783C  0x0583C      52          0       0  Ghidra         FUN_0800783c
+0x08007874  0x05874      18          0       2  Ghidra         IRQ_6
+0x08007888  0x05888      34          0       2  Ghidra         IRQ_40
+0x080078B0  0x058B0      70          1       3  Ghidra         FUN_080078b0
+0x080078F6  0x058F6      18          0       2  Ghidra         IRQ_10
+0x08007908  0x05908      92          0       3  Ghidra         IRQ_23
+0x08007970  0x05970       6          9       0  Ghidra         FUN_08007970
+0x0800797C  0x0597C      34          4       0  Ghidra         FUN_0800797c
+0x080079A4  0x059A4     142          4       0  Ghidra + REA   FUN_080079a4
+0x08007A38  0x05A38      30          1       3  Ghidra         FUN_08007a38
+0x08007A68  0x05A68     242          1       1  Ghidra         FUN_08007a68
+0x08007B5A  0x05B5A      50          1       1  Ghidra + REA   FUN_08007b5a
+0x08007B8C  0x05B8C      10          1       1  Ghidra         FUN_08007b8c
+0x08007B98  0x05B98      30          1       1  Ghidra         FUN_08007b98
+0x08007BC4  0x05BC4     202          1       3  Ghidra         FUN_08007bc4
+0x08007C9C  0x05C9C      26          1       2  Ghidra         FUN_08007c9c
+0x08007CC0  0x05CC0      10          1       0  Ghidra         FUN_08007cc0
+0x08007CD0  0x05CD0     194          1       9  Ghidra         FUN_08007cd0
+0x08007DBC  0x05DBC      22          1       2  Ghidra         FUN_08007dbc
+0x08007DD8  0x05DD8     262          1       2  Ghidra         FUN_08007dd8
+0x08007EE0  0x05EE0     206          1       2  Ghidra + REA   FUN_08007ee0
+0x08007FB4  0x05FB4      32          1       1  Ghidra + REA   FUN_08007fb4
+0x08007FD4  0x05FD4     144          1       0  Ghidra         FUN_08007fd4
+0x08008080  0x06080     312          1       1  Ghidra         FUN_08008080
+0x080081D4  0x061D4      12          2       0  Ghidra         FUN_080081d4
+0x080081E4  0x061E4      72          1       0  Ghidra + REA   FUN_080081e4
+0x08008230  0x06230      78          1       2  Ghidra         FUN_08008230
+0x08008284  0x06284      76          1       0  Ghidra         FUN_08008284
+0x080082D4  0x062D4      14          5       0  Ghidra         FUN_080082d4
+0x080082E8  0x062E8      22          1       0  Ghidra         FUN_080082e8
+0x08008304  0x06304      86          4       2  Ghidra         FUN_08008304
+0x08008360  0x06360      18          3       0  Ghidra + REA   FUN_08008360
+0x08008378  0x06378      12          5       0  Ghidra         FUN_08008378
+0x08008390  0x06390      38          2       1  Ghidra         FUN_08008390
+0x080083B8  0x063B8     590          1      17  Ghidra         FUN_080083b8
+0x08008618  0x06618     526          1      12  Ghidra         FUN_08008618
+0x08008838  0x06838     310          1       7  Ghidra         FUN_08008838
+0x08008978  0x06978     104          1       5  Ghidra         FUN_08008978
+0x080089E4  0x069E4     722          1      14  Ghidra         FUN_080089e4
+0x08008CCC  0x06CCC     378          1       7  Ghidra         FUN_08008ccc
+0x08008E50  0x06E50     358          1       9  Ghidra         FUN_08008e50
+0x08008FC0  0x06FC0     274          1      20  Ghidra         FUN_08008fc0
+0x080090D8  0x070D8     944          1      18  Ghidra         FUN_080090d8
+0x08009494  0x07494    1264          1      15  Ghidra         FUN_08009494
+0x0800999C  0x0799C     144          1       7  Ghidra         FUN_0800999c
+0x08009A30  0x07A30     812          1      13  Ghidra         FUN_08009a30
+0x08009D6C  0x07D6C     250          2       8  Ghidra         FUN_08009d6c
+0x08009E70  0x07E70      40          1       1  Ghidra         FUN_08009e70
+0x08009E98  0x07E98      52          7       3  Ghidra         FUN_08009e98
+0x08009ED4  0x07ED4      18          1       1  Ghidra + REA   FUN_08009ed4
+0x08009EE8  0x07EE8     196          1       4  Ghidra         FUN_08009ee8
+0x08009FB8  0x07FB8      28          5       0  Ghidra + REA   FUN_08009fb8
+0x08009FD4  0x07FD4       6          3       0  Ghidra         FUN_08009fd4
+0x08009FDC  0x07FDC     194          2       5  Ghidra         FUN_08009fdc
+0x0800A0AC  0x080AC     172          4       4  Ghidra + REA   FUN_0800a0ac / Écriture d’enregistrement en flash interne
+0x0800A160  0x08160      66          1       0  Ghidra         FUN_0800a160
+0x0800A1B4  0x081B4     226          1       1  Ghidra         FUN_0800a1b4
+0x0800A2B8  0x082B8      44          1       2  Ghidra + REA   FUN_0800a2b8
+0x0800A2F0  0x082F0      72          6       6  Ghidra         FUN_0800a2f0
+0x0800A33C  0x0833C       6          6       0  Ghidra + REA   FUN_0800a33c
+0x0800A348  0x08348      52          1       4  Ghidra         FUN_0800a348
+0x0800A380  0x08380      94          6       4  Ghidra         FUN_0800a380 / Lecture flash SPI externe
+0x0800A3E4  0x083E4      74          1       3  Ghidra + REA   FUN_0800a3e4 / Lecture identifiant flash SPI
+0x0800A434  0x08434      46          2       3  Ghidra         FUN_0800a434
+0x0800A468  0x08468      52          2       4  Ghidra + REA   FUN_0800a468
+0x0800A4A0  0x084A0      92          7       2  Ghidra         FUN_0800a4a0 / Écriture paginée flash SPI
+0x0800A4FC  0x084FC      26          2       3  Ghidra         FUN_0800a4fc
+0x0800A51C  0x0851C     102          1       6  Ghidra         FUN_0800a51c
+0x0800A588  0x08588      58          4       0  Ghidra + REA   FUN_0800a588
+0x0800A5C8  0x085C8     484          8       0  Ghidra + REA   FUN_0800a5c8
+0x0800A7B0  0x087B0      24          7       0  Ghidra + REA   FUN_0800a7b0
+0x0800A7C8  0x087C8      18          7       0  Ghidra         FUN_0800a7c8
+0x0800A7DA  0x087DA       4          8       0  Ghidra + REA   FUN_0800a7da
+0x0800A7DE  0x087DE       4          9       0  Ghidra + REA   FUN_0800a7de
+0x0800A7E2  0x087E2      10          4       0  Ghidra + REA   FUN_0800a7e2
+0x0800A7EC  0x087EC       6          1       0  Ghidra         FUN_0800a7ec
+0x0800A7F8  0x087F8      60          3       0  Ghidra         FUN_0800a7f8
+0x0800A834  0x08834      50          1       1  Ghidra         FUN_0800a834
+0x0800A878  0x08878       6          1       0  Ghidra         FUN_0800a878
+0x0800A884  0x08884     168          1       4  Ghidra         FUN_0800a884
+0x0800A938  0x08938     260          2       2  Ghidra         FUN_0800a938
+0x0800AA44  0x08A44       8          1       0  Ghidra         FUN_0800aa44
+0x0800AA50  0x08A50      54         25       0  Ghidra         FUN_0800aa50
+0x0800AA90  0x08A90      94         10       2  Ghidra + REA   FUN_0800aa90
+0x0800AAF0  0x08AF0       6          2       0  Ghidra         FUN_0800aaf0
+0x0800AAFC  0x08AFC      14          1       1  Ghidra         FUN_0800aafc
+0x0800AB10  0x08B10      56          1       2  Ghidra         FUN_0800ab10
+0x0800AB58  0x08B58      50          1       2  Ghidra         FUN_0800ab58
+0x0800AB98  0x08B98       8          1       0  Ghidra         FUN_0800ab98
+0x0800ABA4  0x08BA4       6          1       0  Ghidra         FUN_0800aba4
+0x0800ABB0  0x08BB0       6          1       0  Ghidra         FUN_0800abb0
+0x0800ABBC  0x08BBC       8          1       0  Ghidra         FUN_0800abbc
+0x0800ABC8  0x08BC8       8          1       0  Ghidra         FUN_0800abc8
+0x0800ABD4  0x08BD4       6          1       0  Ghidra         FUN_0800abd4
+0x0800ABE0  0x08BE0       6          1       0  Ghidra         FUN_0800abe0
+0x0800ABEC  0x08BEC     388          2       1  Ghidra         FUN_0800abec
+0x0800AD90  0x08D90       6          2       0  Ghidra         FUN_0800ad90
+0x0800AD9C  0x08D9C       8          1       0  Ghidra         FUN_0800ad9c
+0x0800ADA8  0x08DA8       6          1       0  Ghidra         FUN_0800ada8
+0x0800ADB4  0x08DB4       6          1       0  Ghidra         FUN_0800adb4
+0x0800ADC0  0x08DC0       6          1       0  Ghidra         FUN_0800adc0
+0x0800ADCC  0x08DCC       6          1       0  Ghidra         FUN_0800adcc
+0x0800ADD8  0x08DD8       6          1       0  Ghidra         FUN_0800add8
+0x0800ADE4  0x08DE4      36          1       0  Ghidra         FUN_0800ade4
+0x0800AE14  0x08E14       6          5       0  Ghidra         FUN_0800ae14
+0x0800AE20  0x08E20       8          2       0  Ghidra         FUN_0800ae20
+0x0800AE2C  0x08E2C       6          1       0  Ghidra         FUN_0800ae2c
+0x0800AE38  0x08E38       6          1       0  Ghidra         FUN_0800ae38
+0x0800AE44  0x08E44       6          1       0  Ghidra         FUN_0800ae44
+0x0800AE50  0x08E50      24          1       0  Ghidra         FUN_0800ae50
+0x0800AE70  0x08E70      24          1       0  Ghidra         FUN_0800ae70
+0x0800AE90  0x08E90       6          1       0  Ghidra         FUN_0800ae90
+0x0800AE9C  0x08E9C      18          1       0  Ghidra         FUN_0800ae9c
+0x0800AEB4  0x08EB4      14          1       0  Ghidra         FUN_0800aeb4
+0x0800AECC  0x08ECC      18          4       0  Ghidra         FUN_0800aecc
+0x0800AEE8  0x08EE8      18          4       0  Ghidra         FUN_0800aee8
+0x0800AF04  0x08F04      14          1       0  Ghidra         FUN_0800af04
+0x0800AF18  0x08F18       8          1       0  Ghidra         FUN_0800af18
+0x0800AF24  0x08F24      18          2       0  Ghidra         FUN_0800af24
+0x0800AF40  0x08F40      16          1       0  Ghidra         FUN_0800af40
+0x0800AF58  0x08F58      26          5       0  Ghidra         FUN_0800af58
+0x0800AF7C  0x08F7C     198          1       2  Ghidra         FUN_0800af7c
+0x0800B048  0x09048      84          2       2  Ghidra + REA   FUN_0800b048
+0x0800B0A0  0x090A0     136          2       5  Ghidra + REA   FUN_0800b0a0
+0x0800B130  0x09130       2          0       0  Ghidra         thunk_FUN_0800b132
+0x0800B132  0x09132       2          0       0  Ghidra         FUN_0800b132
+0x0800B134  0x09134     682          1       1  Ghidra         FUN_0800b134
+0x0800B400  0x09400      50          1       0  Ghidra         FUN_0800b400
+0x0800B438  0x09438      66          1       0  Ghidra         FUN_0800b438
+0x0800B480  0x09480       2          1       0  Ghidra         FUN_0800b480
+0x0800B482  0x09482      12          1       2  Ghidra         FUN_0800b482
+0x0800B490  0x09490     204          1       0  Ghidra         FUN_0800b490
+0x0800B57C  0x0957C     210          1       0  Ghidra         FUN_0800b57c
+0x0800B678  0x09678      86          1       1  Ghidra         FUN_0800b678
+0x0800B6DC  0x096DC      52          0       2  Ghidra         IRQ_34
+0x0800B714  0x09714      52          0       2  Ghidra         IRQ_33
+0x0800B74C  0x0974C      58          1       0  Ghidra         FUN_0800b74c
+0x0800B794  0x09794      42          5       0  Ghidra         FUN_0800b794
+0x0800B7BE  0x097BE      12          1       0  Ghidra         FUN_0800b7be
+0x0800B7CA  0x097CA      24          9       0  Ghidra         FUN_0800b7ca
+0x0800B7E2  0x097E2      18          3       0  Ghidra         FUN_0800b7e2
+0x0800B7F4  0x097F4      50          3       1  Ghidra         FUN_0800b7f4
+0x0800B82C  0x0982C      24          4       0  Ghidra         FUN_0800b82c
+0x0800B844  0x09844      24          4       0  Ghidra         FUN_0800b844
+0x0800B85C  0x0985C      24          9       0  Ghidra         FUN_0800b85c
+0x0800B874  0x09874      58          6       0  Ghidra         FUN_0800b874
+0x0800B8AE  0x098AE      26          2       0  Ghidra         FUN_0800b8ae
+0x0800B8C8  0x098C8     222          2       1  Ghidra         FUN_0800b8c8
+0x0800B9B4  0x099B4       8          2       0  Ghidra         FUN_0800b9b4
+0x0800B9BC  0x099BC      18          3       0  Ghidra         FUN_0800b9bc
+0x0800B9CE  0x099CE       4          3       0  Ghidra         FUN_0800b9ce
+0x0800B9D4  0x099D4       6          1       0  Ghidra + REA   FUN_0800b9d4
+0x0800B9E0  0x099E0      10          1       0  Ghidra + REA   FUN_0800b9e0
+0x0800B9F0  0x099F0      10          2       0  Ghidra + REA   FUN_0800b9f0
+0x0800BA00  0x09A00       6          1       0  Ghidra + REA   FUN_0800ba00
+0x0800BA0C  0x09A0C       6          1       0  Ghidra + REA   FUN_0800ba0c
+0x0800BA18  0x09A18       8          1       1  Ghidra         FUN_0800ba18
+0x0800BA20  0x09A20      34          1       5  Ghidra + REA   FUN_0800ba20
+0x0800BA44  0x09A44      80          1       3  Ghidra + REA   FUN_0800ba44 / Initialisation du planificateur et des callbacks
+0x0800BAA4  0x09AA4      86          1       1  Ghidra + REA   FUN_0800baa4
+0x0800BB08  0x09B08      54          1       1  Ghidra + REA   FUN_0800bb08
+0x0800BB44  0x09B44      24          1       5  Ghidra + REA   FUN_0800bb44
+0x0800BB5C  0x09B5C     184          1       0  Ghidra + REA   FUN_0800bb5c
+0x0800BC18  0x09C18      72          1       0  Ghidra + REA   FUN_0800bc18
+0x0800BC64  0x09C64     330          1       0  Ghidra + REA   FUN_0800bc64
+0x0800BDB4  0x09DB4      36          1       0  Ghidra + REA   FUN_0800bdb4
+0x0800BDDC  0x09DDC     386          1       0  Ghidra + REA   FUN_0800bddc
+0x0800BF64  0x09F64      12          1       2  Ghidra + REA   FUN_0800bf64
+0x0800BF70  0x09F70      28          1       6  Ghidra + REA   FUN_0800bf70
+0x0800BF8C  0x09F8C     258          1       0  Ghidra + REA   FUN_0800bf8c
+0x0800C0A0  0x0A0A0     160          1       0  Ghidra + REA   FUN_0800c0a0
+0x0800C14C  0x0A14C     522          1       0  Ghidra + REA   FUN_0800c14c
+0x0800C368  0x0A368      42          1       0  Ghidra + REA   FUN_0800c368
+0x0800C39C  0x0A39C     656          1       0  Ghidra + REA   FUN_0800c39c
+0x0800C64C  0x0A64C      64          1       0  Ghidra + REA   FUN_0800c64c
+0x0800C6A4  0x0A6A4       6          3       0  Ghidra         FUN_0800c6a4
+0x0800C6B0  0x0A6B0     146          1       0  Ghidra         FUN_0800c6b0 / Sélection famille de messages
+0x0800C788  0x0A788      96          1       2  Ghidra + REA   FUN_0800c788
+0x0800C7EC  0x0A7EC     184          1       1  Ghidra         FUN_0800c7ec
+0x0800C8C4  0x0A8C4      66          2       1  Ghidra         FUN_0800c8c4
+0x0800C910  0x0A910      70          2       1  Ghidra         FUN_0800c910
+0x0800C960  0x0A960     170          1       3  Ghidra         FUN_0800c960
+0x0800CA18  0x0AA18     170          1       3  Ghidra         FUN_0800ca18
+0x0800CAD0  0x0AAD0      58          4       0  Ghidra         FUN_0800cad0
+0x0800CB0C  0x0AB0C     220         12       7  Ghidra         FUN_0800cb0c
+0x0800CBF0  0x0ABF0     212          2       7  Ghidra         FUN_0800cbf0
+0x0800CCCC  0x0ACCC     196         11       7  Ghidra         FUN_0800cccc
+0x0800CD9C  0x0AD9C     188          2       7  Ghidra         FUN_0800cd9c
+0x0800CE64  0x0AE64      52          2       2  Ghidra         FUN_0800ce64
+0x0800CE98  0x0AE98      52          4       2  Ghidra         FUN_0800ce98
+0x0800CECC  0x0AECC     200          1       3  Ghidra         FUN_0800cecc
+0x0800CF94  0x0AF94     250          6      10  Ghidra + REA   FUN_0800cf94
+0x0800D098  0x0B098      96          1       2  Ghidra         FUN_0800d098
+0x0800D0F8  0x0B0F8      60          1       2  Ghidra         FUN_0800d0f8
+0x0800D138  0x0B138     446          1       5  Ghidra         FUN_0800d138
+0x0800D300  0x0B300     130          1       3  Ghidra         FUN_0800d300
+0x0800D384  0x0B384     232          1       8  Ghidra         FUN_0800d384
+0x0800D474  0x0B474      82          2       4  Ghidra         FUN_0800d474
+0x0800D4CC  0x0B4CC      98          2       4  Ghidra         FUN_0800d4cc
+0x0800D538  0x0B538      66          2       4  Ghidra         FUN_0800d538
+0x0800D580  0x0B580      28          1       2  Ghidra         FUN_0800d580
+0x0800D59C  0x0B59C     118          0       6  Ghidra         FUN_0800d59c
+0x0800D618  0x0B618     538          0      11  Ghidra         FUN_0800d618
+0x0800D854  0x0B854      10          1       0  Ghidra         FUN_0800d854
+0x0800D860  0x0B860      94          1       1  Ghidra         FUN_0800d860
+0x0800D8C8  0x0B8C8      18          2       0  Ghidra         FUN_0800d8c8
+0x0800D8DC  0x0B8DC     128          2       2  Ghidra         FUN_0800d8dc
+0x0800D968  0x0B968      16          2       0  Ghidra         FUN_0800d968
+0x0800D978  0x0B978     396          0      10  Ghidra         FUN_0800d978 / Transaction de lecture I2C
+0x0800DB14  0x0BB14     316          0       9  Ghidra         FUN_0800db14 / Transaction d’écriture I2C
+0x0800DC5C  0x0BC5C      40          2       1  Ghidra         FUN_0800dc5c
+0x0800DC84  0x0BC84      54          1       2  Ghidra         FUN_0800dc84
+0x0800DCBA  0x0BCBA       2          0       0  Ghidra         thunk_FUN_0800dcbc
+0x0800DCBC  0x0BCBC       2          0       0  Ghidra         FUN_0800dcbc
+0x0800DD50  0x0BD50     280          0       2  Ghidra         FUN_0800dd50
+0x0800DE6C  0x0BE6C     142          0       2  Ghidra         FUN_0800de6c
+0x0800DEFC  0x0BEFC      74          0       0  Ghidra         FUN_0800defc
+0x0800DF58  0x0BF58     210          2       1  Ghidra         FUN_0800df58
+0x0800E02C  0x0C02C      92          1       0  Ghidra         FUN_0800e02c
+0x0800E098  0x0C098      24          1       5  Ghidra         FUN_0800e098
+0x0800E0B0  0x0C0B0       2          0       0  Ghidra         NMI_Handler
+0x0800E0B4  0x0C0B4     100          4       0  Ghidra + REA   FUN_0800e0b4
+0x0800E124  0x0C124      10          1       0  Ghidra + REA   FUN_0800e124
+0x0800E138  0x0C138      26          1       1  Ghidra + REA   FUN_0800e138
+0x0800E158  0x0C158     164          1       4  Ghidra + REA   FUN_0800e158
+0x0800E200  0x0C200      12          1       1  Ghidra + REA   FUN_0800e200
+0x0800E20C  0x0C20C     128          3       8  Ghidra         FUN_0800e20c
+0x0800E29C  0x0C29C       6          1       0  Ghidra + REA   FUN_0800e29c
+0x0800E2A8  0x0C2A8      84          1       0  Ghidra         FUN_0800e2a8
+0x0800E304  0x0C304      96          1       2  Ghidra + REA   FUN_0800e304
+0x0800E368  0x0C368     172          2       3  Ghidra + REA   FUN_0800e368
+0x0800E420  0x0C420      60          1       2  Ghidra + REA   FUN_0800e420
+0x0800E464  0x0C464      20          1       0  Ghidra         FUN_0800e464
+0x0800E478  0x0C478      18          1       0  Ghidra         FUN_0800e478
+0x0800E490  0x0C490      30          1       0  Ghidra         FUN_0800e490
+0x0800E4B4  0x0C4B4      18          3       0  Ghidra + REA   FUN_0800e4b4
+0x0800E4CC  0x0C4CC      70          1       0  Ghidra + REA   FUN_0800e4cc
+0x0800E518  0x0C518      34          1       0  Ghidra + REA   FUN_0800e518
+0x0800E540  0x0C540      58          3       0  Ghidra + REA   FUN_0800e540
+0x0800E580  0x0C580      18          3       0  Ghidra + REA   FUN_0800e580
+0x0800E598  0x0C598      20          3       0  Ghidra + REA   FUN_0800e598
+0x0800E5B0  0x0C5B0      56          2       0  Ghidra + REA   FUN_0800e5b0
+0x0800E5F0  0x0C5F0      22          1       0  Ghidra + REA   FUN_0800e5f0
+0x0800E60C  0x0C60C      18          3       0  Ghidra + REA   FUN_0800e60c
+0x0800E624  0x0C624      26          6       0  Ghidra + REA   FUN_0800e624
+0x0800E644  0x0C644      26          1       0  Ghidra         FUN_0800e644
+0x0800E664  0x0C664      26          5       0  Ghidra + REA   FUN_0800e664
+0x0800E684  0x0C684      26          3       0  Ghidra         FUN_0800e684
+0x0800E6A4  0x0C6A4      26          7       0  Ghidra + REA   FUN_0800e6a4
+0x0800E6C4  0x0C6C4      26          2       0  Ghidra         FUN_0800e6c4
+0x0800E6E4  0x0C6E4       6          1       0  Ghidra + REA   FUN_0800e6e4
+0x0800E6F0  0x0C6F0       6          2       0  Ghidra + REA   FUN_0800e6f0
+0x0800E6FC  0x0C6FC       6          1       0  Ghidra + REA   FUN_0800e6fc
+0x0800E708  0x0C708     302          3       0  Ghidra         FUN_0800e708
+0x0800E858  0x0C858      56          7       0  Ghidra + REA   FUN_0800e858
+0x0800E894  0x0C894      10          3       0  Ghidra + REA   FUN_0800e894
+0x0800E8A4  0x0C8A4      56          1       1  Ghidra + REA   FUN_0800e8a4
+0x0800E8DC  0x0C8DC      56          1       1  Ghidra + REA   FUN_0800e8dc
+0x0800E914  0x0C914      56          3       1  Ghidra + REA   FUN_0800e914
+0x0800E94C  0x0C94C      54          2       7  Ghidra         FUN_0800e94c
+0x0800E984  0x0C984      30          1       1  Ghidra         FUN_0800e984
+0x0800E9A8  0x0C9A8      22          4       0  Ghidra + REA   FUN_0800e9a8
+0x0800E9BE  0x0C9BE      28          2       0  Ghidra         FUN_0800e9be
+0x0800E9DC  0x0C9DC      28          2       0  Ghidra         FUN_0800e9dc
+0x0800E9FC  0x0C9FC      58          1       0  Ghidra         FUN_0800e9fc
+0x0800EA3C  0x0CA3C     204          2       5  Ghidra + REA   FUN_0800ea3c
+0x0800EB10  0x0CB10      42          1       0  Ghidra         FUN_0800eb10
+0x0800EB40  0x0CB40     116          2       0  Ghidra         FUN_0800eb40
+0x0800EBB8  0x0CBB8      76          3       0  Ghidra         FUN_0800ebb8
+0x0800EC08  0x0CC08      14          3       0  Ghidra         FUN_0800ec08
+0x0800EC1C  0x0CC1C      68          1       1  Ghidra + REA   FUN_0800ec1c
+0x0800EC68  0x0CC68      80          1       0  Ghidra         FUN_0800ec68
+0x0800ECBC  0x0CCBC      72          1       1  Ghidra + REA   FUN_0800ecbc
+0x0800ED0C  0x0CD0C     110          1       2  Ghidra + REA   FUN_0800ed0c
+0x0800ED80  0x0CD80     196          2       5  Ghidra + REA   FUN_0800ed80
+0x0800EE4C  0x0CE4C      22          1       0  Ghidra         FUN_0800ee4c
+0x0800EE68  0x0CE68       8          0       1  Ghidra         IRQ_3
+0x0800EE70  0x0CE70      92          3       0  Ghidra + REA   FUN_0800ee70
+0x0800EED0  0x0CED0      16          1       3  Ghidra + REA   FUN_0800eed0
+0x0800EEE0  0x0CEE0     128          4       2  Ghidra         FUN_0800eee0
+0x0800EF60  0x0CF60      84          0       2  Ghidra         FUN_0800ef60
+0x0800EFB8  0x0CFB8      78          1       2  Ghidra         FUN_0800efb8
+0x0800F00C  0x0D00C     534          1       7  Ghidra + REA   FUN_0800f00c
+0x0800F240  0x0D240      82          1       2  Ghidra         FUN_0800f240
+0x0800F33C  0x0D33C      84          1       1  Ghidra         FUN_0800f33c
+0x0800F39C  0x0D39C     202          6       3  Ghidra         FUN_0800f39c
+0x0800F46C  0x0D46C     182          4       4  Ghidra         FUN_0800f46c
+0x0800F534  0x0D534     152          2       6  Ghidra         FUN_0800f534
+0x0800F5D4  0x0D5D4     146          1       6  Ghidra         FUN_0800f5d4
+0x0800F670  0x0D670     110          1       6  Ghidra         FUN_0800f670
+0x0800F6E4  0x0D6E4      36          1       1  Ghidra         FUN_0800f6e4
+0x0800F70C  0x0D70C      36          1       1  Ghidra         FUN_0800f70c
+0x0800F734  0x0D734      36          1       1  Ghidra         FUN_0800f734
+0x0800F75C  0x0D75C      36          1       1  Ghidra         FUN_0800f75c
+0x0800F784  0x0D784      36          1       1  Ghidra         FUN_0800f784
+0x0800F7AC  0x0D7AC      36          1       1  Ghidra         FUN_0800f7ac
+0x0800F7D4  0x0D7D4      36          1       1  Ghidra         FUN_0800f7d4
+0x0800F7FC  0x0D7FC      36          1       1  Ghidra         FUN_0800f7fc
+0x0800F824  0x0D824      36          1       1  Ghidra         FUN_0800f824
+0x0800F84C  0x0D84C       2          1       0  Ghidra         FUN_0800f84c
+0x0800F850  0x0D850      36          1       1  Ghidra         FUN_0800f850
+0x0800F878  0x0D878     190          2       4  Ghidra         FUN_0800f878 / Sauvegarde redondante de données de fonctionnement
+0x0800F938  0x0D938     970          3       4  Ghidra         FUN_0800f938
+0x0800FD2C  0x0DD2C      84          1       0  Ghidra         FUN_0800fd2c
+0x0800FD80  0x0DD80      60          2       0  Ghidra         FUN_0800fd80 / Reset système par AIRCR
+0x0800FDC4  0x0DDC4      58          0       2  Ghidra         FUN_0800fdc4
+0x0800FE08  0x0DE08     144          1       2  Ghidra + REA   FUN_0800fe08
+0x0800FEA4  0x0DEA4      42          1       0  Ghidra + REA   FUN_0800fea4
+0x0800FED4  0x0DED4      54          1       0  Ghidra + REA   FUN_0800fed4
+0x0800FF10  0x0DF10     332          1       7  Ghidra         FUN_0800ff10 / Analyseur secondaire USART3
+0x0801006C  0x0E06C      62          1       0  Ghidra + REA   FUN_0801006c
+0x080100B4  0x0E0B4     164          1       0  Ghidra + REA   FUN_080100b4
+0x08010160  0x0E160      24          2       1  Ghidra         FUN_08010160
+0x0801017C  0x0E17C     128          2       3  Ghidra         FUN_0801017c
+0x08010200  0x0E200     198          1       5  Ghidra         FUN_08010200
+0x080102CC  0x0E2CC      44          1       1  Ghidra         FUN_080102cc
+0x080102FC  0x0E2FC     104          1       3  Ghidra         FUN_080102fc
+0x0801036C  0x0E36C     114          2       1  Ghidra         FUN_0801036c
+0x080103E4  0x0E3E4       6          1       0  Ghidra         FUN_080103e4
+0x080103EC  0x0E3EC      24          2       1  Ghidra         FUN_080103ec
+0x08010408  0x0E408     566          1       3  Ghidra         FUN_08010408
+0x08010644  0x0E644       6          1       0  Ghidra         FUN_08010644
+0x0801064A  0x0E64A       6          1       0  Ghidra         FUN_0801064a
+0x08010650  0x0E650       6          1       0  Ghidra         FUN_08010650
+0x08010658  0x0E658     126          1       7  Ghidra         FUN_08010658
+0x080106EC  0x0E6EC      18          1       1  Ghidra         FUN_080106ec
+0x08010704  0x0E704      54          1       1  Ghidra         FUN_08010704
+0x08010740  0x0E740     190          1       2  Ghidra         FUN_08010740
+0x08010808  0x0E808     592          1       7  Ghidra         FUN_08010808
+0x08010A64  0x0EA64     504          1       3  Ghidra         FUN_08010a64
+0x08010C70  0x0EC70     352          1      13  Ghidra         FUN_08010c70
+0x08010DDC  0x0EDDC      98          1       2  Ghidra + REA   FUN_08010ddc
+0x08010E48  0x0EE48     298          1       1  Ghidra         FUN_08010e48
+0x08010F78  0x0EF78     140          1       1  Ghidra + REA   FUN_08010f78
+0x08011010  0x0F010      20          1       0  Ghidra         FUN_08011010
+0x08011024  0x0F024      20          1       0  Ghidra         FUN_08011024
+0x08011038  0x0F038     262          1       3  Ghidra         FUN_08011038
+0x0801114C  0x0F14C     156          1       5  Ghidra         FUN_0801114c
+0x080111EC  0x0F1EC     142          1       1  Ghidra         FUN_080111ec
+0x08011290  0x0F290      94          1       0  Ghidra         FUN_08011290
+0x08011304  0x0F304      88          1       0  Ghidra         FUN_08011304
+0x0801136C  0x0F36C     148          1       0  Ghidra         FUN_0801136c
+0x0801140C  0x0F40C     410          1       0  Ghidra         FUN_0801140c
+0x080115C4  0x0F5C4     192          1       0  Ghidra         FUN_080115c4
+0x08011694  0x0F694     746          1       0  Ghidra         FUN_08011694
+0x08011994  0x0F994     564          1       0  Ghidra         FUN_08011994
+0x08011BF8  0x0FBF8     190          1       0  Ghidra         FUN_08011bf8
+0x08011CD0  0x0FCD0     194          1       0  Ghidra         FUN_08011cd0
+0x08011DAC  0x0FDAC     174          1       0  Ghidra         FUN_08011dac
+0x08011E74  0x0FE74     174          1       0  Ghidra         FUN_08011e74
+0x08011F3C  0x0FF3C    1072          1       0  Ghidra         FUN_08011f3c
+0x080123B8  0x103B8     158          1       0  Ghidra         FUN_080123b8
+0x08012468  0x10468     166          1       0  Ghidra         FUN_08012468
+0x08012524  0x10524     142          1       0  Ghidra         FUN_08012524
+0x080125C4  0x105C4     194          1       0  Ghidra         FUN_080125c4
+0x080126A0  0x106A0      24          2       0  Ghidra + REA   FUN_080126a0
+0x080126B8  0x106B8      28          1       3  Ghidra         FUN_080126b8
+0x080126D8  0x106D8      54          1       1  Ghidra         FUN_080126d8
+0x08012718  0x10718      18          1       0  Ghidra + REA   FUN_08012718
+0x0801272A  0x1072A       6          1       0  Ghidra + REA   FUN_0801272a
+0x08012730  0x10730       4          1       0  Ghidra + REA   FUN_08012730
+0x08012734  0x10734      60          1       0  Ghidra + REA   FUN_08012734
+0x08012770  0x10770      16          1       2  Ghidra         FUN_08012770
+0x08012780  0x10780       8          2       1  Ghidra + REA   FUN_08012780
+0x08012788  0x10788      92          1       4  Ghidra + REA   FUN_08012788
+0x080127EC  0x107EC     126          1       3  Ghidra + REA   FUN_080127ec
+0x08012870  0x10870      98          8       3  Ghidra + REA   FUN_08012870
+0x080128D8  0x108D8      26          1       0  Ghidra + REA   FUN_080128d8
+0x080128FC  0x108FC       2          0       0  Ghidra         SVC_Handler
+0x08012900  0x10900      52          1       0  Ghidra + REA   FUN_08012900
+0x0801293C  0x1093C     118          1       0  Ghidra         FUN_0801293c
+0x080129C4  0x109C4      40          1       0  Ghidra         FUN_080129c4
+0x080129F4  0x109F4      34          1       0  Ghidra         FUN_080129f4
+0x08012A20  0x10A20       8          1       1  Ghidra         FUN_08012a20
+0x08012A28  0x10A28      40          1       0  Ghidra         FUN_08012a28
+0x08012A5C  0x10A5C      96          1       2  Ghidra         FUN_08012a5c
+0x08012ABC  0x10ABC     206          1       1  Ghidra         FUN_08012abc / Séquence horloge après reset
+0x08012BA0  0x10BA0     308          1      14  Ghidra + REA   FUN_08012ba0
+0x08012CDC  0x10CDC     298          1      14  Ghidra + REA   FUN_08012cdc
+0x08012E10  0x10E10      74          2      10  Ghidra + REA   FUN_08012e10
+0x08012E5C  0x10E5C       6          3       0  Ghidra         FUN_08012e5c
+0x08012E68  0x10E68       8          1       0  Ghidra         FUN_08012e68
+0x08012E74  0x10E74       8          1       0  Ghidra         FUN_08012e74
+0x08012E80  0x10E80       8          1       0  Ghidra         FUN_08012e80
+0x08012E8C  0x10E8C      12          1       0  Ghidra         FUN_08012e8c
+0x08012EA0  0x10EA0       8          1       0  Ghidra         FUN_08012ea0
+0x08012EAC  0x10EAC       6          1       0  Ghidra         FUN_08012eac
+0x08012EB8  0x10EB8       8          1       0  Ghidra         FUN_08012eb8
+0x08012EC4  0x10EC4       8          1       0  Ghidra         FUN_08012ec4
+0x08012ED0  0x10ED0      62          1       0  Ghidra         FUN_08012ed0
+0x08012F18  0x10F18       8          2       0  Ghidra         FUN_08012f18
+0x08012F24  0x10F24       6          3       0  Ghidra         FUN_08012f24
+0x08012F30  0x10F30       6          3       0  Ghidra         FUN_08012f30
+0x08012F3C  0x10F3C       6          2       0  Ghidra         FUN_08012f3c
+0x08012F48  0x10F48       6          2       0  Ghidra         FUN_08012f48
+0x08012F54  0x10F54       6          2       0  Ghidra         FUN_08012f54
+0x08012F60  0x10F60      18          1       0  Ghidra         FUN_08012f60
+0x08012F7C  0x10F7C       6          1       0  Ghidra         FUN_08012f7c
+0x08012F88  0x10F88      20          1       0  Ghidra         FUN_08012f88
+0x08012FA4  0x10FA4       6          2       0  Ghidra         FUN_08012fa4
+0x08012FB0  0x10FB0       6          2       0  Ghidra         FUN_08012fb0
+0x08012FBC  0x10FBC       8          2       0  Ghidra         FUN_08012fbc
+0x08012FC8  0x10FC8       8          2       0  Ghidra         FUN_08012fc8
+0x08012FD4  0x10FD4       8          2       0  Ghidra         FUN_08012fd4
+0x08012FE0  0x10FE0       8          2       0  Ghidra         FUN_08012fe0
+0x08012FEC  0x10FEC       6          2       0  Ghidra         FUN_08012fec
+0x08012FF8  0x10FF8       6          2       0  Ghidra         FUN_08012ff8
+0x08013004  0x11004       8          2       0  Ghidra         FUN_08013004
+0x08013010  0x11010       8          2       0  Ghidra         FUN_08013010
+0x0801301C  0x1101C       8          2       0  Ghidra         FUN_0801301c
+0x08013028  0x11028       6          1       0  Ghidra         FUN_08013028
+0x08013034  0x11034      30          1       0  Ghidra         FUN_08013034
+0x0801305C  0x1105C       8          1       0  Ghidra         FUN_0801305c
+0x08013068  0x11068       8          1       0  Ghidra         FUN_08013068
+0x08013074  0x11074       8          1       0  Ghidra         FUN_08013074
+0x08013080  0x11080       8          1       0  Ghidra         FUN_08013080
+0x0801308C  0x1108C       6          1       0  Ghidra         FUN_0801308c
+0x08013098  0x11098       8          1       0  Ghidra         FUN_08013098
+0x080130A4  0x110A4       8          1       0  Ghidra         FUN_080130a4
+0x080130B0  0x110B0      18          1       0  Ghidra         FUN_080130b0
+0x080130CC  0x110CC       6          1       0  Ghidra         FUN_080130cc
+0x080130D8  0x110D8       6          1       0  Ghidra         FUN_080130d8
+0x080130E4  0x110E4       8          1       0  Ghidra         FUN_080130e4
+0x080130F0  0x110F0      10          1       1  Ghidra         FUN_080130f0
+0x080130FC  0x110FC     398          1       8  Ghidra         FUN_080130fc
+0x080132BC  0x112BC     126          1       0  Ghidra         FUN_080132bc
+0x08013350  0x11350     608          1       1  Ghidra         FUN_08013350
+0x080135EC  0x115EC     108          1       0  Ghidra         FUN_080135ec
+0x08013668  0x11668      12          1       1  Ghidra         FUN_08013668
+0x08013674  0x11674     168          1       6  Ghidra         FUN_08013674
+0x08013724  0x11724     166          1       7  Ghidra         FUN_08013724
+0x080137D4  0x117D4     172          1       7  Ghidra         FUN_080137d4
+0x08013888  0x11888      12          1       1  Ghidra         FUN_08013888
+0x08013894  0x11894     198          1       4  Ghidra         FUN_08013894
+0x08013978  0x11978      32          1       7  Ghidra         FUN_08013978
+0x08013998  0x11998      44          1      10  Ghidra         FUN_08013998
+0x080139C4  0x119C4      32          1       7  Ghidra         FUN_080139c4
+0x080139E4  0x119E4     434          1       5  Ghidra + REA   FUN_080139e4 / Transit SPI et contrôle par relecture
+0x08013BAC  0x11BAC     130          1       0  Ghidra         FUN_08013bac
+0x08013C3C  0x11C3C      34          1       1  Ghidra + REA   FUN_08013c3c
+0x08013C5E  0x11C5E      38          1       4  Ghidra + REA   FUN_08013c5e
+0x08013C84  0x11C84      40          1       0  Ghidra         FUN_08013c84
+0x08013CAC  0x11CAC       8          0       1  Ghidra + REA   SysTick_Handler / Gestionnaire SysTick
+0x08013CB4  0x11CB4     188          1       1  Ghidra + REA   Early_System_Init / Initialisation matérielle précoce
+0x08013D98  0x11D98      58          1       1  Ghidra         FUN_08013d98
+0x08013DE8  0x11DE8    1284          1      17  Ghidra         FUN_08013de8 / États d’alimentation et de supervision
+0x0801438C  0x1238C      48          1       2  Ghidra         FUN_0801438c
+0x080143C0  0x123C0      10          1       1  Ghidra         FUN_080143c0
+0x080143D0  0x123D0       2          1       0  Ghidra         FUN_080143d0
+0x080143D4  0x123D4      76          1       5  Ghidra         FUN_080143d4
+0x08014428  0x12428      22          1       1  Ghidra         FUN_08014428
+0x08014444  0x12444      26          1       2  Ghidra         FUN_08014444
+0x08014464  0x12464       2          1       0  Ghidra         FUN_08014464
+0x08014466  0x12466       2          1       0  Ghidra         FUN_08014466
+0x08014468  0x12468       2          1       0  Ghidra         FUN_08014468
+0x0801446A  0x1246A       2          1       0  Ghidra         FUN_0801446a
+0x0801446C  0x1246C       2          1       0  Ghidra         FUN_0801446c
+0x08014470  0x12470      76          1       9  Ghidra         FUN_08014470
+0x080144C0  0x124C0      60          1       5  Ghidra + REA   FUN_080144c0 / Traitement rapide des deux ports série
+0x08014500  0x12500      40          1       2  Ghidra         FUN_08014500
+0x0801452C  0x1252C       2          1       0  Ghidra         FUN_0801452c
+0x08014530  0x12530      38          1       5  Ghidra         FUN_08014530
+0x0801455C  0x1255C      22          1       1  Ghidra         FUN_0801455c
+0x08014578  0x12578      26          1       1  Ghidra         FUN_08014578
+0x08014598  0x12598      38          1       1  Ghidra         FUN_08014598
+0x080145C8  0x125C8      42          1       2  Ghidra         FUN_080145c8
+0x080145FC  0x125FC      42          1       2  Ghidra         FUN_080145fc
+0x08014630  0x12630      28          1       2  Ghidra         FUN_08014630
+0x08014650  0x12650      38          1       1  Ghidra         FUN_08014650
+0x08014680  0x12680      22          1       1  Ghidra         FUN_08014680
+0x0801469C  0x1269C      56          1       4  Ghidra         FUN_0801469c / Surveillance du transfert
+0x080146D8  0x126D8      50          1      10  Ghidra         FUN_080146d8
+0x08014710  0x12710      32          1       1  Ghidra         FUN_08014710
+0x08014738  0x12738       2          1       0  Ghidra         FUN_08014738
+0x0801473A  0x1273A       2          1       0  Ghidra         FUN_0801473a
+0x0801473C  0x1273C      12          1       0  Ghidra         FUN_0801473c
+0x0801474C  0x1274C      36          1       2  Ghidra         FUN_0801474c
+0x08014778  0x12778       2          1       0  Ghidra         FUN_08014778
+0x0801477A  0x1277A       2          1       0  Ghidra         FUN_0801477a
+0x0801477C  0x1277C       8          1       1  Ghidra         FUN_0801477c
+0x08014784  0x12784      14          1       1  Ghidra         FUN_08014784
+0x08014798  0x12798      48          1       4  Ghidra         FUN_08014798
+0x080147D0  0x127D0      12          1       0  Ghidra         FUN_080147d0
+0x080147E0  0x127E0       2          1       0  Ghidra         FUN_080147e0
+0x080147E4  0x127E4      26          1       2  Ghidra         FUN_080147e4
+0x08014804  0x12804     192          2       0  Ghidra         FUN_08014804
+0x080148C8  0x128C8      18          1       2  Ghidra         FUN_080148c8
+0x080148E4  0x128E4     190          0      16  Ghidra         FUN_080148e4 / Tâche 100 ticks
+0x080149B4  0x129B4     162          0      17  Ghidra         FUN_080149b4 / Tâche 10 ticks
+0x08014A64  0x12A64      18          0       2  Ghidra + REA   FUN_08014a64 / Tâche 1 tick
+0x08014A78  0x12A78     110          0       8  Ghidra + REA   FUN_08014a78 / Tâche 500 ticks
+0x08014AEC  0x12AEC      96          1       2  Ghidra + REA   FUN_08014aec
+0x08014B50  0x12B50     190          1       5  Ghidra + REA   FUN_08014b50 / Réception DMA USART1
+0x08014C24  0x12C24     208          2       1  Ghidra + REA   FUN_08014c24 / Démarrage émission USART1
+0x08014D04  0x12D04     134          1       1  Ghidra + REA   FUN_08014d04
+0x08014D90  0x12D90     190          1       5  Ghidra + REA   FUN_08014d90 / Réception DMA USART3
+0x08014E64  0x12E64     208          2       1  Ghidra + REA   FUN_08014e64
+0x08014F44  0x12F44     134          1       1  Ghidra + REA   FUN_08014f44
+0x08014FD0  0x12FD0       8          0       1  Ghidra + REA   IRQ_37 / IRQ 37 USART1
+0x08014FD8  0x12FD8       8          0       1  Ghidra + REA   IRQ_39 / IRQ 39 USART3
+0x08014FE0  0x12FE0      74          2       0  Ghidra + REA   FUN_08014fe0
+0x0801502C  0x1302C     134          1       2  Ghidra         FUN_0801502c
+0x080150C8  0x130C8      24          2       0  Ghidra + REA   FUN_080150c8
+0x080150E0  0x130E0      18          2       0  Ghidra + REA   FUN_080150e0
+0x080150F2  0x130F2      84          2       0  Ghidra         FUN_080150f2
+0x08015148  0x13148     168          1       1  Ghidra + REA   FUN_08015148
+0x080151FC  0x131FC     130          1       2  Ghidra         FUN_080151fc / Mise en file de réponse série
+0x08015284  0x13284     130          1       2  Ghidra         FUN_08015284
+0x0801530C  0x1330C     106          1       3  Ghidra + REA   FUN_0801530c / Restauration de données depuis flash SPI
+0x08015376  0x13376       2          0       0  Ghidra         thunk_FUN_08015378
+0x08015378  0x13378       2          0       0  Ghidra         FUN_08015378
+0x0801537C  0x1337C    1378          1       4  Ghidra         FUN_0801537c
+0x0801595C  0x1395C      70          1       2  Ghidra         FUN_0801595c
+0x080159AC  0x139AC      14          1       1  Ghidra         FUN_080159ac
+0x080159FC  0x139FC     226          1       2  Ghidra + REA   FUN_080159fc
+0x08015B60  0x13B60      84          1       2  Ghidra         FUN_08015b60
+0x08015C5C  0x13C5C      18          1       1  Ghidra + REA   FUN_08015c5c
+0x08015C78  0x13C78    1702          3       4  Ghidra         FUN_08015c78
+0x08016368  0x14368      66          1       1  Ghidra         FUN_08016368
+0x080163B0  0x143B0     112          1       2  Ghidra + REA   FUN_080163b0
+0x08016424  0x14424     880          1       2  Ghidra         FUN_08016424
+0x080167AC  0x147AC      78          2       3  Ghidra         FUN_080167ac
+0x08016800  0x14800     286          1       3  Ghidra         FUN_08016800
+0x08016924  0x14924      48          1       1  Ghidra + REA   FUN_08016924
+0x08016958  0x14958      76          1       1  Ghidra         FUN_08016958
+0x080169A4  0x149A4     160          1       0  Ghidra         FUN_080169a4
+0x08016A54  0x14A54     190          1       0  Ghidra         FUN_08016a54
+0x08016B2C  0x14B2C     166          1       0  Ghidra         FUN_08016b2c
+0x08016BEC  0x14BEC     166          1       0  Ghidra         FUN_08016bec
+0x08016CAC  0x14CAC     152          1       0  Ghidra         FUN_08016cac
+0x08016D58  0x14D58     142          1       0  Ghidra         FUN_08016d58
+0x08016DF8  0x14DF8     190          1       0  Ghidra         FUN_08016df8
+0x08016ED0  0x14ED0     110          1       1  Ghidra         FUN_08016ed0
+0x08016F50  0x14F50    1520          1       3  Ghidra         FUN_08016f50
+0x08017588  0x15588      36          1       0  Ghidra         FUN_08017588
+0x080175AC  0x155AC     148          5       2  Ghidra         FUN_080175ac
+0x08017640  0x15640     108          1       1  Ghidra + REA   FUN_08017640
+0x080176AC  0x156AC      92          2       4  Ghidra         FUN_080176ac
+0x0801770C  0x1570C      72          2       3  Ghidra         FUN_0801770c
+0x08017758  0x15758      48          2       2  Ghidra         FUN_08017758 / Initialisation tampons de transit
+0x080177E0  0x157E0     266          1       3  Ghidra         FUN_080177e0
+0x080178F8  0x158F8      22          1       1  Ghidra         FUN_080178f8
+0x08017918  0x15918     242          1       2  Ghidra         FUN_08017918 / Lecture identité DEPRD5C et longueur
+0x08017A1C  0x15A1C      58          2       1  Ghidra         FUN_08017a1c / Réinitialisation état de réception
+0x08017A60  0x15A60     280          1       5  Ghidra         FUN_08017a60 / Classification texte ou transfert binaire
+0x08017B84  0x15B84     236          1       6  Ghidra         FUN_08017b84 / Dispatch DFU
+0x08017C7C  0x15C7C       6          2       0  Ghidra         FUN_08017c7c
+0x08017C88  0x15C88       6          1       0  Ghidra         FUN_08017c88
+0x08017C94  0x15C94      66          1       1  Ghidra         FUN_08017c94 / Construction d’une réponse textuelle
+0x08017CE0  0x15CE0      44          1       2  Ghidra         FUN_08017ce0 / Surveillance de fin avant redémarrage
+0x08017D14  0x15D14     216          1       0  Ghidra         FUN_08017d14 / Lecture métadonnées initiales du transfert
+0x08017DF4  0x15DF4     242          1       5  Ghidra + REA   FUN_08017df4 / Vérification finale et enregistrement
+0x08017F00  0x15F00     188          1       1  Ghidra         FUN_08017f00 / Vérification de séquence
+0x08017FC8  0x15FC8      48          1       0  Ghidra         FUN_08017fc8
+0x08017FFC  0x15FFC      56          2       1  Ghidra         FUN_08017ffc / Délai de réception et abandon
+0x08018040  0x16040     252          1       3  Ghidra         FUN_08018040
+0x08018168  0x16168      14          –       –  REA manuel     Mise à zéro des données RAM
+0x08018176  0x16176      40          1       0  Ghidra         FUN_08018176
+0x0801819E  0x1619E      40          1       0  Ghidra         FUN_0801819e
+0x080181C6  0x161C6      36          1       0  Ghidra         FUN_080181c6
+0x080181EA  0x161EA      56          7       0  Ghidra         FUN_080181ea
+0x08018222  0x16222      68          4       0  Ghidra         FUN_08018222
+0x08018266  0x16266      34          2       0  Ghidra         FUN_08018266
+0x08018288  0x16288      70          1       0  Ghidra         FUN_08018288
+0x080182CE  0x162CE      90          3       0  Ghidra         FUN_080182ce
+0x08018328  0x16328      98          3       0  Ghidra         FUN_08018328
+0x0801838A  0x1638A      42          2       0  Ghidra         FUN_0801838a
+0x080183B4  0x163B4      76          1       1  Ghidra + REA   FUN_080183b4
+0x08018410  0x16410      94          1       0  Ghidra         FUN_08018410
+0x0801847C  0x1647C      86          1       1  Ghidra         FUN_0801847c
+0x080184D4  0x164D4       8          1       0  Ghidra         FUN_080184d4
+0x080184E0  0x164E0       8          1       0  Ghidra         FUN_080184e0
+0x080184EC  0x164EC       8          1       0  Ghidra         FUN_080184ec
+0x080184F8  0x164F8       8          3       0  Ghidra         FUN_080184f8
+0x08018504  0x16504       8          3       0  Ghidra         FUN_08018504
+0x08018510  0x16510       8          1       0  Ghidra         FUN_08018510
+0x0801851C  0x1651C       6          1       0  Ghidra         FUN_0801851c
+0x08018528  0x16528       8          2       0  Ghidra         FUN_08018528
+0x08018534  0x16534       8          2       0  Ghidra         FUN_08018534
+0x08018540  0x16540       8          2       0  Ghidra         FUN_08018540
+0x0801854C  0x1654C       8          5       0  Ghidra         FUN_0801854c
+0x08018558  0x16558       8          1       0  Ghidra         FUN_08018558
+0x08018564  0x16564       8          1       0  Ghidra         FUN_08018564
+0x08018570  0x16570       8          3       0  Ghidra         FUN_08018570
+0x0801857C  0x1657C       8          2       0  Ghidra         FUN_0801857c
+0x08018588  0x16588     558          1       0  Ghidra         FUN_08018588
+0x080187B6  0x167B6     202          1       0  Ghidra         FUN_080187b6
+0x08018880  0x16880     184          1       2  Ghidra         FUN_08018880
+0x08018938  0x16938     184          1       2  Ghidra         FUN_08018938
+0x080189F0  0x169F0     178          1       1  Ghidra         FUN_080189f0
+0x08018AA2  0x16AA2     128          1       0  Ghidra         FUN_08018aa2
+0x08018B22  0x16B22     178          1       1  Ghidra         FUN_08018b22
+0x08018BD4  0x16BD4     442          1       1  Ghidra         FUN_08018bd4
+0x08018D8E  0x16D8E     436          1       1  Ghidra         FUN_08018d8e
+0x08018F42  0x16F42     156          1       0  Ghidra         FUN_08018f42
+0x08018FDE  0x16FDE     156          1       0  Ghidra         FUN_08018fde
+0x0801907A  0x1707A      26          1       5  Ghidra + REA   Runtime_Entry / Boucle principale
+0x08019094  0x17094      76          2       1  Ghidra         FUN_08019094
+0x080190E0  0x170E0      76          1       1  Ghidra         FUN_080190e0
+0x0801912C  0x1712C      36          2       1  Ghidra         FUN_0801912c
+0x08019150  0x17150      32          2       1  Ghidra         FUN_08019150
+0x08019170  0x17170     164          1       0  Ghidra         FUN_08019170
+0x08019214  0x17214     164          1       0  Ghidra         FUN_08019214
+0x080192B8  0x172B8      78          2       0  Ghidra         FUN_080192b8
+0x08019306  0x17306     100          1       1  Ghidra         FUN_08019306
+0x0801936A  0x1736A      96          1       2  Ghidra         FUN_0801936a
+0x080193CC  0x173CC     294          1       4  Ghidra         FUN_080193cc
+0x080194FC  0x174FC      22          1       0  Ghidra         FUN_080194fc
+0x08019524  0x17524      40          1       0  Ghidra         FUN_08019524

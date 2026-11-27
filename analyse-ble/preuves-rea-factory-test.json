@@ -1,0 +1,319 @@
+{
+  "releves": [
+    {
+      "evidence_id": "ev_f9c84c75c9deab4a1fa2adaee488d5b5c6aaa5f002788f251bdda08291128928",
+      "subject": {
+        "name": "app-decoded.bin",
+        "digest": {
+          "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
+        },
+        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "format": "unknown",
+        "architecture": null
+      },
+      "provider": {
+        "id": "rizin",
+        "name": "Rizin",
+        "version": null
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.reverse-engineering.command-observation",
+      "operation": "execute_rizin_command",
+      "parameters": {
+        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "command": "pd 9 @ 0x00819ece; pd 9 @ 0x00819ef4; pd 9 @ 0x00819f60; pd 12 @ 0x0081e0b4; pd 38 @ 0x00811156; pd 40 @ 0x00819fa2",
+        "asm_arch": "arm",
+        "asm_bits": 16,
+        "asm_cpu": "cortexm",
+        "base_address": "0x0080e000",
+        "command_timeout_ms": 12000,
+        "max_output_bytes": 12000,
+        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "command_arguments": [
+          "-N",
+          "-q",
+          "-e",
+          "scr.color=0",
+          "-a",
+          "arm",
+          "-b",
+          "16",
+          "-e",
+          "asm.cpu=cortexm",
+          "-n",
+          "-m",
+          "0x0080e000",
+          "-c",
+          "pd 9 @ 0x00819ece; pd 9 @ 0x00819ef4; pd 9 @ 0x00819f60; pd 12 @ 0x0081e0b4; pd 38 @ 0x00811156; pd 40 @ 0x00819fa2",
+          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+        ]
+      },
+      "raw_result": {
+        "stdout": "            0x00819ece      ldr   r0, [0x0081a094]                     ; [0x81a094:4]=0x208010\r\n            0x00819ed0      push  {r4, lr}\r\n            0x00819ed2      ldrb  r2, [r0]\r\n            0x00819ed4      movs  r4, 0\r\n            0x00819ed6      ldrb  r1, [r0, 1]\r\n            0x00819ed8      adr   r0, 0x270                            ; \"[I] : SysTask_FACTORY_Enter,NewSysState:%d ,CurSysState:%d \\n\"\r\n                                                                       ; 0x81a14c\r\n            0x00819eda      bl    0x81e0b4\r\n            0x00819ede      mov   r0, r4\r\n            0x00819ee0      pop   {r4, pc}\r\n            0x00819ef4      ldr   r0, [0x0081a094]                     ; [0x81a094:4]=0x208010\r\n            0x00819ef6      push  {r4, lr}\r\n            0x00819ef8      ldrb  r2, [r0]\r\n            0x00819efa      movs  r4, 0\r\n            0x00819efc      ldrb  r1, [r0, 1]\r\n            0x00819efe      adr   r0, 0x2c8                            ; \"[I] : SysTask_FACTORY_Exit,NewSysState:%d ,CurSysState:%d \\n\"\r\n                                                                       ; 0x81a1c8\r\n            0x00819f00      bl    0x81e0b4\r\n            0x00819f04      mov   r0, r4\r\n            0x00819f06      pop   {r4, pc}\r\n            0x00819f60      ldr   r0, [0x0081a094]                     ; [0x81a094:4]=0x208010\r\n            0x00819f62      push  {r4, lr}\r\n            0x00819f64      ldrb  r2, [r0]\r\n            0x00819f66      movs  r4, 0\r\n            0x00819f68      ldrb  r1, [r0, 1]\r\n            0x00819f6a      adr   r0, 0x384                            ; \"[I] : SysTask_RT_FactoryTest,NewSysState:%d ,CurSysState:%d \\n\"\r\n                                                                       ; 0x81a2f0\r\n            0x00819f6c      bl    0x81e0b4\r\n            0x00819f70      mov   r0, r4\r\n            0x00819f72      pop   {r4, pc}\r\n            0x0081e0b4      push  {r0, r1, r2, r3}\r\n            0x0081e0b6      push  {lr}\r\n            0x0081e0b8      sub   sp, 0x104\r\n            0x0081e0ba      add   r2, sp, 0x10c\r\n            0x0081e0bc      mov   r0, sp\r\n            0x0081e0be      ldr   r1, [sp, 0x108]\r\n            0x0081e0c0      bl    0x828bb0\r\n            0x0081e0c4      mov   r1, sp\r\n            0x0081e0c6      mov.w r0, 0x21000000\r\n            0x0081e0ca      bl    0x79b0\r\n            0x0081e0ce      add   sp, 0x104\r\n            0x0081e0d0      movs  r0, 0\r\n            0x00811156      ldr   r5, [0x008111c0]                     ; [0x8111c0:4]=0x208011\r\n            0x00811158      ldrb  r0, [r5]\r\n            0x0081115a      ldr   r4, [0x008111c4]                     ; [0x8111c4:4]=0x208010\r\n            0x0081115c      ldrb  r1, [r4]\r\n            0x0081115e      ldr   r6, [0x008111c8]                     ; [0x8111c8:4]=0x208014\r\n            0x00811160      cmp   r0, r1\r\n        ,=< 0x00811162      beq   0x81119c\r\n        |   0x00811164      ldrb  r2, [r4]\r\n        |   0x00811166      ldrb  r1, [r5]\r\n        |   0x00811168      adr   r0, 0x60                             ; \"[I] : switch sys state:%d,%d！！！！！！\"\r\n        |                                                              ; 0x8111cc\r\n        |   0x0081116a      bl    0x81e0b4\r\n        |   0x0081116e      ldrb  r0, [r4]\r\n        |   0x00811170      ldr   r7, [0x008111fc]                     ; [0x8111fc:4]=0x2080b8\r\n        |   0x00811172      add.w r0, r0, r0, lsl 1\r\n        |   0x00811176      add.w r0, r7, r0, lsl 2\r\n        |   0x0081117a      str   r0, [r6]\r\n        |   0x0081117c      ldr   r1, [r0, 8]\r\n        |   0x0081117e      movs  r0, 0\r\n        |   0x00811180      blx   r1\r\n       ,==< 0x00811182      cbnz  r0, 0x81119c\r\n       ||   0x00811184      ldrb  r0, [r5]\r\n       ||   0x00811186      add.w r0, r0, r0, lsl 1\r\n       ||   0x0081118a      add.w r0, r7, r0, lsl 2\r\n       ||   0x0081118e      str   r0, [r6]\r\n       ||   0x00811190      ldr   r1, [r0]\r\n       ||   0x00811192      movs  r0, 0\r\n       ||   0x00811194      blx   r1\r\n      ,===< 0x00811196      cbnz  r0, 0x81119c\r\n      |||   0x00811198      ldrb  r0, [r5]\r\n      |||   0x0081119a      strb  r0, [r4]\r\n      ```-> 0x0081119c      bl    0x2678e\r\n            0x008111a0      ldr   r1, [0x00811200]                     ; [0x811200:4]=0x208850\r\n            0x008111a2      str   r0, [r1]\r\n            0x008111a4      ldr   r0, [r6]\r\n            0x008111a6      ldr   r1, [r0, 4]\r\n            0x008111a8      pop.w {r4, r5, r6, r7, r8, lr}\r\n            0x008111ac      ldr   r0, [0x00811200]                     ; [0x811200:4]=0x208850\r\n            0x008111ae      bx    r1\r\n            0x00819fa2      ldr   r1, [0x0081a094]                     ; [0x81a094:4]=0x208010\r\n            0x00819fa4      mvn   r0, 4\r\n            0x00819fa8      movs  r4, 0\r\n            0x00819faa      ldrb  r2, [r1]\r\n            0x00819fac      cmp   r2, 5                                ; 5\r\n        ,=< 0x00819fae      bhs   0x81a012\r\n        |   0x00819fb0      add.w r2, r1, 8\r\n        |   0x00819fb4      ldrb  r1, [r1]\r\n        |   0x00819fb6      ldr.w r8, [0x0081a090]                     ; [0x81a090:4]=0x208854 ; \"T\\x88 \"\r\n        |   0x00819fba      mov.w sb, 1\r\n        |   0x00819fbe      ldr.w r5, [r2, r1, lsl 2]\r\n        |   0x00819fc2      sub.w r8, r8, 4\r\n        |   0x00819fc6      add.w r6, r2, 0x14\r\n        |   0x00819fca      lsl.w r1, sb, r4\r\n        |   0x00819fce      tst   r1, r5\r\n       ,==< 0x00819fd0      beq   0x81a00c\r\n       ||   0x00819fd2      rsb   r2, r4, r4, lsl 3\r\n       ||   0x00819fd6      ldr.w r1, [r6, r2, lsl 2]\r\n      ,===< 0x00819fda      cbz   r1, 0x81a00c\r\n      |||   0x00819fdc      add.w r1, r6, r2, lsl 2\r\n      |||   0x00819fe0      ldr   r3, [r1, 0x10]\r\n      |||   0x00819fe2      cmp   r3, 1                                ; 1\r\n     ,====< 0x00819fe4      bne   0x81a00c\r\n     ||||   0x00819fe6      ldr   r3, [r1, 0x18]\r\n    ,=====< 0x00819fe8      cbnz  r3, 0x81a00c\r\n    |||||   0x00819fea      ldr   r7, [r1, 8]\r\n    |||||   0x00819fec      ldr.w ip, [r1, 0xc]\r\n    |||||   0x00819ff0      ldr.w r3, [r8]\r\n    |||||   0x00819ff4      ldr   r1, [r1, 0xc]\r\n    |||||   0x00819ff6      cmp   ip, r3\r\n   ,======< 0x00819ff8      bhs   0x819ffe\r\n   ||||||   0x00819ffa      subs  r1, r3, r1\r\n  ,=======< 0x00819ffc      b     0x81a000\r\n  |`------> 0x00819ffe      subs  r1, r1, r3\r\n  `-------> 0x0081a000      cmp   r7, r1\r\n   ,======< 0x0081a002      bhs   0x81a00c\r\n   ||||||   0x0081a004      ldr.w r1, [r6, r2, lsl 2]\r\n   ||||||   0x0081a008      ldr   r0, [0x0081a094]                     ; [0x81a094:4]=0x208010\r\n   ||||||   0x0081a00a      blx   r1\r\n   `````--> 0x0081a00c      adds  r4, r4, 1\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 12000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+        "artifact_changed": false
+      },
+      "normalized_result": {
+        "stdout": "            0x00819ece      ldr   r0, [0x0081a094]                     ; [0x81a094:4]=0x208010\r\n            0x00819ed0      push  {r4, lr}\r\n            0x00819ed2      ldrb  r2, [r0]\r\n            0x00819ed4      movs  r4, 0\r\n            0x00819ed6      ldrb  r1, [r0, 1]\r\n            0x00819ed8      adr   r0, 0x270                            ; \"[I] : SysTask_FACTORY_Enter,NewSysState:%d ,CurSysState:%d \\n\"\r\n                                                                       ; 0x81a14c\r\n            0x00819eda      bl    0x81e0b4\r\n            0x00819ede      mov   r0, r4\r\n            0x00819ee0      pop   {r4, pc}\r\n            0x00819ef4      ldr   r0, [0x0081a094]                     ; [0x81a094:4]=0x208010\r\n            0x00819ef6      push  {r4, lr}\r\n            0x00819ef8      ldrb  r2, [r0]\r\n            0x00819efa      movs  r4, 0\r\n            0x00819efc      ldrb  r1, [r0, 1]\r\n            0x00819efe      adr   r0, 0x2c8                            ; \"[I] : SysTask_FACTORY_Exit,NewSysState:%d ,CurSysState:%d \\n\"\r\n                                                                       ; 0x81a1c8\r\n            0x00819f00      bl    0x81e0b4\r\n            0x00819f04      mov   r0, r4\r\n            0x00819f06      pop   {r4, pc}\r\n            0x00819f60      ldr   r0, [0x0081a094]                     ; [0x81a094:4]=0x208010\r\n            0x00819f62      push  {r4, lr}\r\n            0x00819f64      ldrb  r2, [r0]\r\n            0x00819f66      movs  r4, 0\r\n            0x00819f68      ldrb  r1, [r0, 1]\r\n            0x00819f6a      adr   r0, 0x384                            ; \"[I] : SysTask_RT_FactoryTest,NewSysState:%d ,CurSysState:%d \\n\"\r\n                                                                       ; 0x81a2f0\r\n            0x00819f6c      bl    0x81e0b4\r\n            0x00819f70      mov   r0, r4\r\n            0x00819f72      pop   {r4, pc}\r\n            0x0081e0b4      push  {r0, r1, r2, r3}\r\n            0x0081e0b6      push  {lr}\r\n            0x0081e0b8      sub   sp, 0x104\r\n            0x0081e0ba      add   r2, sp, 0x10c\r\n            0x0081e0bc      mov   r0, sp\r\n            0x0081e0be      ldr   r1, [sp, 0x108]\r\n            0x0081e0c0      bl    0x828bb0\r\n            0x0081e0c4      mov   r1, sp\r\n            0x0081e0c6      mov.w r0, 0x21000000\r\n            0x0081e0ca      bl    0x79b0\r\n            0x0081e0ce      add   sp, 0x104\r\n            0x0081e0d0      movs  r0, 0\r\n            0x00811156      ldr   r5, [0x008111c0]                     ; [0x8111c0:4]=0x208011\r\n            0x00811158      ldrb  r0, [r5]\r\n            0x0081115a      ldr   r4, [0x008111c4]                     ; [0x8111c4:4]=0x208010\r\n            0x0081115c      ldrb  r1, [r4]\r\n            0x0081115e      ldr   r6, [0x008111c8]                     ; [0x8111c8:4]=0x208014\r\n            0x00811160      cmp   r0, r1\r\n        ,=< 0x00811162      beq   0x81119c\r\n        |   0x00811164      ldrb  r2, [r4]\r\n        |   0x00811166      ldrb  r1, [r5]\r\n        |   0x00811168      adr   r0, 0x60                             ; \"[I] : switch sys state:%d,%d！！！！！！\"\r\n        |                                                              ; 0x8111cc\r\n        |   0x0081116a      bl    0x81e0b4\r\n        |   0x0081116e      ldrb  r0, [r4]\r\n        |   0x00811170      ldr   r7, [0x008111fc]                     ; [0x8111fc:4]=0x2080b8\r\n        |   0x00811172      add.w r0, r0, r0, lsl 1\r\n        |   0x00811176      add.w r0, r7, r0, lsl 2\r\n        |   0x0081117a      str   r0, [r6]\r\n        |   0x0081117c      ldr   r1, [r0, 8]\r\n        |   0x0081117e      movs  r0, 0\r\n        |   0x00811180      blx   r1\r\n       ,==< 0x00811182      cbnz  r0, 0x81119c\r\n       ||   0x00811184      ldrb  r0, [r5]\r\n       ||   0x00811186      add.w r0, r0, r0, lsl 1\r\n       ||   0x0081118a      add.w r0, r7, r0, lsl 2\r\n       ||   0x0081118e      str   r0, [r6]\r\n       ||   0x00811190      ldr   r1, [r0]\r\n       ||   0x00811192      movs  r0, 0\r\n       ||   0x00811194      blx   r1\r\n      ,===< 0x00811196      cbnz  r0, 0x81119c\r\n      |||   0x00811198      ldrb  r0, [r5]\r\n      |||   0x0081119a      strb  r0, [r4]\r\n      ```-> 0x0081119c      bl    0x2678e\r\n            0x008111a0      ldr   r1, [0x00811200]                     ; [0x811200:4]=0x208850\r\n            0x008111a2      str   r0, [r1]\r\n            0x008111a4      ldr   r0, [r6]\r\n            0x008111a6      ldr   r1, [r0, 4]\r\n            0x008111a8      pop.w {r4, r5, r6, r7, r8, lr}\r\n            0x008111ac      ldr   r0, [0x00811200]                     ; [0x811200:4]=0x208850\r\n            0x008111ae      bx    r1\r\n            0x00819fa2      ldr   r1, [0x0081a094]                     ; [0x81a094:4]=0x208010\r\n            0x00819fa4      mvn   r0, 4\r\n            0x00819fa8      movs  r4, 0\r\n            0x00819faa      ldrb  r2, [r1]\r\n            0x00819fac      cmp   r2, 5                                ; 5\r\n        ,=< 0x00819fae      bhs   0x81a012\r\n        |   0x00819fb0      add.w r2, r1, 8\r\n        |   0x00819fb4      ldrb  r1, [r1]\r\n        |   0x00819fb6      ldr.w r8, [0x0081a090]                     ; [0x81a090:4]=0x208854 ; \"T\\x88 \"\r\n        |   0x00819fba      mov.w sb, 1\r\n        |   0x00819fbe      ldr.w r5, [r2, r1, lsl 2]\r\n        |   0x00819fc2      sub.w r8, r8, 4\r\n        |   0x00819fc6      add.w r6, r2, 0x14\r\n        |   0x00819fca      lsl.w r1, sb, r4\r\n        |   0x00819fce      tst   r1, r5\r\n       ,==< 0x00819fd0      beq   0x81a00c\r\n       ||   0x00819fd2      rsb   r2, r4, r4, lsl 3\r\n       ||   0x00819fd6      ldr.w r1, [r6, r2, lsl 2]\r\n      ,===< 0x00819fda      cbz   r1, 0x81a00c\r\n      |||   0x00819fdc      add.w r1, r6, r2, lsl 2\r\n      |||   0x00819fe0      ldr   r3, [r1, 0x10]\r\n      |||   0x00819fe2      cmp   r3, 1                                ; 1\r\n     ,====< 0x00819fe4      bne   0x81a00c\r\n     ||||   0x00819fe6      ldr   r3, [r1, 0x18]\r\n    ,=====< 0x00819fe8      cbnz  r3, 0x81a00c\r\n    |||||   0x00819fea      ldr   r7, [r1, 8]\r\n    |||||   0x00819fec      ldr.w ip, [r1, 0xc]\r\n    |||||   0x00819ff0      ldr.w r3, [r8]\r\n    |||||   0x00819ff4      ldr   r1, [r1, 0xc]\r\n    |||||   0x00819ff6      cmp   ip, r3\r\n   ,======< 0x00819ff8      bhs   0x819ffe\r\n   ||||||   0x00819ffa      subs  r1, r3, r1\r\n  ,=======< 0x00819ffc      b     0x81a000\r\n  |`------> 0x00819ffe      subs  r1, r1, r3\r\n  `-------> 0x0081a000      cmp   r7, r1\r\n   ,======< 0x0081a002      bhs   0x81a00c\r\n   ||||||   0x0081a004      ldr.w r1, [r6, r2, lsl 2]\r\n   ||||||   0x0081a008      ldr   r0, [0x0081a094]                     ; [0x81a094:4]=0x208010\r\n   ||||||   0x0081a00a      blx   r1\r\n   `````--> 0x0081a00c      adds  r4, r4, 1\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 12000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+        "artifact_changed": false
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+        "A non-zero process exit is preserved as an observed command result.",
+        "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+        "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+        "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+        "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+      ],
+      "relationship_coverage": null,
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+        }
+      ],
+      "evidence_links": []
+    },
+    {
+      "evidence_id": "ev_cc1ea3be3c9584a30edfe9ced7d0390ac0faf45f0e8b5b32f82e193dd861d8dc",
+      "subject": {
+        "name": "app-decoded.bin",
+        "digest": {
+          "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
+        },
+        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "format": "unknown",
+        "architecture": null
+      },
+      "provider": {
+        "id": "rizin",
+        "name": "Rizin",
+        "version": null
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.reverse-engineering.command-observation",
+      "operation": "execute_rizin_command",
+      "parameters": {
+        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "command": "pd 9 @ 0x00819ece; pd 9 @ 0x00819ef4; pd 9 @ 0x00819f60; pxw 12 @ 0x0083a4d0; pxw 4 @ 0x0083a474; pd 26 @ 0x0081116e; pd 5 @ 0x00819ff4; pd 3 @ 0x0081a008",
+        "asm_arch": "arm",
+        "asm_bits": 16,
+        "asm_cpu": "cortexm",
+        "base_address": "0x0080e000",
+        "command_timeout_ms": 12000,
+        "max_output_bytes": 9400,
+        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "command_arguments": [
+          "-N",
+          "-q",
+          "-e",
+          "scr.color=0",
+          "-a",
+          "arm",
+          "-b",
+          "16",
+          "-e",
+          "asm.cpu=cortexm",
+          "-n",
+          "-m",
+          "0x0080e000",
+          "-c",
+          "pd 9 @ 0x00819ece; pd 9 @ 0x00819ef4; pd 9 @ 0x00819f60; pxw 12 @ 0x0083a4d0; pxw 4 @ 0x0083a474; pd 26 @ 0x0081116e; pd 5 @ 0x00819ff4; pd 3 @ 0x0081a008",
+          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+        ]
+      },
+      "raw_result": {
+        "stdout": "            0x00819ece      ldr   r0, [0x0081a094]                     ; [0x81a094:4]=0x208010\r\n            0x00819ed0      push  {r4, lr}\r\n            0x00819ed2      ldrb  r2, [r0]\r\n            0x00819ed4      movs  r4, 0\r\n            0x00819ed6      ldrb  r1, [r0, 1]\r\n            0x00819ed8      adr   r0, 0x270                            ; \"[I] : SysTask_FACTORY_Enter,NewSysState:%d ,CurSysState:%d \\n\"\r\n                                                                       ; 0x81a14c\r\n            0x00819eda      bl    0x81e0b4\r\n            0x00819ede      mov   r0, r4\r\n            0x00819ee0      pop   {r4, pc}\r\n            0x00819ef4      ldr   r0, [0x0081a094]                     ; [0x81a094:4]=0x208010\r\n            0x00819ef6      push  {r4, lr}\r\n            0x00819ef8      ldrb  r2, [r0]\r\n            0x00819efa      movs  r4, 0\r\n            0x00819efc      ldrb  r1, [r0, 1]\r\n            0x00819efe      adr   r0, 0x2c8                            ; \"[I] : SysTask_FACTORY_Exit,NewSysState:%d ,CurSysState:%d \\n\"\r\n                                                                       ; 0x81a1c8\r\n            0x00819f00      bl    0x81e0b4\r\n            0x00819f04      mov   r0, r4\r\n            0x00819f06      pop   {r4, pc}\r\n            0x00819f60      ldr   r0, [0x0081a094]                     ; [0x81a094:4]=0x208010\r\n            0x00819f62      push  {r4, lr}\r\n            0x00819f64      ldrb  r2, [r0]\r\n            0x00819f66      movs  r4, 0\r\n            0x00819f68      ldrb  r1, [r0, 1]\r\n            0x00819f6a      adr   r0, 0x384                            ; \"[I] : SysTask_RT_FactoryTest,NewSysState:%d ,CurSysState:%d \\n\"\r\n                                                                       ; 0x81a2f0\r\n            0x00819f6c      bl    0x81e0b4\r\n            0x00819f70      mov   r0, r4\r\n            0x00819f72      pop   {r4, pc}\r\n0x0083a4d0  0x00819ecf 0x00819f9f 0x00819ef5             ............\r\n0x0083a474  0x00819f61                                   a...\r\n            0x0081116e      ldrb  r0, [r4]\r\n            0x00811170      ldr   r7, [0x008111fc]                     ; [0x8111fc:4]=0x2080b8\r\n            0x00811172      add.w r0, r0, r0, lsl 1\r\n            0x00811176      add.w r0, r7, r0, lsl 2\r\n            0x0081117a      str   r0, [r6]\r\n            0x0081117c      ldr   r1, [r0, 8]\r\n            0x0081117e      movs  r0, 0\r\n            0x00811180      blx   r1\r\n        ,=< 0x00811182      cbnz  r0, 0x81119c\r\n        |   0x00811184      ldrb  r0, [r5]\r\n        |   0x00811186      add.w r0, r0, r0, lsl 1\r\n        |   0x0081118a      add.w r0, r7, r0, lsl 2\r\n        |   0x0081118e      str   r0, [r6]\r\n        |   0x00811190      ldr   r1, [r0]\r\n        |   0x00811192      movs  r0, 0\r\n        |   0x00811194      blx   r1\r\n       ,==< 0x00811196      cbnz  r0, 0x81119c\r\n       ||   0x00811198      ldrb  r0, [r5]\r\n       ||   0x0081119a      strb  r0, [r4]\r\n       ``-> 0x0081119c      bl    0x2678e\r\n            0x008111a0      ldr   r1, [0x00811200]                     ; [0x811200:4]=0x208850\r\n            0x008111a2      str   r0, [r1]\r\n            0x008111a4      ldr   r0, [r6]\r\n            0x008111a6      ldr   r1, [r0, 4]\r\n            0x008111a8      pop.w {r4, r5, r6, r7, r8, lr}\r\n            0x008111ac      ldr   r0, [0x00811200]                     ; [0x811200:4]=0x208850\r\n            0x00819ff4      ldr   r1, [r1, 0xc]\r\n            0x00819ff6      cmp   ip, r3\r\n        ,=< 0x00819ff8      bhs   0x819ffe\r\n        |   0x00819ffa      subs  r1, r3, r1\r\n       ,==< 0x00819ffc      b     0x81a000\r\n            0x0081a008      ldr   r0, [0x0081a094]                     ; [0x81a094:4]=0x208010\r\n            0x0081a00a      blx   r1\r\n            0x0081a00c      adds  r4, r4, 1\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 9400,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+        "artifact_changed": false
+      },
+      "normalized_result": {
+        "stdout": "            0x00819ece      ldr   r0, [0x0081a094]                     ; [0x81a094:4]=0x208010\r\n            0x00819ed0      push  {r4, lr}\r\n            0x00819ed2      ldrb  r2, [r0]\r\n            0x00819ed4      movs  r4, 0\r\n            0x00819ed6      ldrb  r1, [r0, 1]\r\n            0x00819ed8      adr   r0, 0x270                            ; \"[I] : SysTask_FACTORY_Enter,NewSysState:%d ,CurSysState:%d \\n\"\r\n                                                                       ; 0x81a14c\r\n            0x00819eda      bl    0x81e0b4\r\n            0x00819ede      mov   r0, r4\r\n            0x00819ee0      pop   {r4, pc}\r\n            0x00819ef4      ldr   r0, [0x0081a094]                     ; [0x81a094:4]=0x208010\r\n            0x00819ef6      push  {r4, lr}\r\n            0x00819ef8      ldrb  r2, [r0]\r\n            0x00819efa      movs  r4, 0\r\n            0x00819efc      ldrb  r1, [r0, 1]\r\n            0x00819efe      adr   r0, 0x2c8                            ; \"[I] : SysTask_FACTORY_Exit,NewSysState:%d ,CurSysState:%d \\n\"\r\n                                                                       ; 0x81a1c8\r\n            0x00819f00      bl    0x81e0b4\r\n            0x00819f04      mov   r0, r4\r\n            0x00819f06      pop   {r4, pc}\r\n            0x00819f60      ldr   r0, [0x0081a094]                     ; [0x81a094:4]=0x208010\r\n            0x00819f62      push  {r4, lr}\r\n            0x00819f64      ldrb  r2, [r0]\r\n            0x00819f66      movs  r4, 0\r\n            0x00819f68      ldrb  r1, [r0, 1]\r\n            0x00819f6a      adr   r0, 0x384                            ; \"[I] : SysTask_RT_FactoryTest,NewSysState:%d ,CurSysState:%d \\n\"\r\n                                                                       ; 0x81a2f0\r\n            0x00819f6c      bl    0x81e0b4\r\n            0x00819f70      mov   r0, r4\r\n            0x00819f72      pop   {r4, pc}\r\n0x0083a4d0  0x00819ecf 0x00819f9f 0x00819ef5             ............\r\n0x0083a474  0x00819f61                                   a...\r\n            0x0081116e      ldrb  r0, [r4]\r\n            0x00811170      ldr   r7, [0x008111fc]                     ; [0x8111fc:4]=0x2080b8\r\n            0x00811172      add.w r0, r0, r0, lsl 1\r\n            0x00811176      add.w r0, r7, r0, lsl 2\r\n            0x0081117a      str   r0, [r6]\r\n            0x0081117c      ldr   r1, [r0, 8]\r\n            0x0081117e      movs  r0, 0\r\n            0x00811180      blx   r1\r\n        ,=< 0x00811182      cbnz  r0, 0x81119c\r\n        |   0x00811184      ldrb  r0, [r5]\r\n        |   0x00811186      add.w r0, r0, r0, lsl 1\r\n        |   0x0081118a      add.w r0, r7, r0, lsl 2\r\n        |   0x0081118e      str   r0, [r6]\r\n        |   0x00811190      ldr   r1, [r0]\r\n        |   0x00811192      movs  r0, 0\r\n        |   0x00811194      blx   r1\r\n       ,==< 0x00811196      cbnz  r0, 0x81119c\r\n       ||   0x00811198      ldrb  r0, [r5]\r\n       ||   0x0081119a      strb  r0, [r4]\r\n       ``-> 0x0081119c      bl    0x2678e\r\n            0x008111a0      ldr   r1, [0x00811200]                     ; [0x811200:4]=0x208850\r\n            0x008111a2      str   r0, [r1]\r\n            0x008111a4      ldr   r0, [r6]\r\n            0x008111a6      ldr   r1, [r0, 4]\r\n            0x008111a8      pop.w {r4, r5, r6, r7, r8, lr}\r\n            0x008111ac      ldr   r0, [0x00811200]                     ; [0x811200:4]=0x208850\r\n            0x00819ff4      ldr   r1, [r1, 0xc]\r\n            0x00819ff6      cmp   ip, r3\r\n        ,=< 0x00819ff8      bhs   0x819ffe\r\n        |   0x00819ffa      subs  r1, r3, r1\r\n       ,==< 0x00819ffc      b     0x81a000\r\n            0x0081a008      ldr   r0, [0x0081a094]                     ; [0x81a094:4]=0x208010\r\n            0x0081a00a      blx   r1\r\n            0x0081a00c      adds  r4, r4, 1\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 9400,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+        "artifact_changed": false
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+        "A non-zero process exit is preserved as an observed command result.",
+        "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+        "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+        "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+        "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+      ],
+      "relationship_coverage": null,
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+        }
+      ],
+      "evidence_links": []
+    },
+    {
+      "evidence_id": "ev_7668347371cb02867041d33f20f795fbd8b9a71f507c80a648a1f35defb2b153",
+      "subject": {
+        "name": "app-decoded.bin",
+        "digest": {
+          "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
+        },
+        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "format": "unknown",
+        "architecture": null
+      },
+      "provider": {
+        "id": "rizin",
+        "name": "Rizin",
+        "version": null
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.reverse-engineering.command-observation",
+      "operation": "execute_rizin_command",
+      "parameters": {
+        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "command": "pd 5 @ 0x0081445e; pd 4 @ 0x00819a3a; pd 2 @ 0x0081892c; pd 2 @ 0x00818e5c; pd 2 @ 0x00818ea0; pd 2 @ 0x00818ee4; pd 2 @ 0x00818f28; pd 3 @ 0x00810a42; pd 4 @ 0x00819aa0",
+        "asm_arch": "arm",
+        "asm_bits": 16,
+        "asm_cpu": "cortexm",
+        "base_address": "0x0080e000",
+        "command_timeout_ms": 12000,
+        "max_output_bytes": 5500,
+        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "command_arguments": [
+          "-N",
+          "-q",
+          "-e",
+          "scr.color=0",
+          "-a",
+          "arm",
+          "-b",
+          "16",
+          "-e",
+          "asm.cpu=cortexm",
+          "-n",
+          "-m",
+          "0x0080e000",
+          "-c",
+          "pd 5 @ 0x0081445e; pd 4 @ 0x00819a3a; pd 2 @ 0x0081892c; pd 2 @ 0x00818e5c; pd 2 @ 0x00818ea0; pd 2 @ 0x00818ee4; pd 2 @ 0x00818f28; pd 3 @ 0x00810a42; pd 4 @ 0x00819aa0",
+          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+        ]
+      },
+      "raw_result": {
+        "stdout": "            0x0081445e      push  {r4, lr}\r\n            0x00814460      adr   r0, 0x2e4                            ; \"[I] :  LINETEST_FACTORY_RESET_CTL \\n\"\r\n                                                                       ; 0x814748\r\n            0x00814462      bl    0x81e0b4\r\n            0x00814466      pop.w {r4, lr}\r\n        ,=< 0x0081446a      b.w   0x8199f0\r\n            0x00819a3a      stm.w r3, {r0, r1, r2}\r\n            0x00819a3e      movs  r0, 1\r\n            0x00819a40      strh  r0, [r4, 0x22]\r\n            0x00819a42      strh  r5, [r4, 0x24]\r\n            0x0081892c      adr   r0, 0x31c                            ; \"[I] : An error occurred while saving current drive info.\"\r\n                                                                       ; 0x818c4c\r\n            0x0081892e      bl    0x81e0b4\r\n            0x00818e5c      adr   r0, 0x324                            ; \"[I] : An error occurred while saving tire base date info.\"\r\n                                                                       ; 0x819184\r\n            0x00818e5e      bl    0x81e0b4\r\n            0x00818ea0      adr   r0, 0x358                            ; \"[I] : An error occurred while saving tire alarm state info.\"\r\n                                                                       ; 0x8191fc\r\n            0x00818ea2      bl    0x81e0b4\r\n            0x00818ee4      adr   r0, 0x390                            ; \"[I] : An error occurred while saving tire period info.\"\r\n                                                                       ; 0x819278\r\n            0x00818ee6      bl    0x81e0b4\r\n            0x00818f28      adr   r0, 0x3bc                            ; \"[I] : An error occurred while saving on off tire info.\"\r\n                                                                       ; 0x8192e8\r\n            0x00818f2a      bl    0x81e0b4\r\n            0x00810a42      push  {r4, lr}\r\n            0x00810a44      adr   r0, 0x3b0                            ; \"[I] : BLE Restore!!!\"\r\n                                                                       ; 0x810df8\r\n            0x00810a46      bl    0x81e0b4\r\n            0x00819aa0      bl    0x810a42\r\n            0x00819aa4      add   sp, 0x38\r\n            0x00819aa6      movs  r0, 1\r\n            0x00819aa8      pop   {r4, r5, r6, pc}\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 5500,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+        "artifact_changed": false
+      },
+      "normalized_result": {
+        "stdout": "            0x0081445e      push  {r4, lr}\r\n            0x00814460      adr   r0, 0x2e4                            ; \"[I] :  LINETEST_FACTORY_RESET_CTL \\n\"\r\n                                                                       ; 0x814748\r\n            0x00814462      bl    0x81e0b4\r\n            0x00814466      pop.w {r4, lr}\r\n        ,=< 0x0081446a      b.w   0x8199f0\r\n            0x00819a3a      stm.w r3, {r0, r1, r2}\r\n            0x00819a3e      movs  r0, 1\r\n            0x00819a40      strh  r0, [r4, 0x22]\r\n            0x00819a42      strh  r5, [r4, 0x24]\r\n            0x0081892c      adr   r0, 0x31c                            ; \"[I] : An error occurred while saving current drive info.\"\r\n                                                                       ; 0x818c4c\r\n            0x0081892e      bl    0x81e0b4\r\n            0x00818e5c      adr   r0, 0x324                            ; \"[I] : An error occurred while saving tire base date info.\"\r\n                                                                       ; 0x819184\r\n            0x00818e5e      bl    0x81e0b4\r\n            0x00818ea0      adr   r0, 0x358                            ; \"[I] : An error occurred while saving tire alarm state info.\"\r\n                                                                       ; 0x8191fc\r\n            0x00818ea2      bl    0x81e0b4\r\n            0x00818ee4      adr   r0, 0x390                            ; \"[I] : An error occurred while saving tire period info.\"\r\n                                                                       ; 0x819278\r\n            0x00818ee6      bl    0x81e0b4\r\n            0x00818f28      adr   r0, 0x3bc                            ; \"[I] : An error occurred while saving on off tire info.\"\r\n                                                                       ; 0x8192e8\r\n            0x00818f2a      bl    0x81e0b4\r\n            0x00810a42      push  {r4, lr}\r\n            0x00810a44      adr   r0, 0x3b0                            ; \"[I] : BLE Restore!!!\"\r\n                                                                       ; 0x810df8\r\n            0x00810a46      bl    0x81e0b4\r\n            0x00819aa0      bl    0x810a42\r\n            0x00819aa4      add   sp, 0x38\r\n            0x00819aa6      movs  r0, 1\r\n            0x00819aa8      pop   {r4, r5, r6, pc}\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 5500,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+        "artifact_changed": false
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+        "A non-zero process exit is preserved as an observed command result.",
+        "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+        "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+        "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+        "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+      ],
+      "relationship_coverage": null,
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+        }
+      ],
+      "evidence_links": []
+    }
+  ],
+  "comparaisons": [
+    {
+      "image_sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+      "callbacks": {
+        "0x819ece": "0x81a14c",
+        "0x819ef4": "0x81a1c8",
+        "0x819f60": "0x81a2f0"
+      },
+      "pairs_per_callback": 1016,
+      "total": 3048,
+      "logger_intercepted": true,
+      "application_writes": 0,
+      "instructions_per_callback": 9,
+      "reads_outside_stack_per_case": 2,
+      "return_value_observed": 0,
+      "logger_calls_per_case": 1,
+      "seed": 2715,
+      "comparaisons_pseudo_C_compile": 3048
+    },
+    {
+      "image_sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+      "dispatcher_cases": 32,
+      "scheduler_cases": 1024,
+      "peripherals": "none",
+      "callbacks": "synthetic",
+      "result": "exact"
+    },
+    {
+      "image_sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+      "cas": 236,
+      "motifs_de_retour_du_stockage_simule": 59,
+      "remplissages_ram": 4,
+      "operations_de_stockage_simulees_par_cas": 17,
+      "histo_et_trajet": 11,
+      "reglages_du_rappel_pneus": 4,
+      "blocs_initiaux_de_configuration": 2,
+      "limites": "Seuls le journaliseur, le stockage ROM et la restauration finale sont substitués. Les écritures en flash et un redémarrage ne sont pas simulés. Le reste du wrapper et de ses aides de sauvegarde est exécuté en Thumb. Les résultats des sauvegardes ont été simulés à zéro ou non zéro."
+    }
+  ]
+}

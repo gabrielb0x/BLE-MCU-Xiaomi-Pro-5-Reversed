@@ -1,0 +1,362 @@
+[
+  {
+    "evidence_id": "ev_43a141e3d6bf6ddeb1c052a131c639306ccaa1e82309d8e8bf2eafe6601bad5b",
+    "subject": {
+      "name": "app-decoded.bin",
+      "digest": {
+        "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
+      },
+      "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+      "format": "unknown",
+      "architecture": null
+    },
+    "provider": {
+      "id": "rizin",
+      "name": "Rizin",
+      "version": null
+    },
+    "analysis_profile": null,
+    "predicate_type": "rea.reverse-engineering.command-observation",
+    "operation": "execute_rizin_command",
+    "parameters": {
+      "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+      "command": "pdj 11 @ 0x826d92",
+      "asm_arch": "arm",
+      "asm_bits": 16,
+      "asm_cpu": "cortex",
+      "base_address": "0x80e000",
+      "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+      "command_arguments": [
+        "-N",
+        "-q",
+        "-e",
+        "scr.color=0",
+        "-a",
+        "arm",
+        "-b",
+        "16",
+        "-e",
+        "asm.cpu=cortex",
+        "-n",
+        "-m",
+        "0x80e000",
+        "-c",
+        "pdj 11 @ 0x826d92",
+        "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+      ]
+    },
+    "raw_result": {
+      "stdout": "[{\"offset\":8547730,\"esil\":\"pc,1,+,lr,=,8547084,pc,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"bl 0x826b0c\",\"disasm\":\"bl 0x826b0c\",\"bytes\":\"fff7bbfe\",\"family\":\"cpu\",\"type\":\"call\",\"reloc\":false,\"type_num\":3,\"type2_num\":0,\"jump\":8547084,\"fail\":8547734},{\"offset\":8547734,\"esil\":\"r0,0x0,r4,+,0xffffffff,&,=[1]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"strb r0, [r4]\",\"disasm\":\"strb r0, [r4]\",\"bytes\":\"2070\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8547736,\"esil\":\"r0,r1,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"mov r1, r0\",\"disasm\":\"mov r1, r0\",\"bytes\":\"0146\",\"family\":\"cpu\",\"type\":\"mov\",\"reloc\":false,\"type_num\":9,\"type2_num\":0},{\"offset\":8547738,\"esil\":\"r0,0x1,r5,+,0xffffffff,&,=[1]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"strb r0, [r5, 1]\",\"disasm\":\"strb r0, [r5, 1]\",\"bytes\":\"6870\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8547740,\"ptr\":8548444,\"esil\":\"2,2,4,$$,+,>>,<<,700,+,0xffffffff,&,[4],0xffffffff,&,r0,=\",\"refptr\":true,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldr r0, [pc, 0x2bc]\",\"disasm\":\"ldr r0, [0x0082705c]\",\"bytes\":\"af48\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8547742,\"esil\":\"r1,0x15,r0,+,0xffffffff,&,=[1]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"strb r1, [r0, 0x15]\",\"disasm\":\"strb r1, [r0, 0x15]\",\"bytes\":\"4175\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8547744,\"esil\":\"0,r8,+,0xffffffff,&,[4],0xffffffff,&,r2,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"ldr.w r2, [r8]\",\"disasm\":\"ldr.w r2, [r8]\",\"bytes\":\"d8f80020\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8547748,\"ptr\":8548448,\"esil\":\"4,$$,+,696,+,0xfffffffc,&,r0,=\",\"refptr\":true,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"adr r0, 0x2b8\",\"disasm\":\"adr r0, 0x2b8\",\"bytes\":\"aea0\",\"family\":\"cpu\",\"type\":\"lea\",\"reloc\":false,\"type_num\":33,\"type2_num\":0},{\"offset\":8547750,\"esil\":\"1,0xffffffff,^,r2,&,r2,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"bic r2, r2, 1\",\"disasm\":\"bic r2, r2, 1\",\"bytes\":\"22f00102\",\"family\":\"cpu\",\"type\":\"mov\",\"reloc\":false,\"type_num\":9,\"type2_num\":0},{\"offset\":8547754,\"esil\":\"r2,0x0,r8,+,0xffffffff,&,=[4]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"str.w r2, [r8]\",\"disasm\":\"str.w r2, [r8]\",\"bytes\":\"c8f80020\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8547758,\"esil\":\"pc,1,+,lr,=,8511668,pc,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"bl 0x81e0b4\",\"disasm\":\"bl 0x81e0b4\",\"bytes\":\"f7f781f9\",\"family\":\"cpu\",\"type\":\"call\",\"reloc\":false,\"type_num\":3,\"type2_num\":0,\"jump\":8511668,\"fail\":8547762}]\r\n",
+      "stderr": "",
+      "exit_code": 0,
+      "signal": null,
+      "output_budget_bytes": 16777216,
+      "output_budget_source": "default",
+      "output_truncated": false,
+      "completion_status": "complete",
+      "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+      "artifact_changed": false
+    },
+    "normalized_result": {
+      "stdout": "[{\"offset\":8547730,\"esil\":\"pc,1,+,lr,=,8547084,pc,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"bl 0x826b0c\",\"disasm\":\"bl 0x826b0c\",\"bytes\":\"fff7bbfe\",\"family\":\"cpu\",\"type\":\"call\",\"reloc\":false,\"type_num\":3,\"type2_num\":0,\"jump\":8547084,\"fail\":8547734},{\"offset\":8547734,\"esil\":\"r0,0x0,r4,+,0xffffffff,&,=[1]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"strb r0, [r4]\",\"disasm\":\"strb r0, [r4]\",\"bytes\":\"2070\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8547736,\"esil\":\"r0,r1,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"mov r1, r0\",\"disasm\":\"mov r1, r0\",\"bytes\":\"0146\",\"family\":\"cpu\",\"type\":\"mov\",\"reloc\":false,\"type_num\":9,\"type2_num\":0},{\"offset\":8547738,\"esil\":\"r0,0x1,r5,+,0xffffffff,&,=[1]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"strb r0, [r5, 1]\",\"disasm\":\"strb r0, [r5, 1]\",\"bytes\":\"6870\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8547740,\"ptr\":8548444,\"esil\":\"2,2,4,$$,+,>>,<<,700,+,0xffffffff,&,[4],0xffffffff,&,r0,=\",\"refptr\":true,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldr r0, [pc, 0x2bc]\",\"disasm\":\"ldr r0, [0x0082705c]\",\"bytes\":\"af48\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8547742,\"esil\":\"r1,0x15,r0,+,0xffffffff,&,=[1]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"strb r1, [r0, 0x15]\",\"disasm\":\"strb r1, [r0, 0x15]\",\"bytes\":\"4175\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8547744,\"esil\":\"0,r8,+,0xffffffff,&,[4],0xffffffff,&,r2,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"ldr.w r2, [r8]\",\"disasm\":\"ldr.w r2, [r8]\",\"bytes\":\"d8f80020\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8547748,\"ptr\":8548448,\"esil\":\"4,$$,+,696,+,0xfffffffc,&,r0,=\",\"refptr\":true,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"adr r0, 0x2b8\",\"disasm\":\"adr r0, 0x2b8\",\"bytes\":\"aea0\",\"family\":\"cpu\",\"type\":\"lea\",\"reloc\":false,\"type_num\":33,\"type2_num\":0},{\"offset\":8547750,\"esil\":\"1,0xffffffff,^,r2,&,r2,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"bic r2, r2, 1\",\"disasm\":\"bic r2, r2, 1\",\"bytes\":\"22f00102\",\"family\":\"cpu\",\"type\":\"mov\",\"reloc\":false,\"type_num\":9,\"type2_num\":0},{\"offset\":8547754,\"esil\":\"r2,0x0,r8,+,0xffffffff,&,=[4]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"str.w r2, [r8]\",\"disasm\":\"str.w r2, [r8]\",\"bytes\":\"c8f80020\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8547758,\"esil\":\"pc,1,+,lr,=,8511668,pc,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"bl 0x81e0b4\",\"disasm\":\"bl 0x81e0b4\",\"bytes\":\"f7f781f9\",\"family\":\"cpu\",\"type\":\"call\",\"reloc\":false,\"type_num\":3,\"type2_num\":0,\"jump\":8511668,\"fail\":8547762}]\r\n",
+      "stderr": "",
+      "exit_code": 0,
+      "signal": null,
+      "output_budget_bytes": 16777216,
+      "output_budget_source": "default",
+      "output_truncated": false,
+      "completion_status": "complete",
+      "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+      "artifact_changed": false
+    },
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "environment": null,
+    "limitations": [
+      "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+      "A non-zero process exit is preserved as an observed command result.",
+      "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+      "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+      "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+      "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+    ],
+    "relationship_coverage": null,
+    "locations": [
+      {
+        "kind": "artifact-path",
+        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+      }
+    ],
+    "evidence_links": []
+  },
+  {
+    "evidence_id": "ev_94379016be8a5dc57d1691a9f77138c6c96ac843579233081eaec16e881be5b9",
+    "subject": {
+      "name": "app-decoded.bin",
+      "digest": {
+        "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
+      },
+      "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+      "format": "unknown",
+      "architecture": null
+    },
+    "provider": {
+      "id": "rizin",
+      "name": "Rizin",
+      "version": null
+    },
+    "analysis_profile": null,
+    "predicate_type": "rea.reverse-engineering.command-observation",
+    "operation": "execute_rizin_command",
+    "parameters": {
+      "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+      "command": "pdj 7 @ 0x81b7e8",
+      "asm_arch": "arm",
+      "asm_bits": 16,
+      "asm_cpu": "cortex",
+      "base_address": "0x80e000",
+      "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+      "command_arguments": [
+        "-N",
+        "-q",
+        "-e",
+        "scr.color=0",
+        "-a",
+        "arm",
+        "-b",
+        "16",
+        "-e",
+        "asm.cpu=cortex",
+        "-n",
+        "-m",
+        "0x80e000",
+        "-c",
+        "pdj 7 @ 0x81b7e8",
+        "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+      ]
+    },
+    "raw_result": {
+      "stdout": "[{\"offset\":8501224,\"esil\":\"pc,1,+,lr,=,8584872,pc,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"bl 0x82fea8\",\"disasm\":\"bl 0x82fea8\",\"bytes\":\"14f05efb\",\"family\":\"cpu\",\"type\":\"call\",\"reloc\":false,\"type_num\":3,\"type2_num\":0,\"jump\":8584872,\"fail\":8501228},{\"offset\":8501228,\"esil\":\"r0,0x8,r4,+,0xffffffff,&,=[4]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"str r0, [r4, 8]\",\"disasm\":\"str r0, [r4, 8]\",\"bytes\":\"a060\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8501230,\"esil\":\"0,r5,+,0xffffffff,&,[4],0xffffffff,&,r0,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldr r0, [r5]\",\"disasm\":\"ldr r0, [r5]\",\"bytes\":\"2868\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8501232,\"esil\":\"4,r0,+,0xffffffff,&,[4],0xffffffff,&,r0,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldr r0, [r0, 4]\",\"disasm\":\"ldr r0, [r0, 4]\",\"bytes\":\"4068\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8501234,\"esil\":\"r0,0,+,[1],r1,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldrb r1, [r0]\",\"disasm\":\"ldrb r1, [r0]\",\"bytes\":\"0178\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8501236,\"ptr\":8502192,\"esil\":\"4,$$,+,952,+,0xfffffffc,&,r0,=\",\"refptr\":true,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"adr r0, 0x3b8\",\"disasm\":\"adr r0, 0x3b8\",\"bytes\":\"eea0\",\"family\":\"cpu\",\"type\":\"lea\",\"reloc\":false,\"type_num\":33,\"type2_num\":0},{\"offset\":8501238,\"esil\":\"8501432,pc,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"b 0x81b8b8\",\"disasm\":\"b 0x81b8b8\",\"bytes\":\"5fe0\",\"family\":\"cpu\",\"type\":\"jmp\",\"reloc\":false,\"type_num\":1,\"type2_num\":0,\"jump\":8501432}]\r\n",
+      "stderr": "",
+      "exit_code": 0,
+      "signal": null,
+      "output_budget_bytes": 16777216,
+      "output_budget_source": "default",
+      "output_truncated": false,
+      "completion_status": "complete",
+      "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+      "artifact_changed": false
+    },
+    "normalized_result": {
+      "stdout": "[{\"offset\":8501224,\"esil\":\"pc,1,+,lr,=,8584872,pc,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"bl 0x82fea8\",\"disasm\":\"bl 0x82fea8\",\"bytes\":\"14f05efb\",\"family\":\"cpu\",\"type\":\"call\",\"reloc\":false,\"type_num\":3,\"type2_num\":0,\"jump\":8584872,\"fail\":8501228},{\"offset\":8501228,\"esil\":\"r0,0x8,r4,+,0xffffffff,&,=[4]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"str r0, [r4, 8]\",\"disasm\":\"str r0, [r4, 8]\",\"bytes\":\"a060\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8501230,\"esil\":\"0,r5,+,0xffffffff,&,[4],0xffffffff,&,r0,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldr r0, [r5]\",\"disasm\":\"ldr r0, [r5]\",\"bytes\":\"2868\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8501232,\"esil\":\"4,r0,+,0xffffffff,&,[4],0xffffffff,&,r0,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldr r0, [r0, 4]\",\"disasm\":\"ldr r0, [r0, 4]\",\"bytes\":\"4068\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8501234,\"esil\":\"r0,0,+,[1],r1,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldrb r1, [r0]\",\"disasm\":\"ldrb r1, [r0]\",\"bytes\":\"0178\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8501236,\"ptr\":8502192,\"esil\":\"4,$$,+,952,+,0xfffffffc,&,r0,=\",\"refptr\":true,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"adr r0, 0x3b8\",\"disasm\":\"adr r0, 0x3b8\",\"bytes\":\"eea0\",\"family\":\"cpu\",\"type\":\"lea\",\"reloc\":false,\"type_num\":33,\"type2_num\":0},{\"offset\":8501238,\"esil\":\"8501432,pc,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"b 0x81b8b8\",\"disasm\":\"b 0x81b8b8\",\"bytes\":\"5fe0\",\"family\":\"cpu\",\"type\":\"jmp\",\"reloc\":false,\"type_num\":1,\"type2_num\":0,\"jump\":8501432}]\r\n",
+      "stderr": "",
+      "exit_code": 0,
+      "signal": null,
+      "output_budget_bytes": 16777216,
+      "output_budget_source": "default",
+      "output_truncated": false,
+      "completion_status": "complete",
+      "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+      "artifact_changed": false
+    },
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "environment": null,
+    "limitations": [
+      "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+      "A non-zero process exit is preserved as an observed command result.",
+      "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+      "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+      "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+      "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+    ],
+    "relationship_coverage": null,
+    "locations": [
+      {
+        "kind": "artifact-path",
+        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+      }
+    ],
+    "evidence_links": []
+  },
+  {
+    "evidence_id": "ev_471b71da77dd6a900fb3334a5d84c2b0b579a1e8b9811ff667bc07c05ac5c2b3",
+    "subject": {
+      "name": "app-decoded.bin",
+      "digest": {
+        "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
+      },
+      "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+      "format": "unknown",
+      "architecture": null
+    },
+    "provider": {
+      "id": "rizin",
+      "name": "Rizin",
+      "version": null
+    },
+    "analysis_profile": null,
+    "predicate_type": "rea.reverse-engineering.command-observation",
+    "operation": "execute_rizin_command",
+    "parameters": {
+      "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+      "command": "pdj 7 @ 0x81cd4c",
+      "asm_arch": "arm",
+      "asm_bits": 16,
+      "asm_cpu": "cortex",
+      "base_address": "0x80e000",
+      "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+      "command_arguments": [
+        "-N",
+        "-q",
+        "-e",
+        "scr.color=0",
+        "-a",
+        "arm",
+        "-b",
+        "16",
+        "-e",
+        "asm.cpu=cortex",
+        "-n",
+        "-m",
+        "0x80e000",
+        "-c",
+        "pdj 7 @ 0x81cd4c",
+        "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+      ]
+    },
+    "raw_result": {
+      "stdout": "[{\"offset\":8506700,\"esil\":\"pc,1,+,lr,=,8584872,pc,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"bl 0x82fea8\",\"disasm\":\"bl 0x82fea8\",\"bytes\":\"13f0acf8\",\"family\":\"cpu\",\"type\":\"call\",\"reloc\":false,\"type_num\":3,\"type2_num\":0,\"jump\":8584872,\"fail\":8506704},{\"offset\":8506704,\"esil\":\"r0,0xc,sp,+,0xffffffff,&,=[4]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"str r0, [sp, 0xc]\",\"disasm\":\"str r0, [sp, 0xc]\",\"bytes\":\"0390\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8506706,\"esil\":\"4,sp,+,0xffffffff,&,r1,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"add r1, sp, 4\",\"disasm\":\"add r1, sp, 4\",\"bytes\":\"01a9\",\"family\":\"cpu\",\"type\":\"add\",\"reloc\":false,\"type_num\":17,\"type2_num\":0},{\"offset\":8506708,\"val\":1,\"esil\":\"1,r0,=,$z,zf,:=,31,$s,nf,:=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"movs r0, 1\",\"disasm\":\"movs r0, 1\",\"bytes\":\"0120\",\"family\":\"cpu\",\"type\":\"mov\",\"reloc\":false,\"type_num\":9,\"type2_num\":0},{\"offset\":8506710,\"esil\":\"pc,1,+,lr,=,8510672,pc,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"bl 0x81dcd0\",\"disasm\":\"bl 0x81dcd0\",\"bytes\":\"00f0bbff\",\"family\":\"cpu\",\"type\":\"call\",\"reloc\":false,\"type_num\":3,\"type2_num\":0,\"jump\":8510672,\"fail\":8506714},{\"offset\":8506714,\"ptr\":8507668,\"esil\":\"4,$$,+,952,+,0xfffffffc,&,r0,=\",\"refptr\":true,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"adr r0, 0x3b8\",\"disasm\":\"adr r0, 0x3b8\",\"bytes\":\"eea0\",\"family\":\"cpu\",\"type\":\"lea\",\"reloc\":false,\"type_num\":33,\"type2_num\":0},{\"offset\":8506716,\"esil\":\"0,sp,+,0xffffffff,&,[4],0xffffffff,&,r1,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldr r1, [sp]\",\"disasm\":\"ldr r1, [sp]\",\"bytes\":\"0099\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0}]\r\n",
+      "stderr": "",
+      "exit_code": 0,
+      "signal": null,
+      "output_budget_bytes": 16777216,
+      "output_budget_source": "default",
+      "output_truncated": false,
+      "completion_status": "complete",
+      "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+      "artifact_changed": false
+    },
+    "normalized_result": {
+      "stdout": "[{\"offset\":8506700,\"esil\":\"pc,1,+,lr,=,8584872,pc,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"bl 0x82fea8\",\"disasm\":\"bl 0x82fea8\",\"bytes\":\"13f0acf8\",\"family\":\"cpu\",\"type\":\"call\",\"reloc\":false,\"type_num\":3,\"type2_num\":0,\"jump\":8584872,\"fail\":8506704},{\"offset\":8506704,\"esil\":\"r0,0xc,sp,+,0xffffffff,&,=[4]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"str r0, [sp, 0xc]\",\"disasm\":\"str r0, [sp, 0xc]\",\"bytes\":\"0390\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8506706,\"esil\":\"4,sp,+,0xffffffff,&,r1,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"add r1, sp, 4\",\"disasm\":\"add r1, sp, 4\",\"bytes\":\"01a9\",\"family\":\"cpu\",\"type\":\"add\",\"reloc\":false,\"type_num\":17,\"type2_num\":0},{\"offset\":8506708,\"val\":1,\"esil\":\"1,r0,=,$z,zf,:=,31,$s,nf,:=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"movs r0, 1\",\"disasm\":\"movs r0, 1\",\"bytes\":\"0120\",\"family\":\"cpu\",\"type\":\"mov\",\"reloc\":false,\"type_num\":9,\"type2_num\":0},{\"offset\":8506710,\"esil\":\"pc,1,+,lr,=,8510672,pc,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"bl 0x81dcd0\",\"disasm\":\"bl 0x81dcd0\",\"bytes\":\"00f0bbff\",\"family\":\"cpu\",\"type\":\"call\",\"reloc\":false,\"type_num\":3,\"type2_num\":0,\"jump\":8510672,\"fail\":8506714},{\"offset\":8506714,\"ptr\":8507668,\"esil\":\"4,$$,+,952,+,0xfffffffc,&,r0,=\",\"refptr\":true,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"adr r0, 0x3b8\",\"disasm\":\"adr r0, 0x3b8\",\"bytes\":\"eea0\",\"family\":\"cpu\",\"type\":\"lea\",\"reloc\":false,\"type_num\":33,\"type2_num\":0},{\"offset\":8506716,\"esil\":\"0,sp,+,0xffffffff,&,[4],0xffffffff,&,r1,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldr r1, [sp]\",\"disasm\":\"ldr r1, [sp]\",\"bytes\":\"0099\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0}]\r\n",
+      "stderr": "",
+      "exit_code": 0,
+      "signal": null,
+      "output_budget_bytes": 16777216,
+      "output_budget_source": "default",
+      "output_truncated": false,
+      "completion_status": "complete",
+      "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+      "artifact_changed": false
+    },
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "environment": null,
+    "limitations": [
+      "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+      "A non-zero process exit is preserved as an observed command result.",
+      "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+      "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+      "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+      "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+    ],
+    "relationship_coverage": null,
+    "locations": [
+      {
+        "kind": "artifact-path",
+        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+      }
+    ],
+    "evidence_links": []
+  },
+  {
+    "evidence_id": "ev_07267ee98876546592f5bcfd7598fba74d0fab5913021de9f81f0e5f3b1186ac",
+    "subject": {
+      "name": "app-decoded.bin",
+      "digest": {
+        "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
+      },
+      "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+      "format": "unknown",
+      "architecture": null
+    },
+    "provider": {
+      "id": "rizin",
+      "name": "Rizin",
+      "version": null
+    },
+    "analysis_profile": null,
+    "predicate_type": "rea.reverse-engineering.command-observation",
+    "operation": "execute_rizin_command",
+    "parameters": {
+      "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+      "command": "pdj 29 @ 0x8140f4",
+      "asm_arch": "arm",
+      "asm_bits": 16,
+      "asm_cpu": "cortex",
+      "base_address": "0x80e000",
+      "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+      "command_arguments": [
+        "-N",
+        "-q",
+        "-e",
+        "scr.color=0",
+        "-a",
+        "arm",
+        "-b",
+        "16",
+        "-e",
+        "asm.cpu=cortex",
+        "-n",
+        "-m",
+        "0x80e000",
+        "-c",
+        "pdj 29 @ 0x8140f4",
+        "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+      ]
+    },
+    "raw_result": {
+      "stdout": "[{\"offset\":8470772,\"esil\":\"16,sp,-=,lr,r6,r5,r4,4,sp,=[*]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"push {r4, r5, r6, lr}\",\"disasm\":\"push {r4, r5, r6, lr}\",\"bytes\":\"70b5\",\"family\":\"cpu\",\"type\":\"push\",\"reloc\":false,\"type_num\":13,\"type2_num\":0},{\"offset\":8470774,\"esil\":\"pc,1,+,lr,=,8468216,pc,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"bl 0x8136f8\",\"disasm\":\"bl 0x8136f8\",\"bytes\":\"fff7fffa\",\"family\":\"cpu\",\"type\":\"call\",\"reloc\":false,\"type_num\":3,\"type2_num\":0,\"jump\":8468216,\"fail\":8470778},{\"offset\":8470778,\"esil\":\"pc,1,+,lr,=,8467912,pc,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"bl 0x8135c8\",\"disasm\":\"bl 0x8135c8\",\"bytes\":\"fff765fa\",\"family\":\"cpu\",\"type\":\"call\",\"reloc\":false,\"type_num\":3,\"type2_num\":0,\"jump\":8467912,\"fail\":8470782},{\"offset\":8470782,\"ptr\":8471200,\"esil\":\"2,2,4,$$,+,>>,<<,416,+,0xffffffff,&,[4],0xffffffff,&,r4,=\",\"refptr\":true,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldr r4, [pc, 0x1a0]\",\"disasm\":\"ldr r4, [0x008142a0]\",\"bytes\":\"684c\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8470784,\"esil\":\"r0,0x8,r4,+,0xffffffff,&,=[1]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"strb r0, [r4, 8]\",\"disasm\":\"strb r0, [r4, 8]\",\"bytes\":\"2072\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8470786,\"ptr\":8471204,\"esil\":\"2,2,4,$$,+,>>,<<,416,+,0xffffffff,&,[4],0xffffffff,&,r0,=\",\"refptr\":true,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldr r0, [pc, 0x1a0]\",\"disasm\":\"ldr r0, [0x008142a4]\",\"bytes\":\"6848\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8470788,\"esil\":\"pc,1,+,lr,=,8468200,pc,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"bl 0x8136e8\",\"disasm\":\"bl 0x8136e8\",\"bytes\":\"fff7f0fa\",\"family\":\"cpu\",\"type\":\"call\",\"reloc\":false,\"type_num\":3,\"type2_num\":0,\"jump\":8468200,\"fail\":8470792},{\"offset\":8470792,\"esil\":\"r0,0x28,r4,+,0xffffffff,&,=[1]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"strb.w r0, [r4, 0x28]\",\"disasm\":\"strb.w r0, [r4, 0x28]\",\"bytes\":\"84f82800\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8470796,\"esil\":\"pc,1,+,lr,=,8468106,pc,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"bl 0x81368a\",\"disasm\":\"bl 0x81368a\",\"bytes\":\"fff7bdfa\",\"family\":\"cpu\",\"type\":\"call\",\"reloc\":false,\"type_num\":3,\"type2_num\":0,\"jump\":8468106,\"fail\":8470800},{\"offset\":8470800,\"esil\":\"r0,0x10,r4,+,0xffffffff,&,=[1]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"strb r0, [r4, 0x10]\",\"disasm\":\"strb r0, [r4, 0x10]\",\"bytes\":\"2074\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8470802,\"esil\":\"pc,1,+,lr,=,8468142,pc,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"bl 0x8136ae\",\"disasm\":\"bl 0x8136ae\",\"bytes\":\"fff7ccfa\",\"family\":\"cpu\",\"type\":\"call\",\"reloc\":false,\"type_num\":3,\"type2_num\":0,\"jump\":8468142,\"fail\":8470806},{\"offset\":8470806,\"ptr\":8471212,\"esil\":\"2,2,4,$$,+,>>,<<,404,+,0xffffffff,&,[4],0xffffffff,&,r5,=\",\"refptr\":true,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldr r5, [pc, 0x194]\",\"disasm\":\"ldr r5, [0x008142ac]\",\"bytes\":\"654d\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8470808,\"esil\":\"r0,0x18,r4,+,0xffffffff,&,=[1]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"strb r0, [r4, 0x18]\",\"disasm\":\"strb r0, [r4, 0x18]\",\"bytes\":\"2076\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8470810,\"esil\":\"r5,0,+,[1],r0,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldrb r0, [r5]\",\"disasm\":\"ldrb r0, [r5]\",\"bytes\":\"2878\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8470812,\"esil\":\"r0,0x60,r4,+,0xffffffff,&,=[1]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"strb.w r0, [r4, 0x60]\",\"disasm\":\"strb.w r0, [r4, 0x60]\",\"bytes\":\"84f86000\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8470816,\"esil\":\"pc,1,+,lr,=,8470496,pc,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"bl 0x813fe0\",\"disasm\":\"bl 0x813fe0\",\"bytes\":\"fff75eff\",\"family\":\"cpu\",\"type\":\"call\",\"reloc\":false,\"type_num\":3,\"type2_num\":0,\"jump\":8470496,\"fail\":8470820},{\"offset\":8470820,\"esil\":\"r0,0x20,r4,+,0xffffffff,&,=[1]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"strb.w r0, [r4, 0x20]\",\"disasm\":\"strb.w r0, [r4, 0x20]\",\"bytes\":\"84f82000\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8470824,\"esil\":\"r5,2,+,[1],r0,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldrb r0, [r5, 2]\",\"disasm\":\"ldrb r0, [r5, 2]\",\"bytes\":\"a878\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8470826,\"esil\":\"r0,0x40,r4,+,0xffffffff,&,=[1]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"strb.w r0, [r4, 0x40]\",\"disasm\":\"strb.w r0, [r4, 0x40]\",\"bytes\":\"84f84000\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8470830,\"esil\":\"r5,8,+,[1],r0,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldrb r0, [r5, 8]\",\"disasm\":\"ldrb r0, [r5, 8]\",\"bytes\":\"287a\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8470832,\"esil\":\"r0,0x48,r4,+,0xffffffff,&,=[1]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"strb.w r0, [r4, 0x48]\",\"disasm\":\"strb.w r0, [r4, 0x48]\",\"bytes\":\"84f84800\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8470836,\"esil\":\"r5,7,+,[1],r0,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldrb r0, [r5, 7]\",\"disasm\":\"ldrb r0, [r5, 7]\",\"bytes\":\"e879\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8470838,\"esil\":\"r0,0x50,r4,+,0xffffffff,&,=[1]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"strb.w r0, [r4, 0x50]\",\"disasm\":\"strb.w r0, [r4, 0x50]\",\"bytes\":\"84f85000\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8470842,\"esil\":\"pc,r6,r5,r4,4,sp,[*],16,sp,+=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"pop {r4, r5, r6, pc}\",\"disasm\":\"pop {r4, r5, r6, pc}\",\"bytes\":\"70bd\",\"family\":\"cpu\",\"type\":\"ret\",\"reloc\":false,\"type_num\":5,\"type2_num\":0},{\"offset\":8470844,\"esil\":\"8,sp,-=,lr,r4,2,sp,=[*]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"push {r4, lr}\",\"disasm\":\"push {r4, lr}\",\"bytes\":\"10b5\",\"family\":\"cpu\",\"type\":\"push\",\"reloc\":false,\"type_num\":13,\"type2_num\":0},{\"offset\":8470846,\"esil\":\"pc,1,+,lr,=,8470772,pc,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"bl 0x8140f4\",\"disasm\":\"bl 0x8140f4\",\"bytes\":\"fff7d9ff\",\"family\":\"cpu\",\"type\":\"call\",\"reloc\":false,\"type_num\":3,\"type2_num\":0,\"jump\":8470772,\"fail\":8470850},{\"offset\":8470850,\"ptr\":8471184,\"esil\":\"2,2,4,$$,+,>>,<<,332,+,0xffffffff,&,[4],0xffffffff,&,r0,=\",\"refptr\":true,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldr r0, [pc, 0x14c]\",\"disasm\":\"ldr r0, [0x00814290]\",\"bytes\":\"5348\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8470852,\"esil\":\"4,r0,-,0xffffffff,&,r0,=,$z,zf,:=,31,$s,nf,:=,31,$c,cf,:=,31,$o,vf,:=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"subs r0, r0, 4\",\"disasm\":\"subs r0, r0, 4\",\"bytes\":\"001f\",\"family\":\"cpu\",\"type\":\"sub\",\"reloc\":false,\"type_num\":18,\"type2_num\":0},{\"offset\":8470854,\"esil\":\"r0,0,+,[1],r0,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldrb r0, [r0]\",\"disasm\":\"ldrb r0, [r0]\",\"bytes\":\"0078\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0}]\r\n",
+      "stderr": "",
+      "exit_code": 0,
+      "signal": null,
+      "output_budget_bytes": 16777216,
+      "output_budget_source": "default",
+      "output_truncated": false,
+      "completion_status": "complete",
+      "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+      "artifact_changed": false
+    },
+    "normalized_result": {
+      "stdout": "[{\"offset\":8470772,\"esil\":\"16,sp,-=,lr,r6,r5,r4,4,sp,=[*]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"push {r4, r5, r6, lr}\",\"disasm\":\"push {r4, r5, r6, lr}\",\"bytes\":\"70b5\",\"family\":\"cpu\",\"type\":\"push\",\"reloc\":false,\"type_num\":13,\"type2_num\":0},{\"offset\":8470774,\"esil\":\"pc,1,+,lr,=,8468216,pc,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"bl 0x8136f8\",\"disasm\":\"bl 0x8136f8\",\"bytes\":\"fff7fffa\",\"family\":\"cpu\",\"type\":\"call\",\"reloc\":false,\"type_num\":3,\"type2_num\":0,\"jump\":8468216,\"fail\":8470778},{\"offset\":8470778,\"esil\":\"pc,1,+,lr,=,8467912,pc,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"bl 0x8135c8\",\"disasm\":\"bl 0x8135c8\",\"bytes\":\"fff765fa\",\"family\":\"cpu\",\"type\":\"call\",\"reloc\":false,\"type_num\":3,\"type2_num\":0,\"jump\":8467912,\"fail\":8470782},{\"offset\":8470782,\"ptr\":8471200,\"esil\":\"2,2,4,$$,+,>>,<<,416,+,0xffffffff,&,[4],0xffffffff,&,r4,=\",\"refptr\":true,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldr r4, [pc, 0x1a0]\",\"disasm\":\"ldr r4, [0x008142a0]\",\"bytes\":\"684c\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8470784,\"esil\":\"r0,0x8,r4,+,0xffffffff,&,=[1]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"strb r0, [r4, 8]\",\"disasm\":\"strb r0, [r4, 8]\",\"bytes\":\"2072\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8470786,\"ptr\":8471204,\"esil\":\"2,2,4,$$,+,>>,<<,416,+,0xffffffff,&,[4],0xffffffff,&,r0,=\",\"refptr\":true,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldr r0, [pc, 0x1a0]\",\"disasm\":\"ldr r0, [0x008142a4]\",\"bytes\":\"6848\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8470788,\"esil\":\"pc,1,+,lr,=,8468200,pc,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"bl 0x8136e8\",\"disasm\":\"bl 0x8136e8\",\"bytes\":\"fff7f0fa\",\"family\":\"cpu\",\"type\":\"call\",\"reloc\":false,\"type_num\":3,\"type2_num\":0,\"jump\":8468200,\"fail\":8470792},{\"offset\":8470792,\"esil\":\"r0,0x28,r4,+,0xffffffff,&,=[1]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"strb.w r0, [r4, 0x28]\",\"disasm\":\"strb.w r0, [r4, 0x28]\",\"bytes\":\"84f82800\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8470796,\"esil\":\"pc,1,+,lr,=,8468106,pc,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"bl 0x81368a\",\"disasm\":\"bl 0x81368a\",\"bytes\":\"fff7bdfa\",\"family\":\"cpu\",\"type\":\"call\",\"reloc\":false,\"type_num\":3,\"type2_num\":0,\"jump\":8468106,\"fail\":8470800},{\"offset\":8470800,\"esil\":\"r0,0x10,r4,+,0xffffffff,&,=[1]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"strb r0, [r4, 0x10]\",\"disasm\":\"strb r0, [r4, 0x10]\",\"bytes\":\"2074\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8470802,\"esil\":\"pc,1,+,lr,=,8468142,pc,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"bl 0x8136ae\",\"disasm\":\"bl 0x8136ae\",\"bytes\":\"fff7ccfa\",\"family\":\"cpu\",\"type\":\"call\",\"reloc\":false,\"type_num\":3,\"type2_num\":0,\"jump\":8468142,\"fail\":8470806},{\"offset\":8470806,\"ptr\":8471212,\"esil\":\"2,2,4,$$,+,>>,<<,404,+,0xffffffff,&,[4],0xffffffff,&,r5,=\",\"refptr\":true,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldr r5, [pc, 0x194]\",\"disasm\":\"ldr r5, [0x008142ac]\",\"bytes\":\"654d\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8470808,\"esil\":\"r0,0x18,r4,+,0xffffffff,&,=[1]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"strb r0, [r4, 0x18]\",\"disasm\":\"strb r0, [r4, 0x18]\",\"bytes\":\"2076\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8470810,\"esil\":\"r5,0,+,[1],r0,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldrb r0, [r5]\",\"disasm\":\"ldrb r0, [r5]\",\"bytes\":\"2878\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8470812,\"esil\":\"r0,0x60,r4,+,0xffffffff,&,=[1]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"strb.w r0, [r4, 0x60]\",\"disasm\":\"strb.w r0, [r4, 0x60]\",\"bytes\":\"84f86000\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8470816,\"esil\":\"pc,1,+,lr,=,8470496,pc,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"bl 0x813fe0\",\"disasm\":\"bl 0x813fe0\",\"bytes\":\"fff75eff\",\"family\":\"cpu\",\"type\":\"call\",\"reloc\":false,\"type_num\":3,\"type2_num\":0,\"jump\":8470496,\"fail\":8470820},{\"offset\":8470820,\"esil\":\"r0,0x20,r4,+,0xffffffff,&,=[1]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"strb.w r0, [r4, 0x20]\",\"disasm\":\"strb.w r0, [r4, 0x20]\",\"bytes\":\"84f82000\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8470824,\"esil\":\"r5,2,+,[1],r0,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldrb r0, [r5, 2]\",\"disasm\":\"ldrb r0, [r5, 2]\",\"bytes\":\"a878\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8470826,\"esil\":\"r0,0x40,r4,+,0xffffffff,&,=[1]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"strb.w r0, [r4, 0x40]\",\"disasm\":\"strb.w r0, [r4, 0x40]\",\"bytes\":\"84f84000\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8470830,\"esil\":\"r5,8,+,[1],r0,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldrb r0, [r5, 8]\",\"disasm\":\"ldrb r0, [r5, 8]\",\"bytes\":\"287a\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8470832,\"esil\":\"r0,0x48,r4,+,0xffffffff,&,=[1]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"strb.w r0, [r4, 0x48]\",\"disasm\":\"strb.w r0, [r4, 0x48]\",\"bytes\":\"84f84800\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8470836,\"esil\":\"r5,7,+,[1],r0,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldrb r0, [r5, 7]\",\"disasm\":\"ldrb r0, [r5, 7]\",\"bytes\":\"e879\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8470838,\"esil\":\"r0,0x50,r4,+,0xffffffff,&,=[1]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"strb.w r0, [r4, 0x50]\",\"disasm\":\"strb.w r0, [r4, 0x50]\",\"bytes\":\"84f85000\",\"family\":\"cpu\",\"type\":\"store\",\"reloc\":false,\"type_num\":31,\"type2_num\":0},{\"offset\":8470842,\"esil\":\"pc,r6,r5,r4,4,sp,[*],16,sp,+=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"pop {r4, r5, r6, pc}\",\"disasm\":\"pop {r4, r5, r6, pc}\",\"bytes\":\"70bd\",\"family\":\"cpu\",\"type\":\"ret\",\"reloc\":false,\"type_num\":5,\"type2_num\":0},{\"offset\":8470844,\"esil\":\"8,sp,-=,lr,r4,2,sp,=[*]\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"push {r4, lr}\",\"disasm\":\"push {r4, lr}\",\"bytes\":\"10b5\",\"family\":\"cpu\",\"type\":\"push\",\"reloc\":false,\"type_num\":13,\"type2_num\":0},{\"offset\":8470846,\"esil\":\"pc,1,+,lr,=,8470772,pc,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":4,\"opcode\":\"bl 0x8140f4\",\"disasm\":\"bl 0x8140f4\",\"bytes\":\"fff7d9ff\",\"family\":\"cpu\",\"type\":\"call\",\"reloc\":false,\"type_num\":3,\"type2_num\":0,\"jump\":8470772,\"fail\":8470850},{\"offset\":8470850,\"ptr\":8471184,\"esil\":\"2,2,4,$$,+,>>,<<,332,+,0xffffffff,&,[4],0xffffffff,&,r0,=\",\"refptr\":true,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldr r0, [pc, 0x14c]\",\"disasm\":\"ldr r0, [0x00814290]\",\"bytes\":\"5348\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0},{\"offset\":8470852,\"esil\":\"4,r0,-,0xffffffff,&,r0,=,$z,zf,:=,31,$s,nf,:=,31,$c,cf,:=,31,$o,vf,:=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"subs r0, r0, 4\",\"disasm\":\"subs r0, r0, 4\",\"bytes\":\"001f\",\"family\":\"cpu\",\"type\":\"sub\",\"reloc\":false,\"type_num\":18,\"type2_num\":0},{\"offset\":8470854,\"esil\":\"r0,0,+,[1],r0,=\",\"refptr\":false,\"fcn_addr\":0,\"fcn_last\":0,\"size\":2,\"opcode\":\"ldrb r0, [r0]\",\"disasm\":\"ldrb r0, [r0]\",\"bytes\":\"0078\",\"family\":\"cpu\",\"type\":\"load\",\"reloc\":false,\"type_num\":32,\"type2_num\":0}]\r\n",
+      "stderr": "",
+      "exit_code": 0,
+      "signal": null,
+      "output_budget_bytes": 16777216,
+      "output_budget_source": "default",
+      "output_truncated": false,
+      "completion_status": "complete",
+      "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+      "artifact_changed": false
+    },
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "environment": null,
+    "limitations": [
+      "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+      "A non-zero process exit is preserved as an observed command result.",
+      "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+      "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+      "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+      "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+    ],
+    "relationship_coverage": null,
+    "locations": [
+      {
+        "kind": "artifact-path",
+        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+      }
+    ],
+    "evidence_links": []
+  }
+]

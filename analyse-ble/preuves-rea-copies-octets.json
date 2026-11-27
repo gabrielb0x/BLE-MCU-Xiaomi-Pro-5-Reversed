@@ -1,0 +1,194 @@
+{
+  "releves": [
+    {
+      "evidence_id": "ev_c6d7f25d37206e7e2b6e0386b7fd2cc299d030ab91e88373a147879dee34a331",
+      "subject": {
+        "name": "app-decoded.bin",
+        "digest": {
+          "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
+        },
+        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "format": "unknown",
+        "architecture": null
+      },
+      "provider": {
+        "id": "rizin",
+        "name": "Rizin",
+        "version": null
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.reverse-engineering.command-observation",
+      "operation": "execute_rizin_command",
+      "parameters": {
+        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "command": "pd 12 @ 0x00829482; pd 25 @ 0x0082a0d0",
+        "asm_arch": "arm",
+        "asm_bits": 16,
+        "asm_cpu": "cortexm",
+        "base_address": "0x0080E000",
+        "command_timeout_ms": 12000,
+        "max_output_bytes": 17000,
+        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "command_arguments": [
+          "-N",
+          "-q",
+          "-e",
+          "scr.color=0",
+          "-a",
+          "arm",
+          "-b",
+          "16",
+          "-e",
+          "asm.cpu=cortexm",
+          "-n",
+          "-m",
+          "0x0080E000",
+          "-c",
+          "pd 12 @ 0x00829482; pd 25 @ 0x0082a0d0",
+          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+        ]
+      },
+      "raw_result": {
+        "stdout": "            0x00829482      push  {r0, lr}\r\n            0x00829484      bl    0x59e9a\r\n            0x00829488      pop   {r0, pc}\r\n            0x0082948a      push  {r0, lr}\r\n            0x0082948c      bl    0x82a0d0\r\n            0x00829490      pop   {r0, pc}\r\n            0x00829492      and   r3, r1, 0xff\r\n            0x00829496      mov   r1, r2\r\n            0x00829498      push  {r0, lr}\r\n            0x0082949a      orr.w r2, r3, r3, lsl 8\r\n            0x0082949e      orr.w r2, r2, r2, lsl 16\r\n            0x008294a2      bl    0x5a020\r\n            0x0082a0d0      subs  r3, r0, r1\r\n            0x0082a0d2      it    hs\r\n            0x0082a0d4      cmphs r2, r3\r\n        ,=< 0x0082a0d6      bls.w 0x834bd0\r\n        |   0x0082a0da      cmp   r2, 3                                ; 3\r\n        |   0x0082a0dc      add   r0, r2\r\n        |   0x0082a0de      add   r1, r2\r\n       ,==< 0x0082a0e0      bls.w 0x82a130\r\n       ||   0x0082a0e4      tst.w r0, 3                                ; 3\r\n      .---> 0x0082a0e8      ittt  ne\r\n      :||   0x0082a0ea      ldrbne r3, [r1, -1]!\r\n      :||   0x0082a0ee      subne r2, r2, 1\r\n      :||   0x0082a0f0      strbne r3, [r0, -1]!\r\n      :||   0x0082a0f4      tst.w r0, 3                                ; 3\r\n      `===< 0x0082a0f8      bne.w 0x82a0e8\r\n       ||   0x0082a0fc      ands  r3, r1, 3\r\n      ,===< 0x0082a100      beq.w 0x82a7c2\r\n      |||   0x0082a104      subs  r2, 8\r\n    ,.----> 0x0082a106      blo.w 0x82a120\r\n    |:|||   0x0082a10a      ldr   r3, [r1, -4]!\r\n    |:|||   0x0082a10e      subs  r2, 8\r\n    |:|||   0x0082a110      ldr   ip, [r1, -4]!\r\n    |:|||   0x0082a114      str   r3, [r0, -4]!\r\n    |:|||   0x0082a118      str   ip, [r0, -4]!\r\n    |`====< 0x0082a11c      b.w   0x82a106\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 17000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+        "artifact_changed": false
+      },
+      "normalized_result": {
+        "stdout": "            0x00829482      push  {r0, lr}\r\n            0x00829484      bl    0x59e9a\r\n            0x00829488      pop   {r0, pc}\r\n            0x0082948a      push  {r0, lr}\r\n            0x0082948c      bl    0x82a0d0\r\n            0x00829490      pop   {r0, pc}\r\n            0x00829492      and   r3, r1, 0xff\r\n            0x00829496      mov   r1, r2\r\n            0x00829498      push  {r0, lr}\r\n            0x0082949a      orr.w r2, r3, r3, lsl 8\r\n            0x0082949e      orr.w r2, r2, r2, lsl 16\r\n            0x008294a2      bl    0x5a020\r\n            0x0082a0d0      subs  r3, r0, r1\r\n            0x0082a0d2      it    hs\r\n            0x0082a0d4      cmphs r2, r3\r\n        ,=< 0x0082a0d6      bls.w 0x834bd0\r\n        |   0x0082a0da      cmp   r2, 3                                ; 3\r\n        |   0x0082a0dc      add   r0, r2\r\n        |   0x0082a0de      add   r1, r2\r\n       ,==< 0x0082a0e0      bls.w 0x82a130\r\n       ||   0x0082a0e4      tst.w r0, 3                                ; 3\r\n      .---> 0x0082a0e8      ittt  ne\r\n      :||   0x0082a0ea      ldrbne r3, [r1, -1]!\r\n      :||   0x0082a0ee      subne r2, r2, 1\r\n      :||   0x0082a0f0      strbne r3, [r0, -1]!\r\n      :||   0x0082a0f4      tst.w r0, 3                                ; 3\r\n      `===< 0x0082a0f8      bne.w 0x82a0e8\r\n       ||   0x0082a0fc      ands  r3, r1, 3\r\n      ,===< 0x0082a100      beq.w 0x82a7c2\r\n      |||   0x0082a104      subs  r2, 8\r\n    ,.----> 0x0082a106      blo.w 0x82a120\r\n    |:|||   0x0082a10a      ldr   r3, [r1, -4]!\r\n    |:|||   0x0082a10e      subs  r2, 8\r\n    |:|||   0x0082a110      ldr   ip, [r1, -4]!\r\n    |:|||   0x0082a114      str   r3, [r0, -4]!\r\n    |:|||   0x0082a118      str   ip, [r0, -4]!\r\n    |`====< 0x0082a11c      b.w   0x82a106\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 17000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+        "artifact_changed": false
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+        "A non-zero process exit is preserved as an observed command result.",
+        "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+        "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+        "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+        "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+      ],
+      "relationship_coverage": null,
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+        }
+      ],
+      "evidence_links": []
+    },
+    {
+      "evidence_id": "ev_08f531cb031197e8fabfebeb156e8fa2732ec8496686e525b3a00a778745d325",
+      "subject": {
+        "name": "app-decoded.bin",
+        "digest": {
+          "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
+        },
+        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "format": "unknown",
+        "architecture": null
+      },
+      "provider": {
+        "id": "rizin",
+        "name": "Rizin",
+        "version": null
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.reverse-engineering.command-observation",
+      "operation": "execute_rizin_command",
+      "parameters": {
+        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "command": "pd 18 @ 0x0082a120; pd 28 @ 0x0082a7c2; pd 1 @ 0x00834bd0",
+        "asm_arch": "arm",
+        "asm_bits": 16,
+        "asm_cpu": "cortexm",
+        "base_address": "0x0080E000",
+        "command_timeout_ms": 12000,
+        "max_output_bytes": 17000,
+        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "command_arguments": [
+          "-N",
+          "-q",
+          "-e",
+          "scr.color=0",
+          "-a",
+          "arm",
+          "-b",
+          "16",
+          "-e",
+          "asm.cpu=cortexm",
+          "-n",
+          "-m",
+          "0x0080E000",
+          "-c",
+          "pd 18 @ 0x0082a120; pd 28 @ 0x0082a7c2; pd 1 @ 0x00834bd0",
+          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+        ]
+      },
+      "raw_result": {
+        "stdout": "            0x0082a120      adds  r2, r2, 4\r\n            0x0082a122      itt   pl\r\n            0x0082a124      ldrpl r3, [r1, -4]!\r\n            0x0082a128      strpl r3, [r0, -4]!\r\n            0x0082a12c      nop.w\r\n            0x0082a130      lsls  r2, r2, 0x1f\r\n            0x0082a132      itt   hs\r\n            0x0082a134      ldrbhs r3, [r1, -1]!\r\n            0x0082a138      ldrbhs ip, [r1, -1]!\r\n            0x0082a13c      it    mi\r\n            0x0082a13e      ldrbmi r2, [r1, -1]\r\n            0x0082a142      itt   hs\r\n            0x0082a144      strbhs r3, [r0, -1]!\r\n            0x0082a148      strbhs ip, [r0, -1]!\r\n            0x0082a14c      it    mi\r\n            0x0082a14e      strbmi r2, [r0, -1]\r\n            0x0082a152      bx    lr\r\n            0x0082a154      push  {r4, r5, lr}\r\n            0x0082a7c2      subs  r2, 0x10\r\n        ,=< 0x0082a7c4      blo.w 0x82a7dc\r\n        |   0x0082a7c8      push  {r4, lr}\r\n       .--> 0x0082a7ca      ldmdb r1!, {r3, r4, ip, lr}\r\n       :|   0x0082a7ce      subs  r2, 0x10\r\n       :|   0x0082a7d0      stmdb r0!, {r3, r4, ip, lr}\r\n       `==< 0x0082a7d4      bhs.w 0x82a7ca\r\n        |   0x0082a7d8      pop.w {r4, lr}\r\n        `-> 0x0082a7dc      lsls  r3, r2, 0x1d\r\n            0x0082a7de      itt   hs\r\n            0x0082a7e0      ldmdbhs r1!, {r3, ip}\r\n            0x0082a7e4      stmdbhs r0!, {r3, ip}\r\n            0x0082a7e8      itt   mi\r\n            0x0082a7ea      ldrmi r3, [r1, -4]!\r\n            0x0082a7ee      strmi r3, [r0, -4]!\r\n            0x0082a7f2      tst.w r2, 3                                ; 3\r\n            0x0082a7f6      it    eq\r\n            0x0082a7f8      bxeq  lr\r\n            0x0082a7fa      lsls  r2, r2, 0x1f\r\n            0x0082a7fc      it    hs\r\n            0x0082a7fe      ldrhhs r3, [r1, -2]!\r\n            0x0082a802      it    mi\r\n            0x0082a804      ldrbmi r2, [r1, -1]\r\n            0x0082a808      it    hs\r\n            0x0082a80a      strhhs r3, [r0, -2]!\r\n            0x0082a80e      it    mi\r\n            0x0082a810      strbmi r2, [r0, -1]\r\n            0x0082a814      bx    lr\r\n        `=< 0x00834bd0      b.w   0x59e9a\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 17000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+        "artifact_changed": false
+      },
+      "normalized_result": {
+        "stdout": "            0x0082a120      adds  r2, r2, 4\r\n            0x0082a122      itt   pl\r\n            0x0082a124      ldrpl r3, [r1, -4]!\r\n            0x0082a128      strpl r3, [r0, -4]!\r\n            0x0082a12c      nop.w\r\n            0x0082a130      lsls  r2, r2, 0x1f\r\n            0x0082a132      itt   hs\r\n            0x0082a134      ldrbhs r3, [r1, -1]!\r\n            0x0082a138      ldrbhs ip, [r1, -1]!\r\n            0x0082a13c      it    mi\r\n            0x0082a13e      ldrbmi r2, [r1, -1]\r\n            0x0082a142      itt   hs\r\n            0x0082a144      strbhs r3, [r0, -1]!\r\n            0x0082a148      strbhs ip, [r0, -1]!\r\n            0x0082a14c      it    mi\r\n            0x0082a14e      strbmi r2, [r0, -1]\r\n            0x0082a152      bx    lr\r\n            0x0082a154      push  {r4, r5, lr}\r\n            0x0082a7c2      subs  r2, 0x10\r\n        ,=< 0x0082a7c4      blo.w 0x82a7dc\r\n        |   0x0082a7c8      push  {r4, lr}\r\n       .--> 0x0082a7ca      ldmdb r1!, {r3, r4, ip, lr}\r\n       :|   0x0082a7ce      subs  r2, 0x10\r\n       :|   0x0082a7d0      stmdb r0!, {r3, r4, ip, lr}\r\n       `==< 0x0082a7d4      bhs.w 0x82a7ca\r\n        |   0x0082a7d8      pop.w {r4, lr}\r\n        `-> 0x0082a7dc      lsls  r3, r2, 0x1d\r\n            0x0082a7de      itt   hs\r\n            0x0082a7e0      ldmdbhs r1!, {r3, ip}\r\n            0x0082a7e4      stmdbhs r0!, {r3, ip}\r\n            0x0082a7e8      itt   mi\r\n            0x0082a7ea      ldrmi r3, [r1, -4]!\r\n            0x0082a7ee      strmi r3, [r0, -4]!\r\n            0x0082a7f2      tst.w r2, 3                                ; 3\r\n            0x0082a7f6      it    eq\r\n            0x0082a7f8      bxeq  lr\r\n            0x0082a7fa      lsls  r2, r2, 0x1f\r\n            0x0082a7fc      it    hs\r\n            0x0082a7fe      ldrhhs r3, [r1, -2]!\r\n            0x0082a802      it    mi\r\n            0x0082a804      ldrbmi r2, [r1, -1]\r\n            0x0082a808      it    hs\r\n            0x0082a80a      strhhs r3, [r0, -2]!\r\n            0x0082a80e      it    mi\r\n            0x0082a810      strbmi r2, [r0, -1]\r\n            0x0082a814      bx    lr\r\n        `=< 0x00834bd0      b.w   0x59e9a\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 17000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+        "artifact_changed": false
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+        "A non-zero process exit is preserved as an observed command result.",
+        "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+        "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+        "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+        "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+      ],
+      "relationship_coverage": null,
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+        }
+      ],
+      "evidence_links": []
+    }
+  ],
+  "comparaisons": {
+    "0x00829482": 672,
+    "0x0082948A": 1520,
+    "0x0082A0D0": 1520,
+    "0x00829492": 640
+  }
+}

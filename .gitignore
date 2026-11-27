@@ -1,0 +1,8 @@
+*.bin
+*.dll
+*.so
+*.dylib
+*.o
+*.py[cod]
+__pycache__/
+.venv/
