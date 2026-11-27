@@ -38,6 +38,8 @@ Le second bloc lit deux compteurs, prépare les lignes de phase et initialise la
 
 Quatre entrées du premier bloc ont été relues pour les recopies d’octets, l’assemblage de champs et les effets de leurs rappels. [Rappels et états du RomPatch 1](rompatch-rappels.md)
 
+Le premier bloc renseigne en RAM les pointeurs vers ces rappels. Six relais du second bloc conservent les arguments, sauvegardent le contexte et appellent leur pointeur en RAM lorsqu’il est renseigné. [Tables du premier bloc](rompatch-tables-rappels.md) · [Relais du second bloc](rompatch-relais-contextes.md)
+
 ## UART interne et câble officiel
 
 Dans l’AppPatch `2.7.0_0015`, la télémétrie et la mise à jour du MCU partagent **le même périphérique UART dans les deux sens**. L’image permet de suivre les octets jusqu’au registre du SoC. L’affectation des broches de la prise du câble officiel reste inconnue. [Relevés REA du routage et des journaux](preuves-rea-topologie-uart.json)

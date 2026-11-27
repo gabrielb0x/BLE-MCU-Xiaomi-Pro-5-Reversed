@@ -1,0 +1,286 @@
+{
+  "releves": [
+    {
+      "evidence_id": "ev_3d6c53332aa393d216bb77b87761d7e16bb32f63dbc528f01addc33a415ee622",
+      "subject": {
+        "name": "secondary.bin",
+        "digest": {
+          "sha256": "e655f3d61d4995b34294b87ca54d0b2b03ec523018d41e9be80e6bdc8527f4b6"
+        },
+        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin",
+        "format": "unknown",
+        "architecture": null
+      },
+      "provider": {
+        "id": "rizin",
+        "name": "Rizin",
+        "version": null
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.reverse-engineering.command-observation",
+      "operation": "execute_rizin_command",
+      "parameters": {
+        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin",
+        "command": "pD 104 @ 0x3F2C; pxw 4 @ 0x3F94; pD 86 @ 0x3F98; pxw 4 @ 0x3FF0",
+        "asm_arch": "arm",
+        "asm_bits": 16,
+        "asm_cpu": "cortexm",
+        "base_address": "0x00000000",
+        "command_timeout_ms": 12000,
+        "max_output_bytes": 21000,
+        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "command_arguments": [
+          "-N",
+          "-q",
+          "-e",
+          "scr.color=0",
+          "-a",
+          "arm",
+          "-b",
+          "16",
+          "-e",
+          "asm.cpu=cortexm",
+          "-n",
+          "-m",
+          "0x00000000",
+          "-c",
+          "pD 104 @ 0x3F2C; pxw 4 @ 0x3F94; pD 86 @ 0x3F98; pxw 4 @ 0x3FF0",
+          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin"
+        ]
+      },
+      "raw_result": {
+        "stdout": "            0x00003f2c      push  {r0, r1, r4, r5, r6, r7, lr}\r\n            0x00003f2e      sub   sp, 4\r\n            0x00003f30      mov   r0, r1\r\n            0x00003f32      bl    0x4b90\r\n            0x00003f36      ldr   r5, [0x00003f94]                     ; [0x3f94:4]=0x2000010c\r\n            0x00003f38      mov   r4, sp\r\n            0x00003f3a      str   r0, [sp]\r\n            0x00003f3c      ldrh  r0, [r4]\r\n            0x00003f3e      strh  r0, [r5]\r\n            0x00003f40      ldrh  r0, [r4, 2]\r\n            0x00003f42      strh  r0, [r5, 2]\r\n            0x00003f44      movs  r0, 4\r\n            0x00003f46      ldrsh r0, [r4, r0]\r\n            0x00003f48      movs  r6, 2\r\n            0x00003f4a      ldrsh r6, [r5, r6]\r\n            0x00003f4c      mov   r2, r0\r\n            0x00003f4e      muls  r0, r6, r0\r\n            0x00003f50      asrs  r1, r0, 0x1f\r\n            0x00003f52      lsrs  r1, r1, 0x11\r\n            0x00003f54      adds  r0, r1, r0\r\n            0x00003f56      movs  r1, 6\r\n            0x00003f58      ldrsh r1, [r4, r1]\r\n            0x00003f5a      movs  r7, 0\r\n            0x00003f5c      ldrsh r7, [r5, r7]\r\n            0x00003f5e      mov   r3, r1\r\n            0x00003f60      muls  r1, r7, r1\r\n            0x00003f62      asrs  r4, r1, 0x1f\r\n            0x00003f64      lsrs  r4, r4, 0x11\r\n            0x00003f66      adds  r1, r4, r1\r\n            0x00003f68      asrs  r0, r0, 0xf\r\n            0x00003f6a      asrs  r1, r1, 0xf\r\n            0x00003f6c      subs  r0, r1, r0\r\n            0x00003f6e      mov   r4, sp\r\n            0x00003f70      strh  r0, [r4]\r\n            0x00003f72      mov   r0, r2\r\n            0x00003f74      muls  r0, r7, r0\r\n            0x00003f76      asrs  r1, r0, 0x1f\r\n            0x00003f78      lsrs  r1, r1, 0x11\r\n            0x00003f7a      adds  r0, r1, r0\r\n            0x00003f7c      mov   r1, r3\r\n            0x00003f7e      muls  r1, r6, r1\r\n            0x00003f80      asrs  r2, r1, 0x1f\r\n            0x00003f82      lsrs  r2, r2, 0x11\r\n            0x00003f84      adds  r1, r2, r1\r\n            0x00003f86      asrs  r0, r0, 0xf\r\n            0x00003f88      asrs  r1, r1, 0xf\r\n            0x00003f8a      adds  r0, r0, r1\r\n            0x00003f8c      strh  r0, [r4, 2]\r\n            0x00003f8e      ldr   r0, [sp]\r\n            0x00003f90      pop   {r1, r2, r3, r4, r5, r6, r7, pc}\r\n            0x00003f92      movs  r0, r0\r\n0x00003f94  0x2000010c                                   ... \r\n            0x00003f98      push  {r0, r4, r5, r6, r7, lr}\r\n            0x00003f9a      sub   sp, 4\r\n            0x00003f9c      mov   r4, sp\r\n            0x00003f9e      movs  r0, 4\r\n            0x00003fa0      ldr   r6, [0x00003ff0]                     ; [0x3ff0:4]=0x2000010c\r\n            0x00003fa2      ldrsh r0, [r4, r0]\r\n            0x00003fa4      movs  r5, 2\r\n            0x00003fa6      ldrsh r5, [r6, r5]\r\n            0x00003fa8      mov   r2, r0\r\n            0x00003faa      muls  r0, r5, r0\r\n            0x00003fac      asrs  r1, r0, 0x1f\r\n            0x00003fae      lsrs  r1, r1, 0x11\r\n            0x00003fb0      adds  r0, r1, r0\r\n            0x00003fb2      movs  r1, 6\r\n            0x00003fb4      ldrsh r1, [r4, r1]\r\n            0x00003fb6      movs  r7, 0\r\n            0x00003fb8      ldrsh r7, [r6, r7]\r\n            0x00003fba      mov   r3, r1\r\n            0x00003fbc      muls  r1, r7, r1\r\n            0x00003fbe      asrs  r4, r1, 0x1f\r\n            0x00003fc0      lsrs  r4, r4, 0x11\r\n            0x00003fc2      adds  r1, r4, r1\r\n            0x00003fc4      asrs  r0, r0, 0xf\r\n            0x00003fc6      asrs  r1, r1, 0xf\r\n            0x00003fc8      subs  r0, r1, r0\r\n            0x00003fca      mov   r4, sp\r\n            0x00003fcc      strh  r0, [r4]\r\n            0x00003fce      mov   r0, r2\r\n            0x00003fd0      muls  r0, r7, r0\r\n            0x00003fd2      asrs  r1, r0, 0x1f\r\n            0x00003fd4      lsrs  r1, r1, 0x11\r\n            0x00003fd6      adds  r0, r1, r0\r\n            0x00003fd8      mov   r1, r3\r\n            0x00003fda      muls  r1, r5, r1\r\n            0x00003fdc      asrs  r2, r1, 0x1f\r\n            0x00003fde      lsrs  r2, r2, 0x11\r\n            0x00003fe0      adds  r1, r2, r1\r\n            0x00003fe2      asrs  r0, r0, 0xf\r\n            0x00003fe4      asrs  r1, r1, 0xf\r\n            0x00003fe6      adds  r0, r0, r1\r\n            0x00003fe8      strh  r0, [r4, 2]\r\n            0x00003fea      ldr   r0, [sp]\r\n            0x00003fec      pop   {r2, r3, r4, r5, r6, r7, pc}\r\n0x00003ff0  0x2000010c                                   ... \r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 21000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "e655f3d61d4995b34294b87ca54d0b2b03ec523018d41e9be80e6bdc8527f4b6",
+        "artifact_changed": false
+      },
+      "normalized_result": {
+        "stdout": "            0x00003f2c      push  {r0, r1, r4, r5, r6, r7, lr}\r\n            0x00003f2e      sub   sp, 4\r\n            0x00003f30      mov   r0, r1\r\n            0x00003f32      bl    0x4b90\r\n            0x00003f36      ldr   r5, [0x00003f94]                     ; [0x3f94:4]=0x2000010c\r\n            0x00003f38      mov   r4, sp\r\n            0x00003f3a      str   r0, [sp]\r\n            0x00003f3c      ldrh  r0, [r4]\r\n            0x00003f3e      strh  r0, [r5]\r\n            0x00003f40      ldrh  r0, [r4, 2]\r\n            0x00003f42      strh  r0, [r5, 2]\r\n            0x00003f44      movs  r0, 4\r\n            0x00003f46      ldrsh r0, [r4, r0]\r\n            0x00003f48      movs  r6, 2\r\n            0x00003f4a      ldrsh r6, [r5, r6]\r\n            0x00003f4c      mov   r2, r0\r\n            0x00003f4e      muls  r0, r6, r0\r\n            0x00003f50      asrs  r1, r0, 0x1f\r\n            0x00003f52      lsrs  r1, r1, 0x11\r\n            0x00003f54      adds  r0, r1, r0\r\n            0x00003f56      movs  r1, 6\r\n            0x00003f58      ldrsh r1, [r4, r1]\r\n            0x00003f5a      movs  r7, 0\r\n            0x00003f5c      ldrsh r7, [r5, r7]\r\n            0x00003f5e      mov   r3, r1\r\n            0x00003f60      muls  r1, r7, r1\r\n            0x00003f62      asrs  r4, r1, 0x1f\r\n            0x00003f64      lsrs  r4, r4, 0x11\r\n            0x00003f66      adds  r1, r4, r1\r\n            0x00003f68      asrs  r0, r0, 0xf\r\n            0x00003f6a      asrs  r1, r1, 0xf\r\n            0x00003f6c      subs  r0, r1, r0\r\n            0x00003f6e      mov   r4, sp\r\n            0x00003f70      strh  r0, [r4]\r\n            0x00003f72      mov   r0, r2\r\n            0x00003f74      muls  r0, r7, r0\r\n            0x00003f76      asrs  r1, r0, 0x1f\r\n            0x00003f78      lsrs  r1, r1, 0x11\r\n            0x00003f7a      adds  r0, r1, r0\r\n            0x00003f7c      mov   r1, r3\r\n            0x00003f7e      muls  r1, r6, r1\r\n            0x00003f80      asrs  r2, r1, 0x1f\r\n            0x00003f82      lsrs  r2, r2, 0x11\r\n            0x00003f84      adds  r1, r2, r1\r\n            0x00003f86      asrs  r0, r0, 0xf\r\n            0x00003f88      asrs  r1, r1, 0xf\r\n            0x00003f8a      adds  r0, r0, r1\r\n            0x00003f8c      strh  r0, [r4, 2]\r\n            0x00003f8e      ldr   r0, [sp]\r\n            0x00003f90      pop   {r1, r2, r3, r4, r5, r6, r7, pc}\r\n            0x00003f92      movs  r0, r0\r\n0x00003f94  0x2000010c                                   ... \r\n            0x00003f98      push  {r0, r4, r5, r6, r7, lr}\r\n            0x00003f9a      sub   sp, 4\r\n            0x00003f9c      mov   r4, sp\r\n            0x00003f9e      movs  r0, 4\r\n            0x00003fa0      ldr   r6, [0x00003ff0]                     ; [0x3ff0:4]=0x2000010c\r\n            0x00003fa2      ldrsh r0, [r4, r0]\r\n            0x00003fa4      movs  r5, 2\r\n            0x00003fa6      ldrsh r5, [r6, r5]\r\n            0x00003fa8      mov   r2, r0\r\n            0x00003faa      muls  r0, r5, r0\r\n            0x00003fac      asrs  r1, r0, 0x1f\r\n            0x00003fae      lsrs  r1, r1, 0x11\r\n            0x00003fb0      adds  r0, r1, r0\r\n            0x00003fb2      movs  r1, 6\r\n            0x00003fb4      ldrsh r1, [r4, r1]\r\n            0x00003fb6      movs  r7, 0\r\n            0x00003fb8      ldrsh r7, [r6, r7]\r\n            0x00003fba      mov   r3, r1\r\n            0x00003fbc      muls  r1, r7, r1\r\n            0x00003fbe      asrs  r4, r1, 0x1f\r\n            0x00003fc0      lsrs  r4, r4, 0x11\r\n            0x00003fc2      adds  r1, r4, r1\r\n            0x00003fc4      asrs  r0, r0, 0xf\r\n            0x00003fc6      asrs  r1, r1, 0xf\r\n            0x00003fc8      subs  r0, r1, r0\r\n            0x00003fca      mov   r4, sp\r\n            0x00003fcc      strh  r0, [r4]\r\n            0x00003fce      mov   r0, r2\r\n            0x00003fd0      muls  r0, r7, r0\r\n            0x00003fd2      asrs  r1, r0, 0x1f\r\n            0x00003fd4      lsrs  r1, r1, 0x11\r\n            0x00003fd6      adds  r0, r1, r0\r\n            0x00003fd8      mov   r1, r3\r\n            0x00003fda      muls  r1, r5, r1\r\n            0x00003fdc      asrs  r2, r1, 0x1f\r\n            0x00003fde      lsrs  r2, r2, 0x11\r\n            0x00003fe0      adds  r1, r2, r1\r\n            0x00003fe2      asrs  r0, r0, 0xf\r\n            0x00003fe4      asrs  r1, r1, 0xf\r\n            0x00003fe6      adds  r0, r0, r1\r\n            0x00003fe8      strh  r0, [r4, 2]\r\n            0x00003fea      ldr   r0, [sp]\r\n            0x00003fec      pop   {r2, r3, r4, r5, r6, r7, pc}\r\n0x00003ff0  0x2000010c                                   ... \r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 21000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "e655f3d61d4995b34294b87ca54d0b2b03ec523018d41e9be80e6bdc8527f4b6",
+        "artifact_changed": false
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+        "A non-zero process exit is preserved as an observed command result.",
+        "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+        "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+        "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+        "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+      ],
+      "relationship_coverage": null,
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin"
+        }
+      ],
+      "evidence_links": []
+    },
+    {
+      "evidence_id": "ev_0d9ac09e350483fbbc326fde20e1f1d49b14ec41645eb647e56c55b58ad7be2f",
+      "subject": {
+        "name": "secondary.bin",
+        "digest": {
+          "sha256": "e655f3d61d4995b34294b87ca54d0b2b03ec523018d41e9be80e6bdc8527f4b6"
+        },
+        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin",
+        "format": "unknown",
+        "architecture": null
+      },
+      "provider": {
+        "id": "rizin",
+        "name": "Rizin",
+        "version": null
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.reverse-engineering.command-observation",
+      "operation": "execute_rizin_command",
+      "parameters": {
+        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin",
+        "command": "pD 26 @ 0x3FF4; pxw 8 @ 0x4010; pD 106 @ 0x4b90; pxw 4 @ 0x4BFC",
+        "asm_arch": "arm",
+        "asm_bits": 16,
+        "asm_cpu": "cortexm",
+        "base_address": "0x00000000",
+        "command_timeout_ms": 12000,
+        "max_output_bytes": 21000,
+        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "command_arguments": [
+          "-N",
+          "-q",
+          "-e",
+          "scr.color=0",
+          "-a",
+          "arm",
+          "-b",
+          "16",
+          "-e",
+          "asm.cpu=cortexm",
+          "-n",
+          "-m",
+          "0x00000000",
+          "-c",
+          "pD 26 @ 0x3FF4; pxw 8 @ 0x4010; pD 106 @ 0x4b90; pxw 4 @ 0x4BFC",
+          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin"
+        ]
+      },
+      "raw_result": {
+        "stdout": "            0x00003ff4      push  {r4, lr}\r\n            0x00003ff6      ldr   r4, [0x00004010]                     ; [0x4010:4]=0x20000102\r\n            0x00003ff8      cmp   r1, 0\r\n        ,=< 0x00003ffa      beq   0x400a\r\n        |   0x00003ffc      mov   r1, r0\r\n        |   0x00003ffe      ldr   r0, [0x00004014]                     ; [0x4014:4]=0xbb80\r\n        |   0x00004000      bl    0x114\r\n       .--> 0x00004004      strh  r0, [r4, 2]\r\n       :|   0x00004006      sxth  r0, r0\r\n       :|   0x00004008      pop   {r4, pc}\r\n       :`-> 0x0000400a      movs  r0, 0\r\n       `==< 0x0000400c      b     0x4004\r\n0x00004010  0x20000102 0x0000bb80                        ... ....\r\n            0x00004b90      push  {r3, r4, lr}\r\n            0x00004b92      lsls  r1, r0, 0x10\r\n            0x00004b94      movs  r2, 3\r\n            0x00004b96      lsls  r0, r0, 0x12\r\n            0x00004b98      lsrs  r1, r1, 0x16\r\n            0x00004b9a      lsls  r2, r2, 8\r\n            0x00004b9c      lsrs  r3, r0, 0x18\r\n            0x00004b9e      ands  r1, r2\r\n            0x00004ba0      lsls  r2, r3, 1\r\n            0x00004ba2      movs  r4, 0xff\r\n            0x00004ba4      subs  r3, r4, r3\r\n            0x00004ba6      ldr   r0, [0x00004bfc]                     ; [0x4bfc:4]=0xa6c6\r\n            0x00004ba8      lsls  r3, r3, 1\r\n            0x00004baa      cmp   r1, 0\r\n        ,=< 0x00004bac      beq   0x4bda\r\n        |   0x00004bae      subs  r1, 0xff\r\n        |   0x00004bb0      subs  r1, r1, 1\r\n       ,==< 0x00004bb2      beq   0x4bea\r\n       ||   0x00004bb4      subs  r1, 0xff\r\n       ||   0x00004bb6      subs  r1, r1, 1\r\n      ,===< 0x00004bb8      beq   0x4bc2\r\n      |||   0x00004bba      subs  r1, 0xff\r\n      |||   0x00004bbc      cmp   r1, 1\r\n     ,====< 0x00004bbe      bne   0x4bf6\r\n    ,=====< 0x00004bc0      b     0x4bcc\r\n    ||`---> 0x00004bc2      ldrh  r2, [r0, r2]\r\n    || ||   0x00004bc4      mov   r1, sp\r\n    || ||   0x00004bc6      strh  r2, [r1, 2]\r\n    || ||   0x00004bc8      ldrh  r0, [r0, r3]\r\n    ||,===< 0x00004bca      b     0x4bd6\r\n    `-----> 0x00004bcc      ldrh  r3, [r0, r3]\r\n     ||||   0x00004bce      mov   r1, sp\r\n     ||||   0x00004bd0      strh  r3, [r1, 2]\r\n     ||||   0x00004bd2      ldrh  r0, [r0, r2]\r\n     ||||   0x00004bd4      rsbs  r0, r0, 0\r\n     |`---> 0x00004bd6      strh  r0, [r1]\r\n     |,===< 0x00004bd8      b     0x4bf6\r\n     |||`-> 0x00004bda      ldrh  r1, [r0, r2]\r\n     |||    0x00004bdc      mov   r2, sp\r\n     |||    0x00004bde      rsbs  r1, r1, 0\r\n     |||    0x00004be0      strh  r1, [r2, 2]\r\n     |||    0x00004be2      ldrh  r0, [r0, r3]\r\n     |||    0x00004be4      rsbs  r0, r0, 0\r\n     |||    0x00004be6      strh  r0, [r2]\r\n     |||,=< 0x00004be8      b     0x4bf6\r\n     ||`--> 0x00004bea      ldrh  r1, [r0, r3]\r\n     || |   0x00004bec      mov   r3, sp\r\n     || |   0x00004bee      rsbs  r1, r1, 0\r\n     || |   0x00004bf0      strh  r1, [r3, 2]\r\n     || |   0x00004bf2      ldrh  r0, [r0, r2]\r\n     || |   0x00004bf4      strh  r0, [r3]\r\n     ``-`-> 0x00004bf6      ldr   r0, [sp]\r\n            0x00004bf8      pop   {r3, r4, pc}\r\n0x00004bfc  0x0000a6c6                                   ....\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 21000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "e655f3d61d4995b34294b87ca54d0b2b03ec523018d41e9be80e6bdc8527f4b6",
+        "artifact_changed": false
+      },
+      "normalized_result": {
+        "stdout": "            0x00003ff4      push  {r4, lr}\r\n            0x00003ff6      ldr   r4, [0x00004010]                     ; [0x4010:4]=0x20000102\r\n            0x00003ff8      cmp   r1, 0\r\n        ,=< 0x00003ffa      beq   0x400a\r\n        |   0x00003ffc      mov   r1, r0\r\n        |   0x00003ffe      ldr   r0, [0x00004014]                     ; [0x4014:4]=0xbb80\r\n        |   0x00004000      bl    0x114\r\n       .--> 0x00004004      strh  r0, [r4, 2]\r\n       :|   0x00004006      sxth  r0, r0\r\n       :|   0x00004008      pop   {r4, pc}\r\n       :`-> 0x0000400a      movs  r0, 0\r\n       `==< 0x0000400c      b     0x4004\r\n0x00004010  0x20000102 0x0000bb80                        ... ....\r\n            0x00004b90      push  {r3, r4, lr}\r\n            0x00004b92      lsls  r1, r0, 0x10\r\n            0x00004b94      movs  r2, 3\r\n            0x00004b96      lsls  r0, r0, 0x12\r\n            0x00004b98      lsrs  r1, r1, 0x16\r\n            0x00004b9a      lsls  r2, r2, 8\r\n            0x00004b9c      lsrs  r3, r0, 0x18\r\n            0x00004b9e      ands  r1, r2\r\n            0x00004ba0      lsls  r2, r3, 1\r\n            0x00004ba2      movs  r4, 0xff\r\n            0x00004ba4      subs  r3, r4, r3\r\n            0x00004ba6      ldr   r0, [0x00004bfc]                     ; [0x4bfc:4]=0xa6c6\r\n            0x00004ba8      lsls  r3, r3, 1\r\n            0x00004baa      cmp   r1, 0\r\n        ,=< 0x00004bac      beq   0x4bda\r\n        |   0x00004bae      subs  r1, 0xff\r\n        |   0x00004bb0      subs  r1, r1, 1\r\n       ,==< 0x00004bb2      beq   0x4bea\r\n       ||   0x00004bb4      subs  r1, 0xff\r\n       ||   0x00004bb6      subs  r1, r1, 1\r\n      ,===< 0x00004bb8      beq   0x4bc2\r\n      |||   0x00004bba      subs  r1, 0xff\r\n      |||   0x00004bbc      cmp   r1, 1\r\n     ,====< 0x00004bbe      bne   0x4bf6\r\n    ,=====< 0x00004bc0      b     0x4bcc\r\n    ||`---> 0x00004bc2      ldrh  r2, [r0, r2]\r\n    || ||   0x00004bc4      mov   r1, sp\r\n    || ||   0x00004bc6      strh  r2, [r1, 2]\r\n    || ||   0x00004bc8      ldrh  r0, [r0, r3]\r\n    ||,===< 0x00004bca      b     0x4bd6\r\n    `-----> 0x00004bcc      ldrh  r3, [r0, r3]\r\n     ||||   0x00004bce      mov   r1, sp\r\n     ||||   0x00004bd0      strh  r3, [r1, 2]\r\n     ||||   0x00004bd2      ldrh  r0, [r0, r2]\r\n     ||||   0x00004bd4      rsbs  r0, r0, 0\r\n     |`---> 0x00004bd6      strh  r0, [r1]\r\n     |,===< 0x00004bd8      b     0x4bf6\r\n     |||`-> 0x00004bda      ldrh  r1, [r0, r2]\r\n     |||    0x00004bdc      mov   r2, sp\r\n     |||    0x00004bde      rsbs  r1, r1, 0\r\n     |||    0x00004be0      strh  r1, [r2, 2]\r\n     |||    0x00004be2      ldrh  r0, [r0, r3]\r\n     |||    0x00004be4      rsbs  r0, r0, 0\r\n     |||    0x00004be6      strh  r0, [r2]\r\n     |||,=< 0x00004be8      b     0x4bf6\r\n     ||`--> 0x00004bea      ldrh  r1, [r0, r3]\r\n     || |   0x00004bec      mov   r3, sp\r\n     || |   0x00004bee      rsbs  r1, r1, 0\r\n     || |   0x00004bf0      strh  r1, [r3, 2]\r\n     || |   0x00004bf2      ldrh  r0, [r0, r2]\r\n     || |   0x00004bf4      strh  r0, [r3]\r\n     ``-`-> 0x00004bf6      ldr   r0, [sp]\r\n            0x00004bf8      pop   {r3, r4, pc}\r\n0x00004bfc  0x0000a6c6                                   ....\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 21000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "e655f3d61d4995b34294b87ca54d0b2b03ec523018d41e9be80e6bdc8527f4b6",
+        "artifact_changed": false
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+        "A non-zero process exit is preserved as an observed command result.",
+        "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+        "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+        "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+        "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+      ],
+      "relationship_coverage": null,
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin"
+        }
+      ],
+      "evidence_links": []
+    },
+    {
+      "evidence_id": "ev_47d8780f857436150fb8a4b1dd7f811858874237d7e7466061c4b3aec4ab1238",
+      "subject": {
+        "name": "secondary.bin",
+        "digest": {
+          "sha256": "e655f3d61d4995b34294b87ca54d0b2b03ec523018d41e9be80e6bdc8527f4b6"
+        },
+        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin",
+        "format": "unknown",
+        "architecture": null
+      },
+      "provider": {
+        "id": "rizin",
+        "name": "Rizin",
+        "version": null
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.reverse-engineering.command-observation",
+      "operation": "execute_rizin_command",
+      "parameters": {
+        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin",
+        "command": "pD 40 @ 0x114; pD 44 @ 0xe8; pxh 512 @ 0xa6c6",
+        "asm_arch": "arm",
+        "asm_bits": 16,
+        "asm_cpu": "cortexm",
+        "base_address": "0x00000000",
+        "command_timeout_ms": 12000,
+        "max_output_bytes": 21000,
+        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "command_arguments": [
+          "-N",
+          "-q",
+          "-e",
+          "scr.color=0",
+          "-a",
+          "arm",
+          "-b",
+          "16",
+          "-e",
+          "asm.cpu=cortexm",
+          "-n",
+          "-m",
+          "0x00000000",
+          "-c",
+          "pD 40 @ 0x114; pD 44 @ 0xe8; pxh 512 @ 0xa6c6",
+          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin"
+        ]
+      },
+      "raw_result": {
+        "stdout": "            0x00000114      push  {r4, r5, r6, lr}\r\n            0x00000116      movs  r4, 0\r\n            0x00000118      mov   r5, r4\r\n            0x0000011a      cmp   r0, 0\r\n        ,=< 0x0000011c      bge   0x122\r\n        |   0x0000011e      movs  r4, 1\r\n        |   0x00000120      rsbs  r0, r0, 0\r\n        `-> 0x00000122      cmp   r1, 0\r\n        ,=< 0x00000124      bge   0x12a\r\n        |   0x00000126      movs  r5, 1\r\n        |   0x00000128      rsbs  r1, r1, 0\r\n        `-> 0x0000012a      bl    0xe8\r\n            0x0000012e      cmp   r4, r5\r\n        ,=< 0x00000130      beq   0x134\r\n        |   0x00000132      rsbs  r0, r0, 0\r\n        `-> 0x00000134      cmp   r4, 0\r\n        ,=< 0x00000136      beq   0x13a\r\n        |   0x00000138      rsbs  r1, r1, 0\r\n        `-> 0x0000013a      pop   {r4, r5, r6, pc}\r\n            0x000000e8      push  {r4, r5, lr}\r\n            0x000000ea      mov   r3, r1\r\n            0x000000ec      mov   r1, r0\r\n            0x000000ee      movs  r0, 0\r\n            0x000000f0      movs  r2, 0x20\r\n            0x000000f2      movs  r4, 1\r\n        ,=< 0x000000f4      b     0x10a\r\n       .--> 0x000000f6      mov   r5, r1\r\n       :|   0x000000f8      lsrs  r5, r2\r\n       :|   0x000000fa      cmp   r5, r3\r\n      ,===< 0x000000fc      blo   0x10a\r\n      |:|   0x000000fe      mov   r5, r3\r\n      |:|   0x00000100      lsls  r5, r2\r\n      |:|   0x00000102      subs  r1, r1, r5\r\n      |:|   0x00000104      mov   r5, r4\r\n      |:|   0x00000106      lsls  r5, r2\r\n      |:|   0x00000108      adds  r0, r0, r5\r\n      `-`-> 0x0000010a      mov   r5, r2\r\n       :    0x0000010c      subs  r2, r2, 1\r\n       :    0x0000010e      cmp   r5, 0\r\n       `==< 0x00000110      bgt   0xf6\r\n            0x00000112      pop   {r4, r5, pc}\r\n0x0000a6c6  0x0000 0x00c9 0x0192 0x025b 0x0324 0x03ed 0x04b6 0x057f  ......[.$.......\r\n0x0000a6d6  0x0648 0x0711 0x07d9 0x08a2 0x096a 0x0a33 0x0afb 0x0bc4  H.......j.3.....\r\n0x0000a6e6  0x0c8c 0x0d54 0x0e1c 0x0ee3 0x0fab 0x1072 0x113a 0x1201  ..T.......r.:...\r\n0x0000a6f6  0x12c8 0x138f 0x1455 0x151c 0x15e2 0x16a8 0x176e 0x1833  ....U.......n.3.\r\n0x0000a706  0x18f9 0x19be 0x1a82 0x1b47 0x1c0b 0x1ccf 0x1d93 0x1e57  ......G.......W.\r\n0x0000a716  0x1f1a 0x1fdd 0x209f 0x2161 0x2223 0x22e5 0x23a6 0x2467  ..... a!#\".\".#g$\r\n0x0000a726  0x2528 0x25e8 0x26a8 0x2767 0x2826 0x28e5 0x29a3 0x2a61  (%.%.&g'&(.(.)a*\r\n0x0000a736  0x2b1f 0x2bdc 0x2c99 0x2d55 0x2e11 0x2ecc 0x2f87 0x3041  .+.+.,U-...../A0\r\n0x0000a746  0x30fb 0x31b5 0x326e 0x3326 0x33df 0x3496 0x354d 0x3604  .0.1n2&3.3.4M5.6\r\n0x0000a756  0x36ba 0x376f 0x3824 0x38d9 0x398c 0x3a40 0x3af2 0x3ba5  .6o7$8.8.9@:.:.;\r\n0x0000a766  0x3c56 0x3d07 0x3db8 0x3e68 0x3f17 0x3fc5 0x4073 0x4121  V<.=.=h>.?.?s@!A\r\n0x0000a776  0x41ce 0x427a 0x4325 0x43d0 0x447a 0x4524 0x45cd 0x4675  .AzB%C.CzD$E.EuF\r\n0x0000a786  0x471c 0x47c3 0x4869 0x490f 0x49b4 0x4a58 0x4afb 0x4b9d  .G.GiH.I.IXJ.J.K\r\n0x0000a796  0x4c3f 0x4ce0 0x4d81 0x4e20 0x4ebf 0x4f5d 0x4ffb 0x5097  ?L.L.M N.N]O.O.P\r\n0x0000a7a6  0x5133 0x51ce 0x5268 0x5302 0x539b 0x5432 0x54c9 0x5560  3Q.QhR.S.S2T.T`U\r\n0x0000a7b6  0x55f5 0x568a 0x571d 0x57b0 0x5842 0x58d3 0x5964 0x59f3  .U.V.W.WBX.XdY.Y\r\n0x0000a7c6  0x5a82 0x5b0f 0x5b9c 0x5c28 0x5cb3 0x5d3e 0x5dc7 0x5e4f  .Z.[.[(\\.\\>].]O^\r\n0x0000a7d6  0x5ed7 0x5f5d 0x5fe3 0x6068 0x60eb 0x616e 0x61f0 0x6271  .^]_._h`.`na.aqb\r\n0x0000a7e6  0x62f1 0x6370 0x63ee 0x646c 0x64e8 0x6563 0x65dd 0x6656  .bpc.cld.dce.eVf\r\n0x0000a7f6  0x66cf 0x6746 0x67bc 0x6832 0x68a6 0x6919 0x698b 0x69fd  .fFg.g2h.h.i.i.i\r\n0x0000a806  0x6a6d 0x6adc 0x6b4a 0x6bb7 0x6c23 0x6c8e 0x6cf8 0x6d61  mj.jJk.k#l.l.lam\r\n0x0000a816  0x6dc9 0x6e30 0x6e96 0x6efb 0x6f5e 0x6fc1 0x7022 0x7083  .m0n.n.n^o.o\"p.p\r\n0x0000a826  0x70e2 0x7140 0x719d 0x71f9 0x7254 0x72ae 0x7307 0x735e  .p@q.q.qTr.r.s^s\r\n0x0000a836  0x73b5 0x740a 0x745f 0x74b2 0x7504 0x7555 0x75a5 0x75f3  .s.t_t.t.uUu.u.u\r\n0x0000a846  0x7641 0x768d 0x76d8 0x7722 0x776b 0x77b3 0x77fa 0x783f  Av.v.v\"wkw.w.w?x\r\n0x0000a856  0x7884 0x78c7 0x7909 0x794a 0x7989 0x79c8 0x7a05 0x7a41  .x.x.yJy.y.y.zAz\r\n0x0000a866  0x7a7c 0x7ab6 0x7aee 0x7b26 0x7b5c 0x7b91 0x7bc5 0x7bf8  |z.z.z&{\\{.{.{.{\r\n0x0000a876  0x7c29 0x7c59 0x7c88 0x7cb6 0x7ce3 0x7d0e 0x7d39 0x7d62  )|Y|.|.|.|.}9}b}\r\n0x0000a886  0x7d89 0x7db0 0x7dd5 0x7dfa 0x7e1d 0x7e3e 0x7e5f 0x7e7e  .}.}.}.}.~>~_~~~\r\n0x0000a896  0x7e9c 0x7eb9 0x7ed5 0x7eef 0x7f09 0x7f21 0x7f37 0x7f4d  .~.~.~.~..!.7.M.\r\n0x0000a8a6  0x7f61 0x7f74 0x7f86 0x7f97 0x7fa6 0x7fb4 0x7fc1 0x7fcd  a.t.............\r\n0x0000a8b6  0x7fd8 0x7fe1 0x7fe9 0x7ff0 0x7ff5 0x7ff9 0x7ffd 0x7ffe  ................\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 21000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "e655f3d61d4995b34294b87ca54d0b2b03ec523018d41e9be80e6bdc8527f4b6",
+        "artifact_changed": false
+      },
+      "normalized_result": {
+        "stdout": "            0x00000114      push  {r4, r5, r6, lr}\r\n            0x00000116      movs  r4, 0\r\n            0x00000118      mov   r5, r4\r\n            0x0000011a      cmp   r0, 0\r\n        ,=< 0x0000011c      bge   0x122\r\n        |   0x0000011e      movs  r4, 1\r\n        |   0x00000120      rsbs  r0, r0, 0\r\n        `-> 0x00000122      cmp   r1, 0\r\n        ,=< 0x00000124      bge   0x12a\r\n        |   0x00000126      movs  r5, 1\r\n        |   0x00000128      rsbs  r1, r1, 0\r\n        `-> 0x0000012a      bl    0xe8\r\n            0x0000012e      cmp   r4, r5\r\n        ,=< 0x00000130      beq   0x134\r\n        |   0x00000132      rsbs  r0, r0, 0\r\n        `-> 0x00000134      cmp   r4, 0\r\n        ,=< 0x00000136      beq   0x13a\r\n        |   0x00000138      rsbs  r1, r1, 0\r\n        `-> 0x0000013a      pop   {r4, r5, r6, pc}\r\n            0x000000e8      push  {r4, r5, lr}\r\n            0x000000ea      mov   r3, r1\r\n            0x000000ec      mov   r1, r0\r\n            0x000000ee      movs  r0, 0\r\n            0x000000f0      movs  r2, 0x20\r\n            0x000000f2      movs  r4, 1\r\n        ,=< 0x000000f4      b     0x10a\r\n       .--> 0x000000f6      mov   r5, r1\r\n       :|   0x000000f8      lsrs  r5, r2\r\n       :|   0x000000fa      cmp   r5, r3\r\n      ,===< 0x000000fc      blo   0x10a\r\n      |:|   0x000000fe      mov   r5, r3\r\n      |:|   0x00000100      lsls  r5, r2\r\n      |:|   0x00000102      subs  r1, r1, r5\r\n      |:|   0x00000104      mov   r5, r4\r\n      |:|   0x00000106      lsls  r5, r2\r\n      |:|   0x00000108      adds  r0, r0, r5\r\n      `-`-> 0x0000010a      mov   r5, r2\r\n       :    0x0000010c      subs  r2, r2, 1\r\n       :    0x0000010e      cmp   r5, 0\r\n       `==< 0x00000110      bgt   0xf6\r\n            0x00000112      pop   {r4, r5, pc}\r\n0x0000a6c6  0x0000 0x00c9 0x0192 0x025b 0x0324 0x03ed 0x04b6 0x057f  ......[.$.......\r\n0x0000a6d6  0x0648 0x0711 0x07d9 0x08a2 0x096a 0x0a33 0x0afb 0x0bc4  H.......j.3.....\r\n0x0000a6e6  0x0c8c 0x0d54 0x0e1c 0x0ee3 0x0fab 0x1072 0x113a 0x1201  ..T.......r.:...\r\n0x0000a6f6  0x12c8 0x138f 0x1455 0x151c 0x15e2 0x16a8 0x176e 0x1833  ....U.......n.3.\r\n0x0000a706  0x18f9 0x19be 0x1a82 0x1b47 0x1c0b 0x1ccf 0x1d93 0x1e57  ......G.......W.\r\n0x0000a716  0x1f1a 0x1fdd 0x209f 0x2161 0x2223 0x22e5 0x23a6 0x2467  ..... a!#\".\".#g$\r\n0x0000a726  0x2528 0x25e8 0x26a8 0x2767 0x2826 0x28e5 0x29a3 0x2a61  (%.%.&g'&(.(.)a*\r\n0x0000a736  0x2b1f 0x2bdc 0x2c99 0x2d55 0x2e11 0x2ecc 0x2f87 0x3041  .+.+.,U-...../A0\r\n0x0000a746  0x30fb 0x31b5 0x326e 0x3326 0x33df 0x3496 0x354d 0x3604  .0.1n2&3.3.4M5.6\r\n0x0000a756  0x36ba 0x376f 0x3824 0x38d9 0x398c 0x3a40 0x3af2 0x3ba5  .6o7$8.8.9@:.:.;\r\n0x0000a766  0x3c56 0x3d07 0x3db8 0x3e68 0x3f17 0x3fc5 0x4073 0x4121  V<.=.=h>.?.?s@!A\r\n0x0000a776  0x41ce 0x427a 0x4325 0x43d0 0x447a 0x4524 0x45cd 0x4675  .AzB%C.CzD$E.EuF\r\n0x0000a786  0x471c 0x47c3 0x4869 0x490f 0x49b4 0x4a58 0x4afb 0x4b9d  .G.GiH.I.IXJ.J.K\r\n0x0000a796  0x4c3f 0x4ce0 0x4d81 0x4e20 0x4ebf 0x4f5d 0x4ffb 0x5097  ?L.L.M N.N]O.O.P\r\n0x0000a7a6  0x5133 0x51ce 0x5268 0x5302 0x539b 0x5432 0x54c9 0x5560  3Q.QhR.S.S2T.T`U\r\n0x0000a7b6  0x55f5 0x568a 0x571d 0x57b0 0x5842 0x58d3 0x5964 0x59f3  .U.V.W.WBX.XdY.Y\r\n0x0000a7c6  0x5a82 0x5b0f 0x5b9c 0x5c28 0x5cb3 0x5d3e 0x5dc7 0x5e4f  .Z.[.[(\\.\\>].]O^\r\n0x0000a7d6  0x5ed7 0x5f5d 0x5fe3 0x6068 0x60eb 0x616e 0x61f0 0x6271  .^]_._h`.`na.aqb\r\n0x0000a7e6  0x62f1 0x6370 0x63ee 0x646c 0x64e8 0x6563 0x65dd 0x6656  .bpc.cld.dce.eVf\r\n0x0000a7f6  0x66cf 0x6746 0x67bc 0x6832 0x68a6 0x6919 0x698b 0x69fd  .fFg.g2h.h.i.i.i\r\n0x0000a806  0x6a6d 0x6adc 0x6b4a 0x6bb7 0x6c23 0x6c8e 0x6cf8 0x6d61  mj.jJk.k#l.l.lam\r\n0x0000a816  0x6dc9 0x6e30 0x6e96 0x6efb 0x6f5e 0x6fc1 0x7022 0x7083  .m0n.n.n^o.o\"p.p\r\n0x0000a826  0x70e2 0x7140 0x719d 0x71f9 0x7254 0x72ae 0x7307 0x735e  .p@q.q.qTr.r.s^s\r\n0x0000a836  0x73b5 0x740a 0x745f 0x74b2 0x7504 0x7555 0x75a5 0x75f3  .s.t_t.t.uUu.u.u\r\n0x0000a846  0x7641 0x768d 0x76d8 0x7722 0x776b 0x77b3 0x77fa 0x783f  Av.v.v\"wkw.w.w?x\r\n0x0000a856  0x7884 0x78c7 0x7909 0x794a 0x7989 0x79c8 0x7a05 0x7a41  .x.x.yJy.y.y.zAz\r\n0x0000a866  0x7a7c 0x7ab6 0x7aee 0x7b26 0x7b5c 0x7b91 0x7bc5 0x7bf8  |z.z.z&{\\{.{.{.{\r\n0x0000a876  0x7c29 0x7c59 0x7c88 0x7cb6 0x7ce3 0x7d0e 0x7d39 0x7d62  )|Y|.|.|.|.}9}b}\r\n0x0000a886  0x7d89 0x7db0 0x7dd5 0x7dfa 0x7e1d 0x7e3e 0x7e5f 0x7e7e  .}.}.}.}.~>~_~~~\r\n0x0000a896  0x7e9c 0x7eb9 0x7ed5 0x7eef 0x7f09 0x7f21 0x7f37 0x7f4d  .~.~.~.~..!.7.M.\r\n0x0000a8a6  0x7f61 0x7f74 0x7f86 0x7f97 0x7fa6 0x7fb4 0x7fc1 0x7fcd  a.t.............\r\n0x0000a8b6  0x7fd8 0x7fe1 0x7fe9 0x7ff0 0x7ff5 0x7ff9 0x7ffd 0x7ffe  ................\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 21000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "e655f3d61d4995b34294b87ca54d0b2b03ec523018d41e9be80e6bdc8527f4b6",
+        "artifact_changed": false
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+        "A non-zero process exit is preserved as an observed command result.",
+        "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+        "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+        "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+        "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+      ],
+      "relationship_coverage": null,
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin"
+        }
+      ],
+      "evidence_links": []
+    }
+  ],
+  "comparaisons": {
+    "0x4B90": 65536,
+    "0x3F98": 8192,
+    "0x3F2C": 9216,
+    "0x3FF4": 2113
+  }
+}

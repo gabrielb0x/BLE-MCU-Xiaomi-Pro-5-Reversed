@@ -1,0 +1,189 @@
+{
+  "releves": [
+    {
+      "evidence_id": "ev_bb65412b94d8f9d785f34c073193524a800f01a66ed15e2d025828de0e89b972",
+      "subject": {
+        "name": "stage2.rom",
+        "digest": {
+          "sha256": "589b43252b55de6bce855b9ba5dcf71e066e6461cf2e5fbb58aee3c91c631f7c"
+        },
+        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\rom-late\\stage2.rom",
+        "format": "unknown",
+        "architecture": null
+      },
+      "provider": {
+        "id": "rizin",
+        "name": "Rizin",
+        "version": null
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.reverse-engineering.command-observation",
+      "operation": "execute_rizin_command",
+      "parameters": {
+        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\rom-late\\stage2.rom",
+        "command": "pd 17 @ 0x21800c; pxw 8 @ 0x218030; pd 17 @ 0x218038; pxw 8 @ 0x21805c; pd 17 @ 0x218064; pxw 8 @ 0x218088",
+        "asm_arch": "arm",
+        "asm_bits": 16,
+        "asm_cpu": "cortexm",
+        "base_address": "0x00217DCC",
+        "command_timeout_ms": 12000,
+        "max_output_bytes": 22000,
+        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "command_arguments": [
+          "-N",
+          "-q",
+          "-e",
+          "scr.color=0",
+          "-a",
+          "arm",
+          "-b",
+          "16",
+          "-e",
+          "asm.cpu=cortexm",
+          "-n",
+          "-m",
+          "0x00217DCC",
+          "-c",
+          "pd 17 @ 0x21800c; pxw 8 @ 0x218030; pd 17 @ 0x218038; pxw 8 @ 0x21805c; pd 17 @ 0x218064; pxw 8 @ 0x218088",
+          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\rom-late\\stage2.rom"
+        ]
+      },
+      "raw_result": {
+        "stdout": "            0x0021800c      push  {r4, r5, lr}\r\n            0x0021800e      ldr   r4, [0x00218030]                     ; [0x218030:4]=0x20201f20\r\n            0x00218010      pop   {r5}\r\n            0x00218012      str   r5, [r4]\r\n            0x00218014      pop   {r5}\r\n            0x00218016      str   r5, [r4, 4]\r\n            0x00218018      pop   {r5}\r\n            0x0021801a      str   r5, [r4, 8]\r\n            0x0021801c      ldr   r4, [0x00218034]                     ; [0x218034:4]=0x206970\r\n            0x0021801e      ldr   r4, [r4]\r\n        ,=< 0x00218020      cbz   r4, 0x218024\r\n        |   0x00218022      blx   r4\r\n        `-> 0x00218024      ldr   r2, [0x00218030]                     ; [0x218030:4]=0x20201f20\r\n            0x00218026      ldr   r4, [r2]\r\n            0x00218028      ldr   r5, [r2, 4]\r\n            0x0021802a      ldr   r3, [r2, 8]\r\n            0x0021802c      bx    r3\r\n0x00218030  0x20201f20 0x00206970                         .  pi .\r\n            0x00218038      push  {r4, r5, lr}\r\n            0x0021803a      ldr   r4, [0x0021805c]                     ; [0x21805c:4]=0x20201f30\r\n            0x0021803c      pop   {r5}\r\n            0x0021803e      str   r5, [r4]\r\n            0x00218040      pop   {r5}\r\n            0x00218042      str   r5, [r4, 4]\r\n            0x00218044      pop   {r5}\r\n            0x00218046      str   r5, [r4, 8]\r\n            0x00218048      ldr   r4, [0x00218060]                     ; [0x218060:4]=0x206970\r\n            0x0021804a      ldr   r4, [r4, 4]\r\n        ,=< 0x0021804c      cbz   r4, 0x218050\r\n        |   0x0021804e      blx   r4\r\n        `-> 0x00218050      ldr   r2, [0x0021805c]                     ; [0x21805c:4]=0x20201f30\r\n            0x00218052      ldr   r4, [r2]\r\n            0x00218054      ldr   r5, [r2, 4]\r\n            0x00218056      ldr   r3, [r2, 8]\r\n            0x00218058      bx    r3\r\n0x0021805c  0x20201f30 0x00206970                        0.  pi .\r\n            0x00218064      push  {r4, r5, lr}\r\n            0x00218066      ldr   r4, [0x00218088]                     ; [0x218088:4]=0x20201f40\r\n            0x00218068      pop   {r5}\r\n            0x0021806a      str   r5, [r4]\r\n            0x0021806c      pop   {r5}\r\n            0x0021806e      str   r5, [r4, 4]\r\n            0x00218070      pop   {r5}\r\n            0x00218072      str   r5, [r4, 8]\r\n            0x00218074      ldr   r4, [0x0021808c]                     ; [0x21808c:4]=0x206970\r\n            0x00218076      ldr   r4, [r4, 8]\r\n        ,=< 0x00218078      cbz   r4, 0x21807c\r\n        |   0x0021807a      blx   r4\r\n        `-> 0x0021807c      ldr   r2, [0x00218088]                     ; [0x218088:4]=0x20201f40\r\n            0x0021807e      ldr   r4, [r2]\r\n            0x00218080      ldr   r5, [r2, 4]\r\n            0x00218082      ldr   r3, [r2, 8]\r\n            0x00218084      bx    r3\r\n0x00218088  0x20201f40 0x00206970                        @.  pi .\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 22000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "589b43252b55de6bce855b9ba5dcf71e066e6461cf2e5fbb58aee3c91c631f7c",
+        "artifact_changed": false
+      },
+      "normalized_result": {
+        "stdout": "            0x0021800c      push  {r4, r5, lr}\r\n            0x0021800e      ldr   r4, [0x00218030]                     ; [0x218030:4]=0x20201f20\r\n            0x00218010      pop   {r5}\r\n            0x00218012      str   r5, [r4]\r\n            0x00218014      pop   {r5}\r\n            0x00218016      str   r5, [r4, 4]\r\n            0x00218018      pop   {r5}\r\n            0x0021801a      str   r5, [r4, 8]\r\n            0x0021801c      ldr   r4, [0x00218034]                     ; [0x218034:4]=0x206970\r\n            0x0021801e      ldr   r4, [r4]\r\n        ,=< 0x00218020      cbz   r4, 0x218024\r\n        |   0x00218022      blx   r4\r\n        `-> 0x00218024      ldr   r2, [0x00218030]                     ; [0x218030:4]=0x20201f20\r\n            0x00218026      ldr   r4, [r2]\r\n            0x00218028      ldr   r5, [r2, 4]\r\n            0x0021802a      ldr   r3, [r2, 8]\r\n            0x0021802c      bx    r3\r\n0x00218030  0x20201f20 0x00206970                         .  pi .\r\n            0x00218038      push  {r4, r5, lr}\r\n            0x0021803a      ldr   r4, [0x0021805c]                     ; [0x21805c:4]=0x20201f30\r\n            0x0021803c      pop   {r5}\r\n            0x0021803e      str   r5, [r4]\r\n            0x00218040      pop   {r5}\r\n            0x00218042      str   r5, [r4, 4]\r\n            0x00218044      pop   {r5}\r\n            0x00218046      str   r5, [r4, 8]\r\n            0x00218048      ldr   r4, [0x00218060]                     ; [0x218060:4]=0x206970\r\n            0x0021804a      ldr   r4, [r4, 4]\r\n        ,=< 0x0021804c      cbz   r4, 0x218050\r\n        |   0x0021804e      blx   r4\r\n        `-> 0x00218050      ldr   r2, [0x0021805c]                     ; [0x21805c:4]=0x20201f30\r\n            0x00218052      ldr   r4, [r2]\r\n            0x00218054      ldr   r5, [r2, 4]\r\n            0x00218056      ldr   r3, [r2, 8]\r\n            0x00218058      bx    r3\r\n0x0021805c  0x20201f30 0x00206970                        0.  pi .\r\n            0x00218064      push  {r4, r5, lr}\r\n            0x00218066      ldr   r4, [0x00218088]                     ; [0x218088:4]=0x20201f40\r\n            0x00218068      pop   {r5}\r\n            0x0021806a      str   r5, [r4]\r\n            0x0021806c      pop   {r5}\r\n            0x0021806e      str   r5, [r4, 4]\r\n            0x00218070      pop   {r5}\r\n            0x00218072      str   r5, [r4, 8]\r\n            0x00218074      ldr   r4, [0x0021808c]                     ; [0x21808c:4]=0x206970\r\n            0x00218076      ldr   r4, [r4, 8]\r\n        ,=< 0x00218078      cbz   r4, 0x21807c\r\n        |   0x0021807a      blx   r4\r\n        `-> 0x0021807c      ldr   r2, [0x00218088]                     ; [0x218088:4]=0x20201f40\r\n            0x0021807e      ldr   r4, [r2]\r\n            0x00218080      ldr   r5, [r2, 4]\r\n            0x00218082      ldr   r3, [r2, 8]\r\n            0x00218084      bx    r3\r\n0x00218088  0x20201f40 0x00206970                        @.  pi .\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 22000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "589b43252b55de6bce855b9ba5dcf71e066e6461cf2e5fbb58aee3c91c631f7c",
+        "artifact_changed": false
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+        "A non-zero process exit is preserved as an observed command result.",
+        "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+        "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+        "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+        "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+      ],
+      "relationship_coverage": null,
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\rom-late\\stage2.rom"
+        }
+      ],
+      "evidence_links": []
+    },
+    {
+      "evidence_id": "ev_2754d3b8fa1b42743e92a38da162c8980b0823d3d3b116905ac5157353ae446f",
+      "subject": {
+        "name": "stage2.rom",
+        "digest": {
+          "sha256": "589b43252b55de6bce855b9ba5dcf71e066e6461cf2e5fbb58aee3c91c631f7c"
+        },
+        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\rom-late\\stage2.rom",
+        "format": "unknown",
+        "architecture": null
+      },
+      "provider": {
+        "id": "rizin",
+        "name": "Rizin",
+        "version": null
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.reverse-engineering.command-observation",
+      "operation": "execute_rizin_command",
+      "parameters": {
+        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\rom-late\\stage2.rom",
+        "command": "pd 17 @ 0x218090; pxw 8 @ 0x2180b4; pd 17 @ 0x2180bc; pxw 8 @ 0x2180e0; pd 17 @ 0x2180e8; pxw 8 @ 0x21810c",
+        "asm_arch": "arm",
+        "asm_bits": 16,
+        "asm_cpu": "cortexm",
+        "base_address": "0x00217DCC",
+        "command_timeout_ms": 12000,
+        "max_output_bytes": 22000,
+        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "command_arguments": [
+          "-N",
+          "-q",
+          "-e",
+          "scr.color=0",
+          "-a",
+          "arm",
+          "-b",
+          "16",
+          "-e",
+          "asm.cpu=cortexm",
+          "-n",
+          "-m",
+          "0x00217DCC",
+          "-c",
+          "pd 17 @ 0x218090; pxw 8 @ 0x2180b4; pd 17 @ 0x2180bc; pxw 8 @ 0x2180e0; pd 17 @ 0x2180e8; pxw 8 @ 0x21810c",
+          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\rom-late\\stage2.rom"
+        ]
+      },
+      "raw_result": {
+        "stdout": "            0x00218090      push  {r4, r5, lr}\r\n            0x00218092      ldr   r4, [0x002180b4]                     ; [0x2180b4:4]=0x20201f50\r\n            0x00218094      pop   {r5}\r\n            0x00218096      str   r5, [r4]\r\n            0x00218098      pop   {r5}\r\n            0x0021809a      str   r5, [r4, 4]\r\n            0x0021809c      pop   {r5}\r\n            0x0021809e      str   r5, [r4, 8]\r\n            0x002180a0      ldr   r4, [0x002180b8]                     ; [0x2180b8:4]=0x206970\r\n            0x002180a2      ldr   r4, [r4, 0xc]\r\n        ,=< 0x002180a4      cbz   r4, 0x2180a8\r\n        |   0x002180a6      blx   r4\r\n        `-> 0x002180a8      ldr   r2, [0x002180b4]                     ; [0x2180b4:4]=0x20201f50\r\n            0x002180aa      ldr   r4, [r2]\r\n            0x002180ac      ldr   r5, [r2, 4]\r\n            0x002180ae      ldr   r3, [r2, 8]\r\n            0x002180b0      bx    r3\r\n0x002180b4  0x20201f50 0x00206970                        P.  pi .\r\n            0x002180bc      push  {r4, r5, lr}\r\n            0x002180be      ldr   r4, [0x002180e0]                     ; [0x2180e0:4]=0x20201f60\r\n            0x002180c0      pop   {r5}\r\n            0x002180c2      str   r5, [r4]\r\n            0x002180c4      pop   {r5}\r\n            0x002180c6      str   r5, [r4, 4]\r\n            0x002180c8      pop   {r5}\r\n            0x002180ca      str   r5, [r4, 8]\r\n            0x002180cc      ldr   r4, [0x002180e4]                     ; [0x2180e4:4]=0x206970\r\n            0x002180ce      ldr   r4, [r4, 0x10]\r\n        ,=< 0x002180d0      cbz   r4, 0x2180d4\r\n        |   0x002180d2      blx   r4\r\n        `-> 0x002180d4      ldr   r2, [0x002180e0]                     ; [0x2180e0:4]=0x20201f60\r\n            0x002180d6      ldr   r4, [r2]\r\n            0x002180d8      ldr   r5, [r2, 4]\r\n            0x002180da      ldr   r3, [r2, 8]\r\n            0x002180dc      bx    r3\r\n0x002180e0  0x20201f60 0x00206970                        `.  pi .\r\n            0x002180e8      push  {r4, r5, lr}\r\n            0x002180ea      ldr   r4, [0x0021810c]                     ; [0x21810c:4]=0x20201f70\r\n            0x002180ec      pop   {r5}\r\n            0x002180ee      str   r5, [r4]\r\n            0x002180f0      pop   {r5}\r\n            0x002180f2      str   r5, [r4, 4]\r\n            0x002180f4      pop   {r5}\r\n            0x002180f6      str   r5, [r4, 8]\r\n            0x002180f8      ldr   r4, [0x00218110]                     ; [0x218110:4]=0x206970\r\n            0x002180fa      ldr   r4, [r4, 0x14]\r\n        ,=< 0x002180fc      cbz   r4, 0x218100\r\n        |   0x002180fe      blx   r4\r\n        `-> 0x00218100      ldr   r2, [0x0021810c]                     ; [0x21810c:4]=0x20201f70\r\n            0x00218102      ldr   r4, [r2]\r\n            0x00218104      ldr   r5, [r2, 4]\r\n            0x00218106      ldr   r3, [r2, 8]\r\n            0x00218108      bx    r3\r\n0x0021810c  0x20201f70 0x00206970                        p.  pi .\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 22000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "589b43252b55de6bce855b9ba5dcf71e066e6461cf2e5fbb58aee3c91c631f7c",
+        "artifact_changed": false
+      },
+      "normalized_result": {
+        "stdout": "            0x00218090      push  {r4, r5, lr}\r\n            0x00218092      ldr   r4, [0x002180b4]                     ; [0x2180b4:4]=0x20201f50\r\n            0x00218094      pop   {r5}\r\n            0x00218096      str   r5, [r4]\r\n            0x00218098      pop   {r5}\r\n            0x0021809a      str   r5, [r4, 4]\r\n            0x0021809c      pop   {r5}\r\n            0x0021809e      str   r5, [r4, 8]\r\n            0x002180a0      ldr   r4, [0x002180b8]                     ; [0x2180b8:4]=0x206970\r\n            0x002180a2      ldr   r4, [r4, 0xc]\r\n        ,=< 0x002180a4      cbz   r4, 0x2180a8\r\n        |   0x002180a6      blx   r4\r\n        `-> 0x002180a8      ldr   r2, [0x002180b4]                     ; [0x2180b4:4]=0x20201f50\r\n            0x002180aa      ldr   r4, [r2]\r\n            0x002180ac      ldr   r5, [r2, 4]\r\n            0x002180ae      ldr   r3, [r2, 8]\r\n            0x002180b0      bx    r3\r\n0x002180b4  0x20201f50 0x00206970                        P.  pi .\r\n            0x002180bc      push  {r4, r5, lr}\r\n            0x002180be      ldr   r4, [0x002180e0]                     ; [0x2180e0:4]=0x20201f60\r\n            0x002180c0      pop   {r5}\r\n            0x002180c2      str   r5, [r4]\r\n            0x002180c4      pop   {r5}\r\n            0x002180c6      str   r5, [r4, 4]\r\n            0x002180c8      pop   {r5}\r\n            0x002180ca      str   r5, [r4, 8]\r\n            0x002180cc      ldr   r4, [0x002180e4]                     ; [0x2180e4:4]=0x206970\r\n            0x002180ce      ldr   r4, [r4, 0x10]\r\n        ,=< 0x002180d0      cbz   r4, 0x2180d4\r\n        |   0x002180d2      blx   r4\r\n        `-> 0x002180d4      ldr   r2, [0x002180e0]                     ; [0x2180e0:4]=0x20201f60\r\n            0x002180d6      ldr   r4, [r2]\r\n            0x002180d8      ldr   r5, [r2, 4]\r\n            0x002180da      ldr   r3, [r2, 8]\r\n            0x002180dc      bx    r3\r\n0x002180e0  0x20201f60 0x00206970                        `.  pi .\r\n            0x002180e8      push  {r4, r5, lr}\r\n            0x002180ea      ldr   r4, [0x0021810c]                     ; [0x21810c:4]=0x20201f70\r\n            0x002180ec      pop   {r5}\r\n            0x002180ee      str   r5, [r4]\r\n            0x002180f0      pop   {r5}\r\n            0x002180f2      str   r5, [r4, 4]\r\n            0x002180f4      pop   {r5}\r\n            0x002180f6      str   r5, [r4, 8]\r\n            0x002180f8      ldr   r4, [0x00218110]                     ; [0x218110:4]=0x206970\r\n            0x002180fa      ldr   r4, [r4, 0x14]\r\n        ,=< 0x002180fc      cbz   r4, 0x218100\r\n        |   0x002180fe      blx   r4\r\n        `-> 0x00218100      ldr   r2, [0x0021810c]                     ; [0x21810c:4]=0x20201f70\r\n            0x00218102      ldr   r4, [r2]\r\n            0x00218104      ldr   r5, [r2, 4]\r\n            0x00218106      ldr   r3, [r2, 8]\r\n            0x00218108      bx    r3\r\n0x0021810c  0x20201f70 0x00206970                        p.  pi .\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 22000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "589b43252b55de6bce855b9ba5dcf71e066e6461cf2e5fbb58aee3c91c631f7c",
+        "artifact_changed": false
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+        "A non-zero process exit is preserved as an observed command result.",
+        "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+        "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+        "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+        "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+      ],
+      "relationship_coverage": null,
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\rom-late\\stage2.rom"
+        }
+      ],
+      "evidence_links": []
+    }
+  ],
+  "comparaisons_par_entree": 512
+}

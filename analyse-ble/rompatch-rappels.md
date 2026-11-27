@@ -11,6 +11,8 @@ Quatre entrées sont étudiées dans le premier RomPatch BLE `2.7.0_0015`. Dans 
 
 Pour `0x00001F4A`, le premier octet occupe les bits 31 à 24, le deuxième les bits 23 à 16 et le demi-octet haut du troisième les bits 15 à 12. Les bits 11 à 0 restent à zéro. Par exemple, les octets `AB CD EF` donnent le mot `0xABCDE000` et les deux appels portent les valeurs `0xE000` puis `0xABCD`. La destination physique et le rôle de la valeur restent à confirmer.
 
+Deux routines du premier bloc installent les adresses de ces quatre rappels dans leurs emplacements en RAM. [Installation des rappels](rompatch-tables-rappels.md)
+
 ## Vérification hors matériel
 
 Les **8 192 comparaisons** confrontent le modèle C au Thumb d’origine. Elles vérifient le contenu final des deux octets en RAM, le compteur, l’ordre des rappels et leurs arguments. Les cas remplacent aussi la source pendant un rappel et mutent le compteur pendant la journalisation pour confirmer les relectures. Les rappels dont les effets dépendent du contexte sont simulés. [Pseudo-C](pseudo-source-rompatch-rappels.c) · [Vérificateur](verifier_rompatch_rappels.py)

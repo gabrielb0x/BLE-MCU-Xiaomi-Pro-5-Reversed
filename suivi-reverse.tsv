@@ -57,3 +57,12 @@ MCU BMS	relue	0x080090D8 0x08009494 0x08010200 0x080102CC 0x08010808	analyse-mcu
 RomPatch 1	comparee	0x0000196E 0x00001E74 0x00001F10 0x00001F4A	analyse-ble/rompatch-rappels.md
 AppPatch	comparee	0x00829482 0x0082948A 0x00829492 0x0082A0D0	analyse-ble/calendrier-et-chaines.md
 MCU moteur	comparee	0x90B4 0x9114 0x9154 0x918C	analyse-mcu/delais-moteur.md
+AppPatch	comparee	0x00834BD8 0x00834C08 0x00829F98 0x0082A154 0x0082A210 0x00829FB4 0x0082A618 0x0082A020 0x00829314	analyse-ble/conversions-texte.md
+RomPatch 1	comparee	0x00001862 0x00001D22 0x00001A60 0x00001FB8 0x000024CE	analyse-ble/rompatch-tables-rappels.md
+MCU BMS	comparee	0x0800AF58 0x08010200 0x080181C6 0x08018266 0x08018288 0x0801838A 0x08019094 0x080190E0 0x08019170 0x08019214	analyse-mcu/entiers-estimation-bms.md
+MCU BMS	relue	0x080184D4 0x080184E0	analyse-mcu/entiers-estimation-bms.md
+MCU moteur	comparee	0x4B90 0x3F98 0x3F2C 0x3FF4	analyse-mcu/calculs-q15-moteur.md
+AppPatch	comparee	0x00828B88 0x00815370 0x0081537C 0x0081538C 0x00815550 0x00815582	analyse-ble/filtrage-analogique.md
+RomPatch 2	comparee	0x0021800C 0x00218038 0x00218064 0x00218090 0x002180BC 0x002180E8	analyse-ble/rompatch-relais-contextes.md
+MCU moteur	comparee	0x09A8 0x09CC 0x7FEC	analyse-mcu/initialisation-moteur.md
+MCU BMS	comparee	0x08018410 0x0801847C 0x0800E9A8 0x0800AA90 0x0800A938	analyse-mcu/calendrier-bms.md

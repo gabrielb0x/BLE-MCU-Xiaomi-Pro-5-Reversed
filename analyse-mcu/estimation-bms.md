@@ -2,6 +2,8 @@
 
 Les interpolateurs sur un ou deux axes, les lecteurs directs et leurs calculs en virgule fixe sont documentés séparément avec les tables d’origine. [Grilles de mesure du BMS](grilles-mesures-bms.md)
 
+Le calcul du coefficient par écart de progression couvre les divisions, les produits saturés et le traitement du minimum thermique. [Arithmétique entière du BMS](entiers-estimation-bms.md)
+
 Le lot couvre la référence calculée à partir d’une grille interne et le lissage de l’estimation publiée dans l’image principale du MCU 0007. Il prolonge la revue des mesures de cellule, de l’intégrale du courant et de la correction thermique. [Mesures, intégration et correction thermique](revue-fonctions-principales.md)
 
 L’application des premières estimations et le traitement de la contribution périodique sont décrits avec leurs transitions. [Amorce de l’estimation BMS](amorce-bms.md)

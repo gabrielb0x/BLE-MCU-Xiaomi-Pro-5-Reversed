@@ -1,0 +1,195 @@
+{
+  "releves": [
+    {
+      "evidence_id": "ev_2133b64fe16600b3590b290815d8002e17121e57b7580cd7e549c7cd8ed8dfc8",
+      "subject": {
+        "name": "stage1.rom",
+        "digest": {
+          "sha256": "3d110a35f71c92c2cc6c1127ce68bd8bb28e34c7528df67a9710b8043c75d20c"
+        },
+        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\rom\\stage1.rom",
+        "format": "unknown",
+        "architecture": null
+      },
+      "provider": {
+        "id": "rizin",
+        "name": "Rizin",
+        "version": null
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.reverse-engineering.command-observation",
+      "operation": "execute_rizin_command",
+      "parameters": {
+        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\rom\\stage1.rom",
+        "command": "pd 4 @ 0x1862; pxw 8 @ 0x186c; pd 4 @ 0x1d22; pxw 8 @ 0x1d2c; pd 32 @ 0x1fb8; pxw 44 @ 0x2024",
+        "asm_arch": "arm",
+        "asm_bits": 16,
+        "asm_cpu": "cortexm",
+        "base_address": "0x0",
+        "command_timeout_ms": 12000,
+        "max_output_bytes": 22000,
+        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "command_arguments": [
+          "-N",
+          "-q",
+          "-e",
+          "scr.color=0",
+          "-a",
+          "arm",
+          "-b",
+          "16",
+          "-e",
+          "asm.cpu=cortexm",
+          "-n",
+          "-m",
+          "0x0",
+          "-c",
+          "pd 4 @ 0x1862; pxw 8 @ 0x186c; pd 4 @ 0x1d22; pxw 8 @ 0x1d2c; pd 32 @ 0x1fb8; pxw 44 @ 0x2024",
+          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\rom\\stage1.rom"
+        ]
+      },
+      "raw_result": {
+        "stdout": "            0x00001862      ldr   r1, [0x00001870]                     ; [0x1870:4]=0x201100\r\n            0x00001864      ldr   r0, [0x0000186c]                     ; [0x186c:4]=0x2041a5\r\n            0x00001866      str   r0, [r1]\r\n            0x00001868      bx    lr\r\n0x0000186c  0x002041a5 0x00201100                        .A ... .\r\n            0x00001d22      ldr   r1, [0x00001d30]                     ; [0x1d30:4]=0x2012c4\r\n            0x00001d24      ldr   r0, [0x00001d2c]                     ; [0x1d2c:4]=0x203899\r\n            0x00001d26      str   r0, [r1]\r\n            0x00001d28      bx    lr\r\n0x00001d2c  0x00203899 0x002012c4                        .8 ... .\r\n            0x00001fb8      ldr   r1, [0x00002028]                     ; [0x2028:4]=0x20097c ; \"|\\t \"\r\n            0x00001fba      ldr   r0, [0x00002024]                     ; [0x2024:4]=0x21bb65 ; \"e\\xbb!\"\r\n            0x00001fbc      str   r0, [r1]\r\n            0x00001fbe      adr.w r1, -0x19f                           ; 0x100001e21\r\n            0x00001fc2      ldr   r0, [0x0000202c]                     ; [0x202c:4]=0x2009c0\r\n            0x00001fc4      ldr   r2, [0x00002034]                     ; [0x2034:4]=0x2005f4\r\n            0x00001fc6      str   r1, [r0]\r\n            0x00001fc8      ldr   r1, [0x00002030]                     ; [0x2030:4]=0x21bdcf\r\n            0x00001fca      str   r1, [r2]\r\n            0x00001fcc      adr.w r1, -0x15b                           ; 0x100001e75\r\n            0x00001fd0      str   r1, [r0, 8]\r\n            0x00001fd2      adr.w r1, -0xc3                            ; 0x100001f11\r\n            0x00001fd6      str   r1, [r0, 0x10]\r\n            0x00001fd8      adr.w r1, -0xfd                            ; 0x100001edf\r\n            0x00001fdc      ldr   r0, [0x00002038]                     ; [0x2038:4]=0x2009b0\r\n            0x00001fde      str   r1, [r0]\r\n            0x00001fe0      adr.w r1, -0x99                            ; 0x100001f4b\r\n            0x00001fe4      str   r1, [r0, 0xc]\r\n            0x00001fe6      adr.w r1, -0x1b1                           ; 0x100001e37\r\n            0x00001fea      ldr   r2, [0x0000203c]                     ; [0x203c:4]=0x200954 ; \"T\\t \"\r\n            0x00001fec      str   r1, [r2]\r\n            0x00001fee      ldr   r2, [0x00002044]                     ; [0x2044:4]=0x200958 ; \"X\\t \"\r\n            0x00001ff0      ldr   r1, [0x00002040]                     ; [0x2040:4]=0x21bd45 ; \"E\\xbd!\"\r\n            0x00001ff2      str   r1, [r2]\r\n            0x00001ff4      ldr   r2, [0x0000204c]                     ; [0x204c:4]=0x201e0c\r\n            0x00001ff6      ldr   r1, [0x00002048]                     ; [0x2048:4]=0x21bdc7\r\n            0x00001ff8      str   r1, [r2]\r\n            0x00001ffa      adr.w r1, -0x145                           ; 0x100001eb7\r\n            0x00001ffe      str   r1, [r0, 4]\r\n            0x00002000      bx    lr\r\n            0x00002002      movs  r0, r0\r\n            0x00002004      lsls  r4, r4, 5\r\n0x00002024  0x0021bb65 0x0020097c 0x002009c0 0x0021bdcf  e.!.|. ... ...!.\r\n0x00002034  0x002005f4 0x002009b0 0x00200954 0x0021bd45  .. ... .T. .E.!.\r\n0x00002044  0x00200958 0x0021bdc7 0x00201e0c             X. ...!... .\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 22000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "3d110a35f71c92c2cc6c1127ce68bd8bb28e34c7528df67a9710b8043c75d20c",
+        "artifact_changed": false
+      },
+      "normalized_result": {
+        "stdout": "            0x00001862      ldr   r1, [0x00001870]                     ; [0x1870:4]=0x201100\r\n            0x00001864      ldr   r0, [0x0000186c]                     ; [0x186c:4]=0x2041a5\r\n            0x00001866      str   r0, [r1]\r\n            0x00001868      bx    lr\r\n0x0000186c  0x002041a5 0x00201100                        .A ... .\r\n            0x00001d22      ldr   r1, [0x00001d30]                     ; [0x1d30:4]=0x2012c4\r\n            0x00001d24      ldr   r0, [0x00001d2c]                     ; [0x1d2c:4]=0x203899\r\n            0x00001d26      str   r0, [r1]\r\n            0x00001d28      bx    lr\r\n0x00001d2c  0x00203899 0x002012c4                        .8 ... .\r\n            0x00001fb8      ldr   r1, [0x00002028]                     ; [0x2028:4]=0x20097c ; \"|\\t \"\r\n            0x00001fba      ldr   r0, [0x00002024]                     ; [0x2024:4]=0x21bb65 ; \"e\\xbb!\"\r\n            0x00001fbc      str   r0, [r1]\r\n            0x00001fbe      adr.w r1, -0x19f                           ; 0x100001e21\r\n            0x00001fc2      ldr   r0, [0x0000202c]                     ; [0x202c:4]=0x2009c0\r\n            0x00001fc4      ldr   r2, [0x00002034]                     ; [0x2034:4]=0x2005f4\r\n            0x00001fc6      str   r1, [r0]\r\n            0x00001fc8      ldr   r1, [0x00002030]                     ; [0x2030:4]=0x21bdcf\r\n            0x00001fca      str   r1, [r2]\r\n            0x00001fcc      adr.w r1, -0x15b                           ; 0x100001e75\r\n            0x00001fd0      str   r1, [r0, 8]\r\n            0x00001fd2      adr.w r1, -0xc3                            ; 0x100001f11\r\n            0x00001fd6      str   r1, [r0, 0x10]\r\n            0x00001fd8      adr.w r1, -0xfd                            ; 0x100001edf\r\n            0x00001fdc      ldr   r0, [0x00002038]                     ; [0x2038:4]=0x2009b0\r\n            0x00001fde      str   r1, [r0]\r\n            0x00001fe0      adr.w r1, -0x99                            ; 0x100001f4b\r\n            0x00001fe4      str   r1, [r0, 0xc]\r\n            0x00001fe6      adr.w r1, -0x1b1                           ; 0x100001e37\r\n            0x00001fea      ldr   r2, [0x0000203c]                     ; [0x203c:4]=0x200954 ; \"T\\t \"\r\n            0x00001fec      str   r1, [r2]\r\n            0x00001fee      ldr   r2, [0x00002044]                     ; [0x2044:4]=0x200958 ; \"X\\t \"\r\n            0x00001ff0      ldr   r1, [0x00002040]                     ; [0x2040:4]=0x21bd45 ; \"E\\xbd!\"\r\n            0x00001ff2      str   r1, [r2]\r\n            0x00001ff4      ldr   r2, [0x0000204c]                     ; [0x204c:4]=0x201e0c\r\n            0x00001ff6      ldr   r1, [0x00002048]                     ; [0x2048:4]=0x21bdc7\r\n            0x00001ff8      str   r1, [r2]\r\n            0x00001ffa      adr.w r1, -0x145                           ; 0x100001eb7\r\n            0x00001ffe      str   r1, [r0, 4]\r\n            0x00002000      bx    lr\r\n            0x00002002      movs  r0, r0\r\n            0x00002004      lsls  r4, r4, 5\r\n0x00002024  0x0021bb65 0x0020097c 0x002009c0 0x0021bdcf  e.!.|. ... ...!.\r\n0x00002034  0x002005f4 0x002009b0 0x00200954 0x0021bd45  .. ... .T. .E.!.\r\n0x00002044  0x00200958 0x0021bdc7 0x00201e0c             X. ...!... .\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 22000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "3d110a35f71c92c2cc6c1127ce68bd8bb28e34c7528df67a9710b8043c75d20c",
+        "artifact_changed": false
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+        "A non-zero process exit is preserved as an observed command result.",
+        "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+        "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+        "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+        "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+      ],
+      "relationship_coverage": null,
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\rom\\stage1.rom"
+        }
+      ],
+      "evidence_links": []
+    },
+    {
+      "evidence_id": "ev_b16a91b3fbfd03d9b96a6bb3b7b5ddf921c606e66d535863f4c2fb800cbf0b31",
+      "subject": {
+        "name": "stage1.rom",
+        "digest": {
+          "sha256": "3d110a35f71c92c2cc6c1127ce68bd8bb28e34c7528df67a9710b8043c75d20c"
+        },
+        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\rom\\stage1.rom",
+        "format": "unknown",
+        "architecture": null
+      },
+      "provider": {
+        "id": "rizin",
+        "name": "Rizin",
+        "version": null
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.reverse-engineering.command-observation",
+      "operation": "execute_rizin_command",
+      "parameters": {
+        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\rom\\stage1.rom",
+        "command": "pd 99 @ 0x1a60; pxw 224 @ 0x1c3c; pd 13 @ 0x24ce; pxw 16 @ 0x255c",
+        "asm_arch": "arm",
+        "asm_bits": 16,
+        "asm_cpu": "cortexm",
+        "base_address": "0x0",
+        "command_timeout_ms": 12000,
+        "max_output_bytes": 22000,
+        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "command_arguments": [
+          "-N",
+          "-q",
+          "-e",
+          "scr.color=0",
+          "-a",
+          "arm",
+          "-b",
+          "16",
+          "-e",
+          "asm.cpu=cortexm",
+          "-n",
+          "-m",
+          "0x0",
+          "-c",
+          "pd 99 @ 0x1a60; pxw 224 @ 0x1c3c; pd 13 @ 0x24ce; pxw 16 @ 0x255c",
+          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\rom\\stage1.rom"
+        ]
+      },
+      "raw_result": {
+        "stdout": "            0x00001a60      ldr   r0, [0x00001c40]                     ; [0x1c40:4]=0x2068f4\r\n            0x00001a62      ldr   r1, [0x00001c3c]                     ; [0x1c3c:4]=0x203a27\r\n            0x00001a64      str   r1, [r0, 8]\r\n            0x00001a66      adr.w r1, -0xd7                            ; 0x100001991\r\n            0x00001a6a      str   r1, [r0, 4]\r\n            0x00001a6c      ldr   r1, [0x00001c48]                     ; [0x1c48:4]=0x2004ec\r\n            0x00001a6e      ldr   r0, [0x00001c44]                     ; [0x1c44:4]=0x203a15\r\n            0x00001a70      str   r0, [r1]\r\n            0x00001a72      ldr   r1, [0x00001c50]                     ; [0x1c50:4]=0x20120c\r\n            0x00001a74      ldr   r0, [0x00001c4c]                     ; [0x1c4c:4]=0x203a07\r\n            0x00001a76      str   r0, [r1]\r\n            0x00001a78      adr.w r0, -0x207                           ; 0x100001875\r\n            0x00001a7c      ldr   r1, [0x00001c54]                     ; [0x1c54:4]=0x200f70\r\n            0x00001a7e      str   r0, [r1]\r\n            0x00001a80      ldr   r1, [0x00001c5c]                     ; [0x1c5c:4]=0x201200\r\n            0x00001a82      ldr   r0, [0x00001c58]                     ; [0x1c58:4]=0x203959\r\n            0x00001a84      str   r0, [r1]\r\n            0x00001a86      adr.w r0, -0x1e9                           ; 0x10000189f\r\n            0x00001a8a      ldr   r1, [0x00001c60]                     ; [0x1c60:4]=0x2013c4\r\n            0x00001a8c      str   r0, [r1]\r\n            0x00001a8e      ldr   r1, [0x00001c68]                     ; [0x1c68:4]=0x2013a8\r\n            0x00001a90      ldr   r0, [0x00001c64]                     ; [0x1c64:4]=0x204b87\r\n            0x00001a92      str   r0, [r1]\r\n            0x00001a94      ldr   r1, [0x00001c70]                     ; [0x1c70:4]=0x201228\r\n            0x00001a96      ldr   r0, [0x00001c6c]                     ; [0x1c6c:4]=0x204be3\r\n            0x00001a98      str   r0, [r1]\r\n            0x00001a9a      adr.w r0, -0x1cf                           ; 0x1000018cd\r\n            0x00001a9e      ldr   r1, [0x00001c74]                     ; [0x1c74:4]=0x2012e4\r\n            0x00001aa0      str   r0, [r1]\r\n            0x00001aa2      adr.w r0, -0x135                           ; 0x10000196f\r\n            0x00001aa6      ldr   r1, [0x00001c78]                     ; [0x1c78:4]=0x2012f8\r\n            0x00001aa8      str   r0, [r1]\r\n            0x00001aaa      ldr   r1, [0x00001c80]                     ; [0x1c80:4]=0x2012f0\r\n            0x00001aac      ldr   r0, [0x00001c7c]                     ; [0x1c7c:4]=0x204c0f\r\n            0x00001aae      str   r0, [r1]\r\n            0x00001ab0      ldr   r1, [0x00001c88]                     ; [0x1c88:4]=0x2012f4\r\n            0x00001ab2      ldr   r0, [0x00001c84]                     ; [0x1c84:4]=0x204c23\r\n            0x00001ab4      str   r0, [r1]\r\n            0x00001ab6      ldr   r1, [0x00001c90]                     ; [0x1c90:4]=0x201318\r\n            0x00001ab8      ldr   r0, [0x00001c8c]                     ; [0x1c8c:4]=0x204c05\r\n            0x00001aba      str   r0, [r1]\r\n            0x00001abc      ldr   r1, [0x00001c98]                     ; [0x1c98:4]=0x20011c\r\n            0x00001abe      ldr   r0, [0x00001c94]                     ; [0x1c94:4]=0x204f93\r\n            0x00001ac0      str   r0, [r1]\r\n            0x00001ac2      ldr   r1, [0x00001ca0]                     ; [0x1ca0:4]=0x2004f4\r\n            0x00001ac4      ldr   r0, [0x00001c9c]                     ; [0x1c9c:4]=0x204c31\r\n            0x00001ac6      str   r0, [r1]\r\n            0x00001ac8      ldr   r0, [0x00001ca4]                     ; [0x1ca4:4]=0x20674c\r\n            0x00001aca      ldrb  r0, [r0]\r\n            0x00001acc      lsls  r0, r0, 0x1d\r\n        ,=< 0x00001ace      bpl   0x1ada\r\n        |   0x00001ad0      ldr   r1, [0x00001cac]                     ; [0x1cac:4]=0x2004f0\r\n        |   0x00001ad2      ldr   r0, [0x00001ca8]                     ; [0x1ca8:4]=0x20527d\r\n        |   0x00001ad4      str   r0, [r1]\r\n        |   0x00001ad6      ldr   r1, [0x00001cb0]                     ; [0x1cb0:4]=0x200124\r\n        |   0x00001ad8      str   r0, [r1]\r\n        `-> 0x00001ada      ldr   r1, [0x00001cb8]                     ; [0x1cb8:4]=0x201258\r\n            0x00001adc      ldr   r0, [0x00001cb4]                     ; [0x1cb4:4]=0x204551\r\n            0x00001ade      str   r0, [r1]\r\n            0x00001ae0      ldr   r1, [0x00001cc0]                     ; [0x1cc0:4]=0x200ad4\r\n            0x00001ae2      ldr   r0, [0x00001cbc]                     ; [0x1cbc:4]=0x2043b7\r\n            0x00001ae4      str   r0, [r1]\r\n            0x00001ae6      ldr   r1, [0x00001cc8]                     ; [0x1cc8:4]=0x200978\r\n            0x00001ae8      ldr   r0, [0x00001cc4]                     ; [0x1cc4:4]=0x20559b\r\n            0x00001aea      str   r0, [r1]\r\n            0x00001aec      ldr   r1, [0x00001cd0]                     ; [0x1cd0:4]=0x20077c\r\n            0x00001aee      ldr   r0, [0x00001ccc]                     ; [0x1ccc:4]=0x20551b\r\n            0x00001af0      str   r0, [r1]\r\n            0x00001af2      ldr   r1, [0x00001cd8]                     ; [0x1cd8:4]=0x200118\r\n            0x00001af4      ldr   r0, [0x00001cd4]                     ; [0x1cd4:4]=0x205643\r\n            0x00001af6      str   r0, [r1]\r\n            0x00001af8      ldr   r1, [0x00001ce0]                     ; [0x1ce0:4]=0x201210\r\n            0x00001afa      ldr   r0, [0x00001cdc]                     ; [0x1cdc:4]=0x205957\r\n            0x00001afc      str   r0, [r1]\r\n            0x00001afe      ldr   r1, [0x00001ce8]                     ; [0x1ce8:4]=0x200528\r\n            0x00001b00      ldr   r0, [0x00001ce4]                     ; [0x1ce4:4]=0x2056fd\r\n            0x00001b02      str   r0, [r1]\r\n            0x00001b04      ldr   r1, [0x00001cf0]                     ; [0x1cf0:4]=0x200140\r\n            0x00001b06      ldr   r0, [0x00001cec]                     ; [0x1cec:4]=0x2059b3\r\n            0x00001b08      str   r0, [r1, 4]\r\n            0x00001b0a      ldr   r1, [0x00001cf8]                     ; [0x1cf8:4]=0x2029c0\r\n            0x00001b0c      ldr   r0, [0x00001cf4]                     ; [0x1cf4:4]=0x2059fb\r\n            0x00001b0e      str   r0, [r1]\r\n            0x00001b10      ldr   r1, [0x00001d00]                     ; [0x1d00:4]=0x2029cc\r\n            0x00001b12      ldr   r0, [0x00001cfc]                     ; [0x1cfc:4]=0x205b81\r\n            0x00001b14      str   r0, [r1]\r\n            0x00001b16      ldr   r1, [0x00001d08]                     ; [0x1d08:4]=0x2004e4\r\n            0x00001b18      ldr   r0, [0x00001d04]                     ; [0x1d04:4]=0x2044ff\r\n            0x00001b1a      str   r0, [r1]\r\n            0x00001b1c      ldr   r1, [0x00001d10]                     ; [0x1d10:4]=0x200a98\r\n            0x00001b1e      ldr   r0, [0x00001d0c]                     ; [0x1d0c:4]=0x205cd1\r\n            0x00001b20      str   r0, [r1]\r\n            0x00001b22      ldr   r1, [0x00001d18]                     ; [0x1d18:4]=0x200acc\r\n            0x00001b24      ldr   r0, [0x00001d14]                     ; [0x1d14:4]=0x205f23\r\n            0x00001b26      str   r0, [r1]\r\n            0x00001b28      bx    lr\r\n            0x00001b2a      push  {r4, r5, r6, lr}\r\n            0x00001b2c      ldr   r0, [0x00001c04]                     ; [0x1c04:4]=0x200164\r\n            0x00001b2e      ldrb.w r1, [r0, 0x1fa]\r\n0x00001c3c  0x00203a27 0x002068f4 0x00203a15 0x002004ec  ': ..h ..: ... .\r\n0x00001c4c  0x00203a07 0x0020120c 0x00200f70 0x00203959  .: ... .p. .Y9 .\r\n0x00001c5c  0x00201200 0x002013c4 0x00204b87 0x002013a8  .. ... ..K ... .\r\n0x00001c6c  0x00204be3 0x00201228 0x002012e4 0x002012f8  .K .(. ... ... .\r\n0x00001c7c  0x00204c0f 0x002012f0 0x00204c23 0x002012f4  .L ... .#L ... .\r\n0x00001c8c  0x00204c05 0x00201318 0x00204f93 0x0020011c  .L ... ..O ... .\r\n0x00001c9c  0x00204c31 0x002004f4 0x0020674c 0x0020527d  1L ... .Lg .}R .\r\n0x00001cac  0x002004f0 0x00200124 0x00204551 0x00201258  .. .$. .QE .X. .\r\n0x00001cbc  0x002043b7 0x00200ad4 0x0020559b 0x00200978  .C ... ..U .x. .\r\n0x00001ccc  0x0020551b 0x0020077c 0x00205643 0x00200118  .U .|. .CV ... .\r\n0x00001cdc  0x00205957 0x00201210 0x002056fd 0x00200528  WY ... ..V .(. .\r\n0x00001cec  0x002059b3 0x00200140 0x002059fb 0x002029c0  .Y .@. ..Y ..) .\r\n0x00001cfc  0x00205b81 0x002029cc 0x002044ff 0x002004e4  .[ ..) ..D ... .\r\n0x00001d0c  0x00205cd1 0x00200a98 0x00205f23 0x00200acc  .\\ ... .#_ ... .\r\n            0x000024ce      adr.w r0, -0xdf                            ; 0x1000023f1\r\n            0x000024d2      ldr   r1, [0x0000255c]                     ; [0x255c:4]=0x201398\r\n            0x000024d4      str   r0, [r1]\r\n            0x000024d6      adr.w r0, -0x7d                            ; 0x10000245b\r\n            0x000024da      ldr   r1, [0x00002560]                     ; [0x2560:4]=0x20139c\r\n            0x000024dc      str   r0, [r1]\r\n            0x000024de      adr.w r0, -0x1e7                           ; 0x1000022f9\r\n            0x000024e2      ldr   r1, [0x00002564]                     ; [0x2564:4]=0x2013a4\r\n            0x000024e4      str   r0, [r1]\r\n            0x000024e6      adr.w r0, -0x43                            ; 0x1000024a5\r\n            0x000024ea      ldr   r1, [0x00002568]                     ; [0x2568:4]=0x201394\r\n            0x000024ec      str   r0, [r1]\r\n            0x000024ee      bx    lr\r\n0x0000255c  0x00201398 0x0020139c 0x002013a4 0x00201394  .. ... ... ... .\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 22000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "3d110a35f71c92c2cc6c1127ce68bd8bb28e34c7528df67a9710b8043c75d20c",
+        "artifact_changed": false
+      },
+      "normalized_result": {
+        "stdout": "            0x00001a60      ldr   r0, [0x00001c40]                     ; [0x1c40:4]=0x2068f4\r\n            0x00001a62      ldr   r1, [0x00001c3c]                     ; [0x1c3c:4]=0x203a27\r\n            0x00001a64      str   r1, [r0, 8]\r\n            0x00001a66      adr.w r1, -0xd7                            ; 0x100001991\r\n            0x00001a6a      str   r1, [r0, 4]\r\n            0x00001a6c      ldr   r1, [0x00001c48]                     ; [0x1c48:4]=0x2004ec\r\n            0x00001a6e      ldr   r0, [0x00001c44]                     ; [0x1c44:4]=0x203a15\r\n            0x00001a70      str   r0, [r1]\r\n            0x00001a72      ldr   r1, [0x00001c50]                     ; [0x1c50:4]=0x20120c\r\n            0x00001a74      ldr   r0, [0x00001c4c]                     ; [0x1c4c:4]=0x203a07\r\n            0x00001a76      str   r0, [r1]\r\n            0x00001a78      adr.w r0, -0x207                           ; 0x100001875\r\n            0x00001a7c      ldr   r1, [0x00001c54]                     ; [0x1c54:4]=0x200f70\r\n            0x00001a7e      str   r0, [r1]\r\n            0x00001a80      ldr   r1, [0x00001c5c]                     ; [0x1c5c:4]=0x201200\r\n            0x00001a82      ldr   r0, [0x00001c58]                     ; [0x1c58:4]=0x203959\r\n            0x00001a84      str   r0, [r1]\r\n            0x00001a86      adr.w r0, -0x1e9                           ; 0x10000189f\r\n            0x00001a8a      ldr   r1, [0x00001c60]                     ; [0x1c60:4]=0x2013c4\r\n            0x00001a8c      str   r0, [r1]\r\n            0x00001a8e      ldr   r1, [0x00001c68]                     ; [0x1c68:4]=0x2013a8\r\n            0x00001a90      ldr   r0, [0x00001c64]                     ; [0x1c64:4]=0x204b87\r\n            0x00001a92      str   r0, [r1]\r\n            0x00001a94      ldr   r1, [0x00001c70]                     ; [0x1c70:4]=0x201228\r\n            0x00001a96      ldr   r0, [0x00001c6c]                     ; [0x1c6c:4]=0x204be3\r\n            0x00001a98      str   r0, [r1]\r\n            0x00001a9a      adr.w r0, -0x1cf                           ; 0x1000018cd\r\n            0x00001a9e      ldr   r1, [0x00001c74]                     ; [0x1c74:4]=0x2012e4\r\n            0x00001aa0      str   r0, [r1]\r\n            0x00001aa2      adr.w r0, -0x135                           ; 0x10000196f\r\n            0x00001aa6      ldr   r1, [0x00001c78]                     ; [0x1c78:4]=0x2012f8\r\n            0x00001aa8      str   r0, [r1]\r\n            0x00001aaa      ldr   r1, [0x00001c80]                     ; [0x1c80:4]=0x2012f0\r\n            0x00001aac      ldr   r0, [0x00001c7c]                     ; [0x1c7c:4]=0x204c0f\r\n            0x00001aae      str   r0, [r1]\r\n            0x00001ab0      ldr   r1, [0x00001c88]                     ; [0x1c88:4]=0x2012f4\r\n            0x00001ab2      ldr   r0, [0x00001c84]                     ; [0x1c84:4]=0x204c23\r\n            0x00001ab4      str   r0, [r1]\r\n            0x00001ab6      ldr   r1, [0x00001c90]                     ; [0x1c90:4]=0x201318\r\n            0x00001ab8      ldr   r0, [0x00001c8c]                     ; [0x1c8c:4]=0x204c05\r\n            0x00001aba      str   r0, [r1]\r\n            0x00001abc      ldr   r1, [0x00001c98]                     ; [0x1c98:4]=0x20011c\r\n            0x00001abe      ldr   r0, [0x00001c94]                     ; [0x1c94:4]=0x204f93\r\n            0x00001ac0      str   r0, [r1]\r\n            0x00001ac2      ldr   r1, [0x00001ca0]                     ; [0x1ca0:4]=0x2004f4\r\n            0x00001ac4      ldr   r0, [0x00001c9c]                     ; [0x1c9c:4]=0x204c31\r\n            0x00001ac6      str   r0, [r1]\r\n            0x00001ac8      ldr   r0, [0x00001ca4]                     ; [0x1ca4:4]=0x20674c\r\n            0x00001aca      ldrb  r0, [r0]\r\n            0x00001acc      lsls  r0, r0, 0x1d\r\n        ,=< 0x00001ace      bpl   0x1ada\r\n        |   0x00001ad0      ldr   r1, [0x00001cac]                     ; [0x1cac:4]=0x2004f0\r\n        |   0x00001ad2      ldr   r0, [0x00001ca8]                     ; [0x1ca8:4]=0x20527d\r\n        |   0x00001ad4      str   r0, [r1]\r\n        |   0x00001ad6      ldr   r1, [0x00001cb0]                     ; [0x1cb0:4]=0x200124\r\n        |   0x00001ad8      str   r0, [r1]\r\n        `-> 0x00001ada      ldr   r1, [0x00001cb8]                     ; [0x1cb8:4]=0x201258\r\n            0x00001adc      ldr   r0, [0x00001cb4]                     ; [0x1cb4:4]=0x204551\r\n            0x00001ade      str   r0, [r1]\r\n            0x00001ae0      ldr   r1, [0x00001cc0]                     ; [0x1cc0:4]=0x200ad4\r\n            0x00001ae2      ldr   r0, [0x00001cbc]                     ; [0x1cbc:4]=0x2043b7\r\n            0x00001ae4      str   r0, [r1]\r\n            0x00001ae6      ldr   r1, [0x00001cc8]                     ; [0x1cc8:4]=0x200978\r\n            0x00001ae8      ldr   r0, [0x00001cc4]                     ; [0x1cc4:4]=0x20559b\r\n            0x00001aea      str   r0, [r1]\r\n            0x00001aec      ldr   r1, [0x00001cd0]                     ; [0x1cd0:4]=0x20077c\r\n            0x00001aee      ldr   r0, [0x00001ccc]                     ; [0x1ccc:4]=0x20551b\r\n            0x00001af0      str   r0, [r1]\r\n            0x00001af2      ldr   r1, [0x00001cd8]                     ; [0x1cd8:4]=0x200118\r\n            0x00001af4      ldr   r0, [0x00001cd4]                     ; [0x1cd4:4]=0x205643\r\n            0x00001af6      str   r0, [r1]\r\n            0x00001af8      ldr   r1, [0x00001ce0]                     ; [0x1ce0:4]=0x201210\r\n            0x00001afa      ldr   r0, [0x00001cdc]                     ; [0x1cdc:4]=0x205957\r\n            0x00001afc      str   r0, [r1]\r\n            0x00001afe      ldr   r1, [0x00001ce8]                     ; [0x1ce8:4]=0x200528\r\n            0x00001b00      ldr   r0, [0x00001ce4]                     ; [0x1ce4:4]=0x2056fd\r\n            0x00001b02      str   r0, [r1]\r\n            0x00001b04      ldr   r1, [0x00001cf0]                     ; [0x1cf0:4]=0x200140\r\n            0x00001b06      ldr   r0, [0x00001cec]                     ; [0x1cec:4]=0x2059b3\r\n            0x00001b08      str   r0, [r1, 4]\r\n            0x00001b0a      ldr   r1, [0x00001cf8]                     ; [0x1cf8:4]=0x2029c0\r\n            0x00001b0c      ldr   r0, [0x00001cf4]                     ; [0x1cf4:4]=0x2059fb\r\n            0x00001b0e      str   r0, [r1]\r\n            0x00001b10      ldr   r1, [0x00001d00]                     ; [0x1d00:4]=0x2029cc\r\n            0x00001b12      ldr   r0, [0x00001cfc]                     ; [0x1cfc:4]=0x205b81\r\n            0x00001b14      str   r0, [r1]\r\n            0x00001b16      ldr   r1, [0x00001d08]                     ; [0x1d08:4]=0x2004e4\r\n            0x00001b18      ldr   r0, [0x00001d04]                     ; [0x1d04:4]=0x2044ff\r\n            0x00001b1a      str   r0, [r1]\r\n            0x00001b1c      ldr   r1, [0x00001d10]                     ; [0x1d10:4]=0x200a98\r\n            0x00001b1e      ldr   r0, [0x00001d0c]                     ; [0x1d0c:4]=0x205cd1\r\n            0x00001b20      str   r0, [r1]\r\n            0x00001b22      ldr   r1, [0x00001d18]                     ; [0x1d18:4]=0x200acc\r\n            0x00001b24      ldr   r0, [0x00001d14]                     ; [0x1d14:4]=0x205f23\r\n            0x00001b26      str   r0, [r1]\r\n            0x00001b28      bx    lr\r\n            0x00001b2a      push  {r4, r5, r6, lr}\r\n            0x00001b2c      ldr   r0, [0x00001c04]                     ; [0x1c04:4]=0x200164\r\n            0x00001b2e      ldrb.w r1, [r0, 0x1fa]\r\n0x00001c3c  0x00203a27 0x002068f4 0x00203a15 0x002004ec  ': ..h ..: ... .\r\n0x00001c4c  0x00203a07 0x0020120c 0x00200f70 0x00203959  .: ... .p. .Y9 .\r\n0x00001c5c  0x00201200 0x002013c4 0x00204b87 0x002013a8  .. ... ..K ... .\r\n0x00001c6c  0x00204be3 0x00201228 0x002012e4 0x002012f8  .K .(. ... ... .\r\n0x00001c7c  0x00204c0f 0x002012f0 0x00204c23 0x002012f4  .L ... .#L ... .\r\n0x00001c8c  0x00204c05 0x00201318 0x00204f93 0x0020011c  .L ... ..O ... .\r\n0x00001c9c  0x00204c31 0x002004f4 0x0020674c 0x0020527d  1L ... .Lg .}R .\r\n0x00001cac  0x002004f0 0x00200124 0x00204551 0x00201258  .. .$. .QE .X. .\r\n0x00001cbc  0x002043b7 0x00200ad4 0x0020559b 0x00200978  .C ... ..U .x. .\r\n0x00001ccc  0x0020551b 0x0020077c 0x00205643 0x00200118  .U .|. .CV ... .\r\n0x00001cdc  0x00205957 0x00201210 0x002056fd 0x00200528  WY ... ..V .(. .\r\n0x00001cec  0x002059b3 0x00200140 0x002059fb 0x002029c0  .Y .@. ..Y ..) .\r\n0x00001cfc  0x00205b81 0x002029cc 0x002044ff 0x002004e4  .[ ..) ..D ... .\r\n0x00001d0c  0x00205cd1 0x00200a98 0x00205f23 0x00200acc  .\\ ... .#_ ... .\r\n            0x000024ce      adr.w r0, -0xdf                            ; 0x1000023f1\r\n            0x000024d2      ldr   r1, [0x0000255c]                     ; [0x255c:4]=0x201398\r\n            0x000024d4      str   r0, [r1]\r\n            0x000024d6      adr.w r0, -0x7d                            ; 0x10000245b\r\n            0x000024da      ldr   r1, [0x00002560]                     ; [0x2560:4]=0x20139c\r\n            0x000024dc      str   r0, [r1]\r\n            0x000024de      adr.w r0, -0x1e7                           ; 0x1000022f9\r\n            0x000024e2      ldr   r1, [0x00002564]                     ; [0x2564:4]=0x2013a4\r\n            0x000024e4      str   r0, [r1]\r\n            0x000024e6      adr.w r0, -0x43                            ; 0x1000024a5\r\n            0x000024ea      ldr   r1, [0x00002568]                     ; [0x2568:4]=0x201394\r\n            0x000024ec      str   r0, [r1]\r\n            0x000024ee      bx    lr\r\n0x0000255c  0x00201398 0x0020139c 0x002013a4 0x00201394  .. ... ... ... .\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 22000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "3d110a35f71c92c2cc6c1127ce68bd8bb28e34c7528df67a9710b8043c75d20c",
+        "artifact_changed": false
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+        "A non-zero process exit is preserved as an observed command result.",
+        "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+        "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+        "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+        "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+      ],
+      "relationship_coverage": null,
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\rom\\stage1.rom"
+        }
+      ],
+      "evidence_links": []
+    }
+  ],
+  "comparaisons": {
+    "0x00001862": 256,
+    "0x00001D22": 256,
+    "0x00001A60": 256,
+    "0x00001FB8": 256,
+    "0x000024CE": 256
+  }
+}
