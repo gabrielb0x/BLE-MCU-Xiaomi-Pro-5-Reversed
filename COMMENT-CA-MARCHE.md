@@ -1,21 +1,34 @@
 # Comment marche la Xiaomi Electric Scooter 5 Pro ?
 
-La batterie fournit l’électricité, le moteur fait tourner la roue et de petites cartes électroniques se partagent le travail. L’une surveille la batterie, une autre commande le moteur et une troisième s’occupe de l’écran et du Bluetooth.
+Trois cartes électroniques se partagent le travail. Chacune exécute son propre **firmware**, le programme qui tourne dans sa puce.
 
-## Quand tu accélères
+| Carte | Son rôle |
+| --- | --- |
+| **BMS** | Gère la batterie. Surveille les tensions des cellules, le courant et les températures, puis estime la charge restante. |
+| **Contrôleur moteur** | Ajuste le courant qui passe dans le moteur et mesure la vitesse de rotation. Il relaie aussi les mesures de la batterie. |
+| **Carte BLE et écran** | Reçoit les mesures, actualise l’afficheur, calcule les statistiques de trajet et communique avec le téléphone. **BLE** signifie Bluetooth basse consommation. |
 
-La gâchette envoie une demande au contrôleur du moteur. Ce contrôleur dose le courant que la batterie envoie au moteur. Il suit aussi la vitesse et adapte son action selon le mode de conduite. C’est ce qui permet à la trottinette de démarrer et d’accélérer progressivement.
+## Comment les mesures circulent
 
-## Quand tu ralentis ou freines
+```text
+BMS ── mesures batterie ──▶ Contrôleur moteur
+                                    │
+                  mesures moteur et batterie
+                                    ▼
+                              Carte BLE ──▶ Écran
+                                    └─────▶ Téléphone (Bluetooth)
+```
 
-Le frein mécanique ralentit la roue par frottement. Le moteur peut aussi aider à ralentir la trottinette. Dans ce cas, la roue entraîne le moteur, qui agit comme une petite génératrice. Une partie de l’énergie du mouvement peut alors retourner à la batterie. C’est le **freinage régénératif**.
+Entre les cartes, les mesures circulent sur des liaisons série filaires appelées **UART**. Les valeurs sont regroupées dans des messages. Par exemple, le contrôleur moteur filtre sa mesure de vitesse pour atténuer les variations brusques de lecture, puis l’envoie en dixièmes de km/h. La valeur brute `183` représente donc **18,3 km/h**. [Mesures du contrôleur moteur](analyse-mcu/telemetrie-moteur.md)
 
-## Comment la batterie est surveillée
+## Comment le moteur ajuste sa puissance
 
-La batterie contient plusieurs cellules. Sa carte de gestion, appelée **BMS**, surveille notamment leurs tensions, la température et le courant. Elle se sert de ces mesures pour estimer la charge restante et signaler des anomalies. La jauge que tu vois à l’écran correspond à cette estimation.
+Quand tu appuies sur la gâchette, tu demandes au contrôleur de faire avancer la trottinette. Il tient compte du mode de conduite et de la vitesse mesurée pour ajuster la commande du moteur. Il répète ce calcul pendant que tu roules. C’est une **boucle de régulation**. [Traitement côté moteur](analyse-mcu/image-secondaire.md#démarrage-et-traitement-périodique)
 
-## Ce que fait le Bluetooth
+Au freinage, le frein mécanique ralentit la roue par frottement. Le moteur peut aussi freiner en agissant comme une génératrice. La roue l’entraîne et une partie de l’énergie du mouvement peut retourner à la batterie. C’est la **récupération d’énergie**.
 
-La carte de l’écran reçoit les informations de la batterie et du moteur par des liaisons internes. Elle affiche des informations comme la vitesse, le niveau de charge ou un code d’erreur. Avec le Bluetooth, elle transmet aussi des données à l’application Xiaomi Home, qui peut lire l’état de la trottinette et lui envoyer certains réglages.
+## Comment sont calculés la jauge et le trajet
 
-*Pour aller plus loin dans le dépôt.* [Gestion de la batterie](analyse-mcu/image-principale.md) · [Mesures du moteur](analyse-mcu/telemetrie-moteur.md) · [Écran et échanges Bluetooth](analyse-ble/telemetrie-sortante.md)
+Le **BMS** suit la quantité d’électricité qui entre et sort au fil du temps. Il surveille aussi séparément les tensions des cellules. Par exemple, le logiciel conserve la plus basse et la plus haute pour repérer une cellule en dehors de la plage attendue. [Mesures et estimation de la batterie](analyse-mcu/revue-fonctions-principales.md)
+
+La **carte BLE** utilise la vitesse reçue pour l’écran et échantillonne cette mesure pendant le trajet. Elle additionne les petites distances estimées à partir de la vitesse et du temps pour calculer la distance parcourue. L’application Xiaomi Home reçoit notamment des données de batterie et de trajet. Elle peut aussi envoyer certains réglages à la carte BLE, qui les relaie au contrôleur concerné. [Calcul du trajet](analyse-ble/trajet.md) · [Écran et échanges Bluetooth](analyse-ble/telemetrie-sortante.md)
