@@ -37,6 +37,8 @@ Une mesure de débit à 19 200 bauds serait compatible avec les deux voies. Su
 
 ## Interruptions et rôle probable
 
+Les retours immédiats de NMI et SVC et les boucles des trois gestionnaires de défaut ou d’attente ont été vérifiés en émulation. [Vecteurs et trajectoires](exceptions-moteur.md)
+
 | Vecteur | Adresse | Comportement observé et interprétation |
 |---|---|---|
 | IRQ 9 | `0x0FDC` | Incrémente un compteur de deux demi-mots avec retenue lorsque le mot bas passe de `0xFFFF` à zéro. Positionne le drapeau `0x200003C0` et acquitte le statut. L’IRQ 12 efface ce même drapeau avant d’appeler `0x4A18`. |

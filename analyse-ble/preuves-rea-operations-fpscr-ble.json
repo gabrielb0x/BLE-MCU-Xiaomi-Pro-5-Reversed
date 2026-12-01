@@ -1,0 +1,281 @@
+{
+  "releves": [
+    {
+      "evidence_id": "ev_d955c163c065a48e221ec4fb4a567a6368edcdd1a4272a6c12f9eb23d941c2ea",
+      "subject": {
+        "name": "app-decoded.bin",
+        "digest": {
+          "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
+        },
+        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "format": "unknown",
+        "architecture": null
+      },
+      "provider": {
+        "id": "rizin",
+        "name": "Rizin",
+        "version": null
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.reverse-engineering.command-observation",
+      "operation": "execute_rizin_command",
+      "parameters": {
+        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "command": "pd 35 @ 0x8350bc; pd 62 @ 0x83514e; pd 35 @ 0x835206",
+        "asm_arch": "arm",
+        "asm_bits": 16,
+        "asm_cpu": "cortexm",
+        "base_address": "0x0080E000",
+        "command_timeout_ms": 12000,
+        "max_output_bytes": 22000,
+        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "command_arguments": [
+          "-N",
+          "-q",
+          "-e",
+          "scr.color=0",
+          "-a",
+          "arm",
+          "-b",
+          "16",
+          "-e",
+          "asm.cpu=cortexm",
+          "-n",
+          "-m",
+          "0x0080E000",
+          "-c",
+          "pd 35 @ 0x8350bc; pd 62 @ 0x83514e; pd 35 @ 0x835206",
+          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+        ]
+      },
+      "raw_result": {
+        "stdout": "            0x008350bc      push  {r4, lr}\r\n            0x008350be      ldr.w lr, [0x00835300]                     ; [0x835300:4]=0xffc00000\r\n            0x008350c2      adds.w ip, r1, 0x100000\r\n            0x008350c6      adds.w r4, r3, 0x100000\r\n            0x008350ca      tst.w lr, ip, lsl 1\r\n            0x008350ce      it    ne\r\n            0x008350d0      tstne lr, r4, lsl 1\r\n        ,=< 0x008350d4      beq.w 0x835268\r\n        |   0x008350d8      teq.w r1, r3\r\n        |   0x008350dc      it    mi\r\n        |   0x008350de      eormi r3, r3, 0x80000000\r\n       ,==< 0x008350e2      bmi.w 0x8357be\r\n       ||   0x008350e6      subs  r4, r0, r2\r\n       ||   0x008350e8      sbcs.w ip, r1, r3\r\n      ,===< 0x008350ec      bhs   0x8350fa\r\n      |||   0x008350ee      adds  r2, r2, r4\r\n      |||   0x008350f0      adc.w r3, r3, ip\r\n      |||   0x008350f4      subs  r0, r0, r4\r\n      |||   0x008350f6      sbc.w r1, r1, ip\r\n      `---> 0x008350fa      lsr.w r4, r1, 0x14\r\n       ||   0x008350fe      sub.w ip, r4, r3, lsr 20\r\n       ||   0x00835102      bic.w r3, r3, lr, asr 1\r\n       ||   0x00835106      bic.w r1, r1, r4, lsl 20\r\n       ||   0x0083510a      orr   r3, r3, 0x100000\r\n       ||   0x0083510e      rsbs.w lr, ip, 0x20\r\n      ,===< 0x00835112      blo   0x8351bc\r\n      |||   0x00835114      lsr.w lr, r2, ip\r\n      |||   0x00835118      adds.w r0, r0, lr\r\n      |||   0x0083511c      lsr.w lr, r3, ip\r\n      |||   0x00835120      adc.w r1, r1, lr\r\n      |||   0x00835124      rsb.w lr, ip, 0x20\r\n      |||   0x00835128      lsl.w lr, r3, lr\r\n      |||   0x0083512c      adds.w r0, r0, lr\r\n      |||   0x00835130      adcs  r1, r1, 0\r\n      |||   0x00835134      cmp.w r1, 0x100000\r\n        :   0x0083514e      vmrs  ip, fpscr\r\n        :   0x00835152      tst.w ip, 0xc00000\r\n       ,==< 0x00835156      bne   0x835196\r\n       |:   0x00835158      mov.w ip, 0x11\r\n       |:   0x0083515c      teq.w r2, 0\r\n       |:   0x00835160      orr   ip, ip, 0x40000000\r\n      ,===< 0x00835164      bpl.w 0x835bac\r\n      ||:   0x00835168      adds  r0, r0, 1\r\n      ||:   0x0083516a      it    lo\r\n      ||:   0x0083516c      lsllo r2, r2, 1\r\n     ,====< 0x00835170      bne.w 0x835bac\r\n     |||:   0x00835174      cmp   r0, 0\r\n     |||:   0x00835176      ite   ne\r\n     |||:   0x00835178      bicne r0, r0, 1\r\n     |||:   0x0083517c      adceq r1, r1, 0\r\n   ..-----> 0x00835180      lsl.w r3, r1, 1\r\n   ::|||:   0x00835184      cmn.w r3, 0x200000\r\n   ::|||:   0x00835188      itt   hs\r\n   ::|||:   0x0083518a      orrhs ip, ip, 0x10000000\r\n   ::|||:   0x0083518e      subhs r1, r1, 0x60000000\r\n  ,=======< 0x00835192      b.w   0x835bac\r\n  |::||`--> 0x00835196      tst.w r1, 0x80000000\r\n  |::|| :   0x0083519a      ite   pl\r\n  |::|| :   0x0083519c      tstpl ip, 0x800000\r\n  |::|| :   0x008351a0      tstmi ip, 0x400000\r\n  |::|| :   0x008351a4      mov.w ip, 0x11\r\n  |::|| :   0x008351a8      orr   ip, ip, 0x40000000\r\n  |::||,==< 0x008351ac      bne.w 0x835bac\r\n  |::|||:   0x008351b0      adds  r0, r0, 1\r\n  ========< 0x008351b2      blo.w 0x835bac\r\n  |::|||:   0x008351b6      adc   r1, r1, 0\r\n  |`======< 0x008351ba      b     0x835180\r\n  | :|||:   0x008351bc      cmp   r2, 1                                ; 1\r\n  | :|||:   0x008351be      adc.w r2, r3, r3\r\n  | :|||:   0x008351c2      sub.w ip, ip, 0x20\r\n  | :|||:   0x008351c6      rsbs.w lr, ip, 0x1f\r\n  | :|||:   0x008351ca      itee  lo\r\n  | :|||:   0x008351cc      movlo lr, 0\r\n  | :|||:   0x008351d0      lsrhs r3, r3, ip\r\n  | :|||:   0x008351d4      addhs r0, r0, r3\r\n  | :|||:   0x008351d8      adc.w r1, r1, r4, lsl 20\r\n  | :|||:   0x008351dc      cmp.w r4, r1, lsr 20\r\n  | :|||`=< 0x008351e0      beq   0x835142\r\n  | :|||    0x008351e2      sub.w r1, r1, r4, lsl 20\r\n  | :|||    0x008351e6      add.w r1, r1, 0x100000\r\n  | :|||    0x008351ea      lsrs  r1, r1, 1\r\n  | :|||    0x008351ec      rrxs  r0, r0\r\n  | :|||    0x008351f0      lsl.w r2, r2, lr\r\n  | :|||    0x008351f4      orr.w r2, r2, r2, lsl 1\r\n  | :|||    0x008351f8      add.w r1, r1, r4, lsl 20\r\n  | :|||    0x008351fc      rrxs  r2, r2\r\n  | :|||,=< 0x00835200      beq   0x83522a\r\n  | :||||   0x00835202      pop.w {r4, lr}\r\n  | :||||   0x00835206      vmrs  ip, fpscr\r\n  | :||||   0x0083520a      tst.w ip, 0xc00000\r\n  |,======< 0x0083520e      bne   0x835246\r\n  ||:||||   0x00835210      mov.w ip, 0x11\r\n  ||:||||   0x00835214      teq.w r2, 0\r\n  ||:||||   0x00835218      orr   ip, ip, 0x40000000\r\n  ||`=====< 0x0083521c      bpl   0x835180\r\n  || ||||   0x0083521e      adds  r0, r0, 1\r\n  || ||||   0x00835220      it    lo\r\n   ::::::   0x00835206      vmrs  ip, fpscr\r\n   ::::::   0x0083520a      tst.w ip, 0xc00000\r\n  ,=======< 0x0083520e      bne   0x835246\r\n  |::::::   0x00835210      mov.w ip, 0x11\r\n  |::::::   0x00835214      teq.w r2, 0\r\n  |::::::   0x00835218      orr   ip, ip, 0x40000000\r\n  |`======< 0x0083521c      bpl   0x835180\r\n  | :::::   0x0083521e      adds  r0, r0, 1\r\n  | :::::   0x00835220      it    lo\r\n  | :::::   0x00835222      lsllo r2, r2, 1\r\n  | `=====< 0x00835226      bne   0x835180\r\n  |  :::`=< 0x00835228      b     0x835174\r\n  |  :::    0x0083522a      pop.w {r4, lr}\r\n  |  :::    0x0083522e      lsl.w r3, r1, 1\r\n  |  :::    0x00835232      cmn.w r3, 0x200000\r\n  |  :::    0x00835236      it    lo\r\n  |  :::    0x00835238      bxlo  lr\r\n  |  :::    0x0083523a      ldr.w ip, [0x00835304]                     ; [0x835304:4]=0x10000011\r\n  |  :::    0x0083523e      sub.w r1, r1, 0x60000000\r\n  |  :::,=< 0x00835242      b.w   0x835bac\r\n  `-------> 0x00835246      tst.w r1, 0x80000000\r\n     :::|   0x0083524a      ite   pl\r\n     :::|   0x0083524c      tstpl ip, 0x800000\r\n     :::|   0x00835250      tstmi ip, 0x400000\r\n     :::|   0x00835254      mov.w ip, 0x11\r\n     :::|   0x00835258      orr   ip, ip, 0x40000000\r\n     `====< 0x0083525c      bne   0x835180\r\n      ::|   0x0083525e      adds  r0, r0, 1\r\n      `===< 0x00835260      blo   0x835180\r\n       :|   0x00835262      adc   r1, r1, 0\r\n       `==< 0x00835266      b     0x835180\r\n        |   0x00835268      orr   lr, lr, 0x200000\r\n        |   0x0083526c      bics.w r4, lr, r1, lsl 1\r\n        |   0x00835270      it    ne\r\n        |   0x00835272      bicne r4, lr, r3, lsl 1\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 22000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+        "artifact_changed": false
+      },
+      "normalized_result": {
+        "stdout": "            0x008350bc      push  {r4, lr}\r\n            0x008350be      ldr.w lr, [0x00835300]                     ; [0x835300:4]=0xffc00000\r\n            0x008350c2      adds.w ip, r1, 0x100000\r\n            0x008350c6      adds.w r4, r3, 0x100000\r\n            0x008350ca      tst.w lr, ip, lsl 1\r\n            0x008350ce      it    ne\r\n            0x008350d0      tstne lr, r4, lsl 1\r\n        ,=< 0x008350d4      beq.w 0x835268\r\n        |   0x008350d8      teq.w r1, r3\r\n        |   0x008350dc      it    mi\r\n        |   0x008350de      eormi r3, r3, 0x80000000\r\n       ,==< 0x008350e2      bmi.w 0x8357be\r\n       ||   0x008350e6      subs  r4, r0, r2\r\n       ||   0x008350e8      sbcs.w ip, r1, r3\r\n      ,===< 0x008350ec      bhs   0x8350fa\r\n      |||   0x008350ee      adds  r2, r2, r4\r\n      |||   0x008350f0      adc.w r3, r3, ip\r\n      |||   0x008350f4      subs  r0, r0, r4\r\n      |||   0x008350f6      sbc.w r1, r1, ip\r\n      `---> 0x008350fa      lsr.w r4, r1, 0x14\r\n       ||   0x008350fe      sub.w ip, r4, r3, lsr 20\r\n       ||   0x00835102      bic.w r3, r3, lr, asr 1\r\n       ||   0x00835106      bic.w r1, r1, r4, lsl 20\r\n       ||   0x0083510a      orr   r3, r3, 0x100000\r\n       ||   0x0083510e      rsbs.w lr, ip, 0x20\r\n      ,===< 0x00835112      blo   0x8351bc\r\n      |||   0x00835114      lsr.w lr, r2, ip\r\n      |||   0x00835118      adds.w r0, r0, lr\r\n      |||   0x0083511c      lsr.w lr, r3, ip\r\n      |||   0x00835120      adc.w r1, r1, lr\r\n      |||   0x00835124      rsb.w lr, ip, 0x20\r\n      |||   0x00835128      lsl.w lr, r3, lr\r\n      |||   0x0083512c      adds.w r0, r0, lr\r\n      |||   0x00835130      adcs  r1, r1, 0\r\n      |||   0x00835134      cmp.w r1, 0x100000\r\n        :   0x0083514e      vmrs  ip, fpscr\r\n        :   0x00835152      tst.w ip, 0xc00000\r\n       ,==< 0x00835156      bne   0x835196\r\n       |:   0x00835158      mov.w ip, 0x11\r\n       |:   0x0083515c      teq.w r2, 0\r\n       |:   0x00835160      orr   ip, ip, 0x40000000\r\n      ,===< 0x00835164      bpl.w 0x835bac\r\n      ||:   0x00835168      adds  r0, r0, 1\r\n      ||:   0x0083516a      it    lo\r\n      ||:   0x0083516c      lsllo r2, r2, 1\r\n     ,====< 0x00835170      bne.w 0x835bac\r\n     |||:   0x00835174      cmp   r0, 0\r\n     |||:   0x00835176      ite   ne\r\n     |||:   0x00835178      bicne r0, r0, 1\r\n     |||:   0x0083517c      adceq r1, r1, 0\r\n   ..-----> 0x00835180      lsl.w r3, r1, 1\r\n   ::|||:   0x00835184      cmn.w r3, 0x200000\r\n   ::|||:   0x00835188      itt   hs\r\n   ::|||:   0x0083518a      orrhs ip, ip, 0x10000000\r\n   ::|||:   0x0083518e      subhs r1, r1, 0x60000000\r\n  ,=======< 0x00835192      b.w   0x835bac\r\n  |::||`--> 0x00835196      tst.w r1, 0x80000000\r\n  |::|| :   0x0083519a      ite   pl\r\n  |::|| :   0x0083519c      tstpl ip, 0x800000\r\n  |::|| :   0x008351a0      tstmi ip, 0x400000\r\n  |::|| :   0x008351a4      mov.w ip, 0x11\r\n  |::|| :   0x008351a8      orr   ip, ip, 0x40000000\r\n  |::||,==< 0x008351ac      bne.w 0x835bac\r\n  |::|||:   0x008351b0      adds  r0, r0, 1\r\n  ========< 0x008351b2      blo.w 0x835bac\r\n  |::|||:   0x008351b6      adc   r1, r1, 0\r\n  |`======< 0x008351ba      b     0x835180\r\n  | :|||:   0x008351bc      cmp   r2, 1                                ; 1\r\n  | :|||:   0x008351be      adc.w r2, r3, r3\r\n  | :|||:   0x008351c2      sub.w ip, ip, 0x20\r\n  | :|||:   0x008351c6      rsbs.w lr, ip, 0x1f\r\n  | :|||:   0x008351ca      itee  lo\r\n  | :|||:   0x008351cc      movlo lr, 0\r\n  | :|||:   0x008351d0      lsrhs r3, r3, ip\r\n  | :|||:   0x008351d4      addhs r0, r0, r3\r\n  | :|||:   0x008351d8      adc.w r1, r1, r4, lsl 20\r\n  | :|||:   0x008351dc      cmp.w r4, r1, lsr 20\r\n  | :|||`=< 0x008351e0      beq   0x835142\r\n  | :|||    0x008351e2      sub.w r1, r1, r4, lsl 20\r\n  | :|||    0x008351e6      add.w r1, r1, 0x100000\r\n  | :|||    0x008351ea      lsrs  r1, r1, 1\r\n  | :|||    0x008351ec      rrxs  r0, r0\r\n  | :|||    0x008351f0      lsl.w r2, r2, lr\r\n  | :|||    0x008351f4      orr.w r2, r2, r2, lsl 1\r\n  | :|||    0x008351f8      add.w r1, r1, r4, lsl 20\r\n  | :|||    0x008351fc      rrxs  r2, r2\r\n  | :|||,=< 0x00835200      beq   0x83522a\r\n  | :||||   0x00835202      pop.w {r4, lr}\r\n  | :||||   0x00835206      vmrs  ip, fpscr\r\n  | :||||   0x0083520a      tst.w ip, 0xc00000\r\n  |,======< 0x0083520e      bne   0x835246\r\n  ||:||||   0x00835210      mov.w ip, 0x11\r\n  ||:||||   0x00835214      teq.w r2, 0\r\n  ||:||||   0x00835218      orr   ip, ip, 0x40000000\r\n  ||`=====< 0x0083521c      bpl   0x835180\r\n  || ||||   0x0083521e      adds  r0, r0, 1\r\n  || ||||   0x00835220      it    lo\r\n   ::::::   0x00835206      vmrs  ip, fpscr\r\n   ::::::   0x0083520a      tst.w ip, 0xc00000\r\n  ,=======< 0x0083520e      bne   0x835246\r\n  |::::::   0x00835210      mov.w ip, 0x11\r\n  |::::::   0x00835214      teq.w r2, 0\r\n  |::::::   0x00835218      orr   ip, ip, 0x40000000\r\n  |`======< 0x0083521c      bpl   0x835180\r\n  | :::::   0x0083521e      adds  r0, r0, 1\r\n  | :::::   0x00835220      it    lo\r\n  | :::::   0x00835222      lsllo r2, r2, 1\r\n  | `=====< 0x00835226      bne   0x835180\r\n  |  :::`=< 0x00835228      b     0x835174\r\n  |  :::    0x0083522a      pop.w {r4, lr}\r\n  |  :::    0x0083522e      lsl.w r3, r1, 1\r\n  |  :::    0x00835232      cmn.w r3, 0x200000\r\n  |  :::    0x00835236      it    lo\r\n  |  :::    0x00835238      bxlo  lr\r\n  |  :::    0x0083523a      ldr.w ip, [0x00835304]                     ; [0x835304:4]=0x10000011\r\n  |  :::    0x0083523e      sub.w r1, r1, 0x60000000\r\n  |  :::,=< 0x00835242      b.w   0x835bac\r\n  `-------> 0x00835246      tst.w r1, 0x80000000\r\n     :::|   0x0083524a      ite   pl\r\n     :::|   0x0083524c      tstpl ip, 0x800000\r\n     :::|   0x00835250      tstmi ip, 0x400000\r\n     :::|   0x00835254      mov.w ip, 0x11\r\n     :::|   0x00835258      orr   ip, ip, 0x40000000\r\n     `====< 0x0083525c      bne   0x835180\r\n      ::|   0x0083525e      adds  r0, r0, 1\r\n      `===< 0x00835260      blo   0x835180\r\n       :|   0x00835262      adc   r1, r1, 0\r\n       `==< 0x00835266      b     0x835180\r\n        |   0x00835268      orr   lr, lr, 0x200000\r\n        |   0x0083526c      bics.w r4, lr, r1, lsl 1\r\n        |   0x00835270      it    ne\r\n        |   0x00835272      bicne r4, lr, r3, lsl 1\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 22000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+        "artifact_changed": false
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+        "A non-zero process exit is preserved as an observed command result.",
+        "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+        "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+        "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+        "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+      ],
+      "relationship_coverage": null,
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+        }
+      ],
+      "evidence_links": []
+    },
+    {
+      "evidence_id": "ev_79df6bc3090c7cc45063510f6d5c482ad196e7d1ec5b93aeab4f1e7b9469ba3b",
+      "subject": {
+        "name": "app-decoded.bin",
+        "digest": {
+          "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
+        },
+        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "format": "unknown",
+        "architecture": null
+      },
+      "provider": {
+        "id": "rizin",
+        "name": "Rizin",
+        "version": null
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.reverse-engineering.command-observation",
+      "operation": "execute_rizin_command",
+      "parameters": {
+        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "command": "pd 36 @ 0x835794; pd 70 @ 0x83582c",
+        "asm_arch": "arm",
+        "asm_bits": 16,
+        "asm_cpu": "cortexm",
+        "base_address": "0x0080E000",
+        "command_timeout_ms": 12000,
+        "max_output_bytes": 22000,
+        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "command_arguments": [
+          "-N",
+          "-q",
+          "-e",
+          "scr.color=0",
+          "-a",
+          "arm",
+          "-b",
+          "16",
+          "-e",
+          "asm.cpu=cortexm",
+          "-n",
+          "-m",
+          "0x0080E000",
+          "-c",
+          "pd 36 @ 0x835794; pd 70 @ 0x83582c",
+          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+        ]
+      },
+      "raw_result": {
+        "stdout": "        :   0x00835794      push  {r4, lr}\r\n        :   0x00835796      ldr.w lr, [0x00835a2c]                     ; [0x835a2c:4]=0xffc00000\r\n        :   0x0083579a      adds.w ip, r1, 0x100000\r\n        :   0x0083579e      adds.w r4, r3, 0x100000\r\n        :   0x008357a2      tst.w lr, ip, lsl 1\r\n        :   0x008357a6      it    ne\r\n        :   0x008357a8      tstne lr, r4, lsl 1\r\n       ,==< 0x008357ac      beq.w 0x835996\r\n       |:   0x008357b0      teq.w r1, r3\r\n       |:   0x008357b4      it    mi\r\n       |:   0x008357b6      eormi r3, r3, 0x80000000\r\n       |`=< 0x008357ba      bmi.w 0x8350e6\r\n       |    0x008357be      subs  r4, r0, r2\r\n       |    0x008357c0      sbcs.w ip, r1, r3\r\n       |,=< 0x008357c4      bhs   0x8357d6\r\n       ||   0x008357c6      adds  r2, r2, r4\r\n       ||   0x008357c8      eor   ip, ip, 0x80000000\r\n       ||   0x008357cc      adc.w r3, r3, ip\r\n       ||   0x008357d0      subs  r0, r0, r4\r\n       ||   0x008357d2      sbc.w r1, r1, ip\r\n       |`-> 0x008357d6      rsbs  r2, r2, 0\r\n       |    0x008357d8      lsr.w r4, r1, 0x14\r\n       |    0x008357dc      sub.w ip, r4, r3, lsr 20\r\n       |    0x008357e0      bic.w r3, r3, lr, asr 2\r\n       |    0x008357e4      bic.w r1, r1, r4, lsl 20\r\n       |    0x008357e8      rsb   r3, r3, lr, asr 2\r\n       |    0x008357ec      it    lo\r\n       |    0x008357ee      sublo r3, r3, 1\r\n       |    0x008357f0      rsbs.w lr, ip, 0x20\r\n       |,=< 0x008357f4      blo   0x835888\r\n       ||   0x008357f6      lsr.w lr, r2, ip\r\n       ||   0x008357fa      adds.w r0, r0, lr\r\n       ||   0x008357fe      asr.w lr, r3, ip\r\n       ||   0x00835802      adc.w r1, r1, lr\r\n       ||   0x00835806      rsb.w lr, ip, 0x20\r\n       ||   0x0083580a      lsl.w lr, r3, lr\r\n       ::   0x0083582c      vmrs  ip, fpscr\r\n       ::   0x00835830      tst.w ip, 0xc00000\r\n      ,===< 0x00835834      bne   0x835860\r\n      |::   0x00835836      mov.w ip, 0x12\r\n      |::   0x0083583a      teq.w r2, 0\r\n      |::   0x0083583e      orr   ip, ip, 0x40000000\r\n     ,====< 0x00835842      bpl.w 0x835bac\r\n     ||::   0x00835846      adds  r0, r0, 1\r\n     ||::   0x00835848      it    ne\r\n     ||::   0x0083584a      cmpne r2, 0x80000000\r\n    ,=====< 0x0083584e      bne.w 0x835bac\r\n    |||::   0x00835852      cmp   r0, 0\r\n    |||::   0x00835854      ite   eq\r\n    |||::   0x00835856      addeq r1, r1, 1\r\n    |||::   0x00835858      bicne r0, r0, 1\r\n   ,======< 0x0083585c      b.w   0x835bac\r\n   |||`---> 0x00835860      tst.w r1, 0x80000000\r\n   ||| ::   0x00835864      ite   pl\r\n   ||| ::   0x00835866      tstpl ip, 0x800000\r\n   ||| ::   0x0083586a      tstmi ip, 0x400000\r\n   ||| ::   0x0083586e      mov.w ip, 0x12\r\n   ||| ::   0x00835872      orr   ip, ip, 0x40000000\r\n   |||,===< 0x00835876      bne.w 0x835bac\r\n   ||||::   0x0083587a      adds  r0, r0, 1\r\n  ,=======< 0x0083587c      bne.w 0x835bac\r\n  |||||::   0x00835880      adc   r1, r1, 0\r\n  ========< 0x00835884      b.w   0x835bac\r\n  |||||::   0x00835888      adds.w lr, r2, r2\r\n  |||||::   0x0083588c      adc.w r2, r3, r3\r\n  |||||::   0x00835890      it    ne\r\n  |||||::   0x00835892      movne lr, 1\r\n  |||||::   0x00835896      orr.w r2, lr, r2, lsl 1\r\n  |||||::   0x0083589a      sub.w ip, ip, 0x20\r\n  |||||::   0x0083589e      rsbs.w lr, ip, 0x1e\r\n  ========< 0x008358a2      bls   0x83593c\r\n  |||||::   0x008358a4      asr.w lr, r3, ip\r\n  |||||::   0x008358a8      adds.w r0, r0, lr\r\n  |||||::   0x008358ac      adcs  r1, r1, 0xffffffff\r\n  |||||::   0x008358b0      rsb.w lr, ip, 0x1e\r\n  |||||:`=< 0x008358b4      bpl   0x83581c\r\n  |||||:    0x008358b6      add.w lr, lr, 1\r\n  |||||:    0x008358ba      lsls.w lr, r2, lr\r\n  |||||:    0x008358be      adcs  r0, r0\r\n  |||||:    0x008358c0      adc.w r1, r1, r1\r\n  |||||:    0x008358c4      add.w ip, r1, r4, lsl 21\r\n  |||||:    0x008358c8      lsrs.w ip, ip, 0x15\r\n  |||||:,=< 0x008358cc      bls   0x8358dc\r\n  |||||:|   0x008358ce      movs.w r2, lr\r\n  |||||:|   0x008358d2      add.w r1, r1, r4, lsl 20\r\n  |||||:|   0x008358d6      pop.w {r4, lr}\r\n  |||||`==< 0x008358da      b     0x835828\r\n  |||||,`-> 0x008358dc      bhs   0x835956\r\n  ||||||    0x008358de      lsr.w ip, r4, 0xb\r\n  ||||||    0x008358e2      adds.w r1, r1, 0x200000\r\n  ||||||    0x008358e6      bic   r4, r4, 0x800\r\n  ||||||,=< 0x008358ea      beq   0x835922\r\n  |||||||   0x008358ec      clz   r2, r1\r\n  |||||||   0x008358f0      subs  r2, 0xb\r\n  |||||||   0x008358f2      subs  r4, r4, r2\r\n  |||||||   0x008358f4      subs  r4, r4, 2\r\n  |||||||   0x008358f6      rsbs.w r3, r2, 0x20\r\n  |||||||   0x008358fa      lsls  r1, r2\r\n  |||||||   0x008358fc      lsrs.w r3, r0, r3\r\n  |||||||   0x00835900      orrs  r1, r3\r\n  |||||||   0x00835902      lsls  r0, r2\r\n  |||||||   0x00835904      add.w r1, r1, ip, lsl 31\r\n  |||||||   0x00835908      cmp   r4, 0\r\n  |||||||   0x0083590a      add.w r1, r1, r4, lsl 20\r\n  |||||||   0x0083590e      pop.w {r4, lr}\r\n  |||||||   0x00835912      it    ge\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 22000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+        "artifact_changed": false
+      },
+      "normalized_result": {
+        "stdout": "        :   0x00835794      push  {r4, lr}\r\n        :   0x00835796      ldr.w lr, [0x00835a2c]                     ; [0x835a2c:4]=0xffc00000\r\n        :   0x0083579a      adds.w ip, r1, 0x100000\r\n        :   0x0083579e      adds.w r4, r3, 0x100000\r\n        :   0x008357a2      tst.w lr, ip, lsl 1\r\n        :   0x008357a6      it    ne\r\n        :   0x008357a8      tstne lr, r4, lsl 1\r\n       ,==< 0x008357ac      beq.w 0x835996\r\n       |:   0x008357b0      teq.w r1, r3\r\n       |:   0x008357b4      it    mi\r\n       |:   0x008357b6      eormi r3, r3, 0x80000000\r\n       |`=< 0x008357ba      bmi.w 0x8350e6\r\n       |    0x008357be      subs  r4, r0, r2\r\n       |    0x008357c0      sbcs.w ip, r1, r3\r\n       |,=< 0x008357c4      bhs   0x8357d6\r\n       ||   0x008357c6      adds  r2, r2, r4\r\n       ||   0x008357c8      eor   ip, ip, 0x80000000\r\n       ||   0x008357cc      adc.w r3, r3, ip\r\n       ||   0x008357d0      subs  r0, r0, r4\r\n       ||   0x008357d2      sbc.w r1, r1, ip\r\n       |`-> 0x008357d6      rsbs  r2, r2, 0\r\n       |    0x008357d8      lsr.w r4, r1, 0x14\r\n       |    0x008357dc      sub.w ip, r4, r3, lsr 20\r\n       |    0x008357e0      bic.w r3, r3, lr, asr 2\r\n       |    0x008357e4      bic.w r1, r1, r4, lsl 20\r\n       |    0x008357e8      rsb   r3, r3, lr, asr 2\r\n       |    0x008357ec      it    lo\r\n       |    0x008357ee      sublo r3, r3, 1\r\n       |    0x008357f0      rsbs.w lr, ip, 0x20\r\n       |,=< 0x008357f4      blo   0x835888\r\n       ||   0x008357f6      lsr.w lr, r2, ip\r\n       ||   0x008357fa      adds.w r0, r0, lr\r\n       ||   0x008357fe      asr.w lr, r3, ip\r\n       ||   0x00835802      adc.w r1, r1, lr\r\n       ||   0x00835806      rsb.w lr, ip, 0x20\r\n       ||   0x0083580a      lsl.w lr, r3, lr\r\n       ::   0x0083582c      vmrs  ip, fpscr\r\n       ::   0x00835830      tst.w ip, 0xc00000\r\n      ,===< 0x00835834      bne   0x835860\r\n      |::   0x00835836      mov.w ip, 0x12\r\n      |::   0x0083583a      teq.w r2, 0\r\n      |::   0x0083583e      orr   ip, ip, 0x40000000\r\n     ,====< 0x00835842      bpl.w 0x835bac\r\n     ||::   0x00835846      adds  r0, r0, 1\r\n     ||::   0x00835848      it    ne\r\n     ||::   0x0083584a      cmpne r2, 0x80000000\r\n    ,=====< 0x0083584e      bne.w 0x835bac\r\n    |||::   0x00835852      cmp   r0, 0\r\n    |||::   0x00835854      ite   eq\r\n    |||::   0x00835856      addeq r1, r1, 1\r\n    |||::   0x00835858      bicne r0, r0, 1\r\n   ,======< 0x0083585c      b.w   0x835bac\r\n   |||`---> 0x00835860      tst.w r1, 0x80000000\r\n   ||| ::   0x00835864      ite   pl\r\n   ||| ::   0x00835866      tstpl ip, 0x800000\r\n   ||| ::   0x0083586a      tstmi ip, 0x400000\r\n   ||| ::   0x0083586e      mov.w ip, 0x12\r\n   ||| ::   0x00835872      orr   ip, ip, 0x40000000\r\n   |||,===< 0x00835876      bne.w 0x835bac\r\n   ||||::   0x0083587a      adds  r0, r0, 1\r\n  ,=======< 0x0083587c      bne.w 0x835bac\r\n  |||||::   0x00835880      adc   r1, r1, 0\r\n  ========< 0x00835884      b.w   0x835bac\r\n  |||||::   0x00835888      adds.w lr, r2, r2\r\n  |||||::   0x0083588c      adc.w r2, r3, r3\r\n  |||||::   0x00835890      it    ne\r\n  |||||::   0x00835892      movne lr, 1\r\n  |||||::   0x00835896      orr.w r2, lr, r2, lsl 1\r\n  |||||::   0x0083589a      sub.w ip, ip, 0x20\r\n  |||||::   0x0083589e      rsbs.w lr, ip, 0x1e\r\n  ========< 0x008358a2      bls   0x83593c\r\n  |||||::   0x008358a4      asr.w lr, r3, ip\r\n  |||||::   0x008358a8      adds.w r0, r0, lr\r\n  |||||::   0x008358ac      adcs  r1, r1, 0xffffffff\r\n  |||||::   0x008358b0      rsb.w lr, ip, 0x1e\r\n  |||||:`=< 0x008358b4      bpl   0x83581c\r\n  |||||:    0x008358b6      add.w lr, lr, 1\r\n  |||||:    0x008358ba      lsls.w lr, r2, lr\r\n  |||||:    0x008358be      adcs  r0, r0\r\n  |||||:    0x008358c0      adc.w r1, r1, r1\r\n  |||||:    0x008358c4      add.w ip, r1, r4, lsl 21\r\n  |||||:    0x008358c8      lsrs.w ip, ip, 0x15\r\n  |||||:,=< 0x008358cc      bls   0x8358dc\r\n  |||||:|   0x008358ce      movs.w r2, lr\r\n  |||||:|   0x008358d2      add.w r1, r1, r4, lsl 20\r\n  |||||:|   0x008358d6      pop.w {r4, lr}\r\n  |||||`==< 0x008358da      b     0x835828\r\n  |||||,`-> 0x008358dc      bhs   0x835956\r\n  ||||||    0x008358de      lsr.w ip, r4, 0xb\r\n  ||||||    0x008358e2      adds.w r1, r1, 0x200000\r\n  ||||||    0x008358e6      bic   r4, r4, 0x800\r\n  ||||||,=< 0x008358ea      beq   0x835922\r\n  |||||||   0x008358ec      clz   r2, r1\r\n  |||||||   0x008358f0      subs  r2, 0xb\r\n  |||||||   0x008358f2      subs  r4, r4, r2\r\n  |||||||   0x008358f4      subs  r4, r4, 2\r\n  |||||||   0x008358f6      rsbs.w r3, r2, 0x20\r\n  |||||||   0x008358fa      lsls  r1, r2\r\n  |||||||   0x008358fc      lsrs.w r3, r0, r3\r\n  |||||||   0x00835900      orrs  r1, r3\r\n  |||||||   0x00835902      lsls  r0, r2\r\n  |||||||   0x00835904      add.w r1, r1, ip, lsl 31\r\n  |||||||   0x00835908      cmp   r4, 0\r\n  |||||||   0x0083590a      add.w r1, r1, r4, lsl 20\r\n  |||||||   0x0083590e      pop.w {r4, lr}\r\n  |||||||   0x00835912      it    ge\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 22000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+        "artifact_changed": false
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+        "A non-zero process exit is preserved as an observed command result.",
+        "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+        "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+        "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+        "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+      ],
+      "relationship_coverage": null,
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+        }
+      ],
+      "evidence_links": []
+    },
+    {
+      "evidence_id": "ev_49699cffdb9274f0fe5f20d1f54c9ce18144ba995b2d2c5ab6c2a85b1310071f",
+      "subject": {
+        "name": "app-decoded.bin",
+        "digest": {
+          "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
+        },
+        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "format": "unknown",
+        "architecture": null
+      },
+      "provider": {
+        "id": "rizin",
+        "name": "Rizin",
+        "version": null
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.reverse-engineering.command-observation",
+      "operation": "execute_rizin_command",
+      "parameters": {
+        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "command": "pd 89 @ 0x835454; pd 60 @ 0x835598",
+        "asm_arch": "arm",
+        "asm_bits": 16,
+        "asm_cpu": "cortexm",
+        "base_address": "0x0080E000",
+        "command_timeout_ms": 12000,
+        "max_output_bytes": 22000,
+        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "command_arguments": [
+          "-N",
+          "-q",
+          "-e",
+          "scr.color=0",
+          "-a",
+          "arm",
+          "-b",
+          "16",
+          "-e",
+          "asm.cpu=cortexm",
+          "-n",
+          "-m",
+          "0x0080E000",
+          "-c",
+          "pd 89 @ 0x835454; pd 60 @ 0x835598",
+          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+        ]
+      },
+      "raw_result": {
+        "stdout": "            0x00835454      ldr.w ip, [0x0083560c]                     ; [0x83560c:4]=0x7ff0000\r\n            0x00835458      push  {r4, r5, r6, lr}\r\n            0x0083545a      ands.w lr, ip, r1, lsr 4\r\n            0x0083545e      ittt  ne\r\n            0x00835460      andne r5, ip, r3, lsr 4\r\n            0x00835464      teqne lr, ip\r\n            0x00835468      teqne r5, ip\r\n        ,=< 0x0083546c      beq.w 0x835598\r\n        |   0x00835470      eor.w r4, r1, r3\r\n        |   0x00835474      bic.w r1, r1, ip, lsl 5\r\n        |   0x00835478      orr.w lr, lr, r4, lsr 31\r\n        |   0x0083547c      bic.w r3, r3, ip, lsl 5\r\n        |   0x00835480      add   lr, r5\r\n        |   0x00835482      orr   r1, r1, 0x100000\r\n        |   0x00835486      orr   r3, r3, 0x100000\r\n        |   0x0083548a      umull r4, ip, r1, r2\r\n        |   0x0083548e      umull r6, r5, r0, r3\r\n        |   0x00835492      sub.w lr, lr, 0x3fc0000\r\n        |   0x00835496      adds  r6, r6, r4\r\n        |   0x00835498      adcs.w r5, r5, ip\r\n        |   0x0083549c      umull r4, ip, r1, r3\r\n        |   0x008354a0      adc   r3, ip, 0\r\n        |   0x008354a4      umull r1, ip, r0, r2\r\n        |   0x008354a8      adds.w r6, r6, ip\r\n        |   0x008354ac      adcs  r5, r4\r\n        |   0x008354ae      adcs  r3, r3, 0\r\n        |   0x008354b2      tst   r1, r1\r\n        |   0x008354b4      it    ne\r\n        |   0x008354b6      orrne r6, r6, 1\r\n        |   0x008354ba      tst.w r3, 0x200                            ; 512\r\n       ,==< 0x008354be      bne   0x8354d8\r\n       ||   0x008354c0      lsl.w r1, r3, 0xc\r\n       ||   0x008354c4      lsl.w r0, r5, 0xc\r\n       ||   0x008354c8      lsls  r4, r6, 0xc\r\n       ||   0x008354ca      orr.w r1, r1, r5, lsr 20\r\n       ||   0x008354ce      orr.w r0, r0, r6, lsr 20\r\n       ||   0x008354d2      mvn   r2, 3\r\n      ,===< 0x008354d6      b     0x8354ee\r\n      |`--> 0x008354d8      lsl.w r1, r3, 0xb\r\n      | |   0x008354dc      lsl.w r0, r5, 0xb\r\n      | |   0x008354e0      lsls  r4, r6, 0xb\r\n      | |   0x008354e2      orr.w r1, r1, r5, lsr 21\r\n      | |   0x008354e6      orr.w r0, r0, r6, lsr 21\r\n      | |   0x008354ea      mvn   r2, 2\r\n      `---> 0x008354ee      mov   r6, r4\r\n        |   0x008354f0      add.w r2, r2, lr, asr 16\r\n        |   0x008354f4      add.w r5, r1, r2, lsl 20\r\n        |   0x008354f8      eor.w r1, r5, lr, lsl 31\r\n       ,==< 0x008354fc      beq   0x83554e\r\n       ||   0x008354fe      vmrs  ip, fpscr\r\n       ||   0x00835502      mov   r5, r0\r\n       ||   0x00835504      ands  ip, ip, 0xc00000\r\n      ,===< 0x00835508      bne   0x835534\r\n      |||   0x0083550a      lsls.w ip, r4, 1\r\n      |||   0x0083550e      it    ne\r\n      |||   0x00835510      bicne r4, r4, 0x80000000\r\n      |||   0x00835514      adcs  r0, r0, 0\r\n      |||   0x00835518      adc   r1, r1, 0\r\n      |||   0x0083551c      bic.w r0, r0, r4, lsr 31\r\n     .----> 0x00835520      movw  ip, 0x7fd\r\n     :|||   0x00835524      cmp   r2, ip\r\n    ,=====< 0x00835526      bhs   0x835558\r\n    |:|||   0x00835528      pop.w {r4, r5, r6, lr}\r\n    |:|||   0x0083552c      ldr.w ip, [0x00835610]                     ; [0x835610:4]=0x40000013\r\n   ,======< 0x00835530      b.w   0x835bac\r\n   ||:`---> 0x00835534      lsls.w r4, lr, 0x1f\r\n   ||: ||   0x00835538      ite   pl\r\n   ||: ||   0x0083553a      tstpl ip, 0x800000\r\n   ||: ||   0x0083553e      tstmi ip, 0x400000\r\n   ||: ||   0x00835542      it    eq\r\n   ||: ||   0x00835544      addeq r0, r0, 1\r\n   ||: ||   0x00835548      adc   r1, r1, 0\r\n   ||`====< 0x0083554c      b     0x835520\r\n   ||  `--> 0x0083554e      movw  ip, 0x7fe\r\n   ||   |   0x00835552      cmp   r2, ip\r\n   ||   |   0x00835554      bhs   0x835560\r\n   ||   |   0x00835556      pop   {r4, r5, r6, pc}\r\n   |`-----> 0x00835558      it    eq\r\n   |    |   0x0083555a      tsteq r1, 0x100000\r\n   |    |   0x0083555e      beq   0x835528\r\n   |    |   0x00835560      cmp   r0, r5\r\n   |    |   0x00835562      ite   ne\r\n   |    |   0x00835564      movne r4, 0x40000000\r\n   |    |   0x00835568      moveq r4, 0xc0000000\r\n   |    |   0x0083556c      cmp   r6, 0\r\n   |    |   0x0083556e      it    eq\r\n   |    |   0x00835570      moveq r4, 0\r\n   |    |   0x00835572      cmp.w lr, 0x4000000\r\n   |    |   0x00835576      it    le\r\n        :   0x00835598      teq.w lr, ip\r\n        :   0x0083559c      and.w r5, ip, r3, lsr 4\r\n        :   0x008355a0      it    ne\r\n        :   0x008355a2      teqne r5, ip\r\n       ,==< 0x008355a6      beq   0x8355dc\r\n       |:   0x008355a8      teq.w r1, r3\r\n       |:   0x008355ac      it    mi\r\n       |:   0x008355ae      orrmi lr, lr, 1\r\n       |:   0x008355b2      orrs.w r4, r0, r1, lsl 1\r\n       |:   0x008355b6      it    ne\r\n       |:   0x008355b8      orrne r4, r2, r3, lsl 1\r\n      ,===< 0x008355bc      beq   0x8355d2\r\n      ||:   0x008355be      bl    0x835716\r\n      ||:   0x008355c2      adds  r4, r4, r5\r\n      ||:   0x008355c4      eor.w r6, r6, r6, lsl 1\r\n      ||:   0x008355c8      lsl.w lr, r4, 0x10\r\n      ||:   0x008355cc      orr.w lr, lr, r6, lsr 31\r\n      ||`=< 0x008355d0      b     0x83548a\r\n      `---> 0x008355d2      lsl.w r1, lr, 0x1f\r\n       |    0x008355d6      mov.w r0, 0\r\n       |    0x008355da      pop   {r4, r5, r6, pc}\r\n       `--> 0x008355dc      bl    0x835614\r\n            0x008355e0      lsls  r1, r1, 2\r\n            0x008355e2      subs  r6, 1\r\n            0x008355e4      movs  r3, r2\r\n            0x008355e6      lsls  r0, r0, 0x10\r\n        ,=< 0x008355e8      b.w   0x8355f6\r\n       ,==< 0x008355ec      b.w   0x8355fe\r\n       ||   0x008355f0      orrs.w ip, r2, r3, lsl 1\r\n      ,===< 0x008355f4      beq   0x835604\r\n     .--`-> 0x008355f6      eor.w r1, r1, r3\r\n     :||,=< 0x008355fa      b.w   0x835786\r\n     :|`--> 0x008355fe      orrs.w ip, r0, r1, lsl 1\r\n     `====< 0x00835602      bne   0x8355f6\r\n      `---> 0x00835604      ldr.w ip, [0x008355e4]                     ; [0x8355e4:4]=0x4000013\r\n       ,==< 0x00835608      b.w   0x835bac\r\n       ||   0x0083560c      movs  r0, r0\r\n       ||   0x0083560e      lsls  r7, r7, 0x1f\r\n       ||   0x00835610      movs  r3, r2\r\n       ||   0x00835612      ands  r0, r0\r\n       ||   0x00835614      add.w lr, lr, 2\r\n       ||   0x00835618      bic   lr, lr, 3\r\n       ||   0x0083561c      cmp   r0, 1                                ; 1\r\n       ||   0x0083561e      ldr   r6, [lr], 8\r\n       ||   0x00835622      adc.w r4, r1, r1\r\n       ||   0x00835626      adds.w r4, r4, 0x200000\r\n       ||   0x0083562a      it    ne\r\n       ||   0x0083562c      cmpne r4, 0x100000\r\n      ,===< 0x00835630      blo   0x83567a\r\n      |||   0x00835632      tst   r6, r6\r\n     ,====< 0x00835634      bmi   0x835648\r\n     ||||   0x00835636      cmp   r2, 1                                ; 1\r\n     ||||   0x00835638      adc.w r5, r3, r3\r\n     ||||   0x0083563c      adds.w r5, r5, 0x200000\r\n     ||||   0x00835640      it    ne\r\n     ||||   0x00835642      cmpne r5, 0x100000\r\n    ,=====< 0x00835646      blo   0x83567a\r\n    |`----> 0x00835648      add.w ip, r1, r1\r\n    | |||   0x0083564c      cmn.w ip, 0x100000\r\n    |,====< 0x00835650      bhs   0x835680\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 22000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+        "artifact_changed": false
+      },
+      "normalized_result": {
+        "stdout": "            0x00835454      ldr.w ip, [0x0083560c]                     ; [0x83560c:4]=0x7ff0000\r\n            0x00835458      push  {r4, r5, r6, lr}\r\n            0x0083545a      ands.w lr, ip, r1, lsr 4\r\n            0x0083545e      ittt  ne\r\n            0x00835460      andne r5, ip, r3, lsr 4\r\n            0x00835464      teqne lr, ip\r\n            0x00835468      teqne r5, ip\r\n        ,=< 0x0083546c      beq.w 0x835598\r\n        |   0x00835470      eor.w r4, r1, r3\r\n        |   0x00835474      bic.w r1, r1, ip, lsl 5\r\n        |   0x00835478      orr.w lr, lr, r4, lsr 31\r\n        |   0x0083547c      bic.w r3, r3, ip, lsl 5\r\n        |   0x00835480      add   lr, r5\r\n        |   0x00835482      orr   r1, r1, 0x100000\r\n        |   0x00835486      orr   r3, r3, 0x100000\r\n        |   0x0083548a      umull r4, ip, r1, r2\r\n        |   0x0083548e      umull r6, r5, r0, r3\r\n        |   0x00835492      sub.w lr, lr, 0x3fc0000\r\n        |   0x00835496      adds  r6, r6, r4\r\n        |   0x00835498      adcs.w r5, r5, ip\r\n        |   0x0083549c      umull r4, ip, r1, r3\r\n        |   0x008354a0      adc   r3, ip, 0\r\n        |   0x008354a4      umull r1, ip, r0, r2\r\n        |   0x008354a8      adds.w r6, r6, ip\r\n        |   0x008354ac      adcs  r5, r4\r\n        |   0x008354ae      adcs  r3, r3, 0\r\n        |   0x008354b2      tst   r1, r1\r\n        |   0x008354b4      it    ne\r\n        |   0x008354b6      orrne r6, r6, 1\r\n        |   0x008354ba      tst.w r3, 0x200                            ; 512\r\n       ,==< 0x008354be      bne   0x8354d8\r\n       ||   0x008354c0      lsl.w r1, r3, 0xc\r\n       ||   0x008354c4      lsl.w r0, r5, 0xc\r\n       ||   0x008354c8      lsls  r4, r6, 0xc\r\n       ||   0x008354ca      orr.w r1, r1, r5, lsr 20\r\n       ||   0x008354ce      orr.w r0, r0, r6, lsr 20\r\n       ||   0x008354d2      mvn   r2, 3\r\n      ,===< 0x008354d6      b     0x8354ee\r\n      |`--> 0x008354d8      lsl.w r1, r3, 0xb\r\n      | |   0x008354dc      lsl.w r0, r5, 0xb\r\n      | |   0x008354e0      lsls  r4, r6, 0xb\r\n      | |   0x008354e2      orr.w r1, r1, r5, lsr 21\r\n      | |   0x008354e6      orr.w r0, r0, r6, lsr 21\r\n      | |   0x008354ea      mvn   r2, 2\r\n      `---> 0x008354ee      mov   r6, r4\r\n        |   0x008354f0      add.w r2, r2, lr, asr 16\r\n        |   0x008354f4      add.w r5, r1, r2, lsl 20\r\n        |   0x008354f8      eor.w r1, r5, lr, lsl 31\r\n       ,==< 0x008354fc      beq   0x83554e\r\n       ||   0x008354fe      vmrs  ip, fpscr\r\n       ||   0x00835502      mov   r5, r0\r\n       ||   0x00835504      ands  ip, ip, 0xc00000\r\n      ,===< 0x00835508      bne   0x835534\r\n      |||   0x0083550a      lsls.w ip, r4, 1\r\n      |||   0x0083550e      it    ne\r\n      |||   0x00835510      bicne r4, r4, 0x80000000\r\n      |||   0x00835514      adcs  r0, r0, 0\r\n      |||   0x00835518      adc   r1, r1, 0\r\n      |||   0x0083551c      bic.w r0, r0, r4, lsr 31\r\n     .----> 0x00835520      movw  ip, 0x7fd\r\n     :|||   0x00835524      cmp   r2, ip\r\n    ,=====< 0x00835526      bhs   0x835558\r\n    |:|||   0x00835528      pop.w {r4, r5, r6, lr}\r\n    |:|||   0x0083552c      ldr.w ip, [0x00835610]                     ; [0x835610:4]=0x40000013\r\n   ,======< 0x00835530      b.w   0x835bac\r\n   ||:`---> 0x00835534      lsls.w r4, lr, 0x1f\r\n   ||: ||   0x00835538      ite   pl\r\n   ||: ||   0x0083553a      tstpl ip, 0x800000\r\n   ||: ||   0x0083553e      tstmi ip, 0x400000\r\n   ||: ||   0x00835542      it    eq\r\n   ||: ||   0x00835544      addeq r0, r0, 1\r\n   ||: ||   0x00835548      adc   r1, r1, 0\r\n   ||`====< 0x0083554c      b     0x835520\r\n   ||  `--> 0x0083554e      movw  ip, 0x7fe\r\n   ||   |   0x00835552      cmp   r2, ip\r\n   ||   |   0x00835554      bhs   0x835560\r\n   ||   |   0x00835556      pop   {r4, r5, r6, pc}\r\n   |`-----> 0x00835558      it    eq\r\n   |    |   0x0083555a      tsteq r1, 0x100000\r\n   |    |   0x0083555e      beq   0x835528\r\n   |    |   0x00835560      cmp   r0, r5\r\n   |    |   0x00835562      ite   ne\r\n   |    |   0x00835564      movne r4, 0x40000000\r\n   |    |   0x00835568      moveq r4, 0xc0000000\r\n   |    |   0x0083556c      cmp   r6, 0\r\n   |    |   0x0083556e      it    eq\r\n   |    |   0x00835570      moveq r4, 0\r\n   |    |   0x00835572      cmp.w lr, 0x4000000\r\n   |    |   0x00835576      it    le\r\n        :   0x00835598      teq.w lr, ip\r\n        :   0x0083559c      and.w r5, ip, r3, lsr 4\r\n        :   0x008355a0      it    ne\r\n        :   0x008355a2      teqne r5, ip\r\n       ,==< 0x008355a6      beq   0x8355dc\r\n       |:   0x008355a8      teq.w r1, r3\r\n       |:   0x008355ac      it    mi\r\n       |:   0x008355ae      orrmi lr, lr, 1\r\n       |:   0x008355b2      orrs.w r4, r0, r1, lsl 1\r\n       |:   0x008355b6      it    ne\r\n       |:   0x008355b8      orrne r4, r2, r3, lsl 1\r\n      ,===< 0x008355bc      beq   0x8355d2\r\n      ||:   0x008355be      bl    0x835716\r\n      ||:   0x008355c2      adds  r4, r4, r5\r\n      ||:   0x008355c4      eor.w r6, r6, r6, lsl 1\r\n      ||:   0x008355c8      lsl.w lr, r4, 0x10\r\n      ||:   0x008355cc      orr.w lr, lr, r6, lsr 31\r\n      ||`=< 0x008355d0      b     0x83548a\r\n      `---> 0x008355d2      lsl.w r1, lr, 0x1f\r\n       |    0x008355d6      mov.w r0, 0\r\n       |    0x008355da      pop   {r4, r5, r6, pc}\r\n       `--> 0x008355dc      bl    0x835614\r\n            0x008355e0      lsls  r1, r1, 2\r\n            0x008355e2      subs  r6, 1\r\n            0x008355e4      movs  r3, r2\r\n            0x008355e6      lsls  r0, r0, 0x10\r\n        ,=< 0x008355e8      b.w   0x8355f6\r\n       ,==< 0x008355ec      b.w   0x8355fe\r\n       ||   0x008355f0      orrs.w ip, r2, r3, lsl 1\r\n      ,===< 0x008355f4      beq   0x835604\r\n     .--`-> 0x008355f6      eor.w r1, r1, r3\r\n     :||,=< 0x008355fa      b.w   0x835786\r\n     :|`--> 0x008355fe      orrs.w ip, r0, r1, lsl 1\r\n     `====< 0x00835602      bne   0x8355f6\r\n      `---> 0x00835604      ldr.w ip, [0x008355e4]                     ; [0x8355e4:4]=0x4000013\r\n       ,==< 0x00835608      b.w   0x835bac\r\n       ||   0x0083560c      movs  r0, r0\r\n       ||   0x0083560e      lsls  r7, r7, 0x1f\r\n       ||   0x00835610      movs  r3, r2\r\n       ||   0x00835612      ands  r0, r0\r\n       ||   0x00835614      add.w lr, lr, 2\r\n       ||   0x00835618      bic   lr, lr, 3\r\n       ||   0x0083561c      cmp   r0, 1                                ; 1\r\n       ||   0x0083561e      ldr   r6, [lr], 8\r\n       ||   0x00835622      adc.w r4, r1, r1\r\n       ||   0x00835626      adds.w r4, r4, 0x200000\r\n       ||   0x0083562a      it    ne\r\n       ||   0x0083562c      cmpne r4, 0x100000\r\n      ,===< 0x00835630      blo   0x83567a\r\n      |||   0x00835632      tst   r6, r6\r\n     ,====< 0x00835634      bmi   0x835648\r\n     ||||   0x00835636      cmp   r2, 1                                ; 1\r\n     ||||   0x00835638      adc.w r5, r3, r3\r\n     ||||   0x0083563c      adds.w r5, r5, 0x200000\r\n     ||||   0x00835640      it    ne\r\n     ||||   0x00835642      cmpne r5, 0x100000\r\n    ,=====< 0x00835646      blo   0x83567a\r\n    |`----> 0x00835648      add.w ip, r1, r1\r\n    | |||   0x0083564c      cmn.w ip, 0x100000\r\n    |,====< 0x00835650      bhs   0x835680\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 22000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+        "artifact_changed": false
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+        "A non-zero process exit is preserved as an observed command result.",
+        "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+        "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+        "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+        "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+      ],
+      "relationship_coverage": null,
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+        }
+      ],
+      "evidence_links": []
+    }
+  ],
+  "comparaisons_par_entree": 137792
+}

@@ -66,3 +66,11 @@ AppPatch	comparee	0x00828B88 0x00815370 0x0081537C 0x0081538C 0x00815550 0x00815
 RomPatch 2	comparee	0x0021800C 0x00218038 0x00218064 0x00218090 0x002180BC 0x002180E8	analyse-ble/rompatch-relais-contextes.md
 MCU moteur	comparee	0x09A8 0x09CC 0x7FEC	analyse-mcu/initialisation-moteur.md
 MCU BMS	comparee	0x08018410 0x0801847C 0x0800E9A8 0x0800AA90 0x0800A938	analyse-mcu/calendrier-bms.md
+AppPatch	comparee	0x0080FA5C 0x0080FB10 0x00827DA4 0x00827DE2 0x00827E38 0x00828004 0x0081597E	analyse-ble/etalon-analogique.md
+AppPatch	entree_comparee	0x0082809A	analyse-ble/etalon-analogique.md
+AppPatch	relue	0x008154AC	analyse-ble/etalon-analogique.md
+AppPatch	comparee	0x008350BC 0x00835794 0x00835454	analyse-ble/arithmetique-logicielle.md
+RomPatch 2	comparee	0x00219226 0x00219284	analyse-ble/rompatch-utilitaires.md
+MCU BMS	comparee	0x0800AE50 0x0800AE70 0x0800AEB4 0x0800AECC 0x0800AEE8 0x0800AF24 0x080102CC 0x08011010 0x08011024 0x08018176 0x0801819E	analyse-mcu/lecture-mesures-bms.md
+MCU moteur	comparee	0x5D80 0x7E64 0x5940 0x796C	analyse-mcu/files-telemetrie-moteur.md
+MCU moteur	comparee	0x45DC 0x4754 0x00DA 0x00DE 0x00E2 0x838C	analyse-mcu/exceptions-moteur.md

@@ -22,12 +22,12 @@ L’estimation retenue est la part des **entrées connues relues individuellemen
 <!-- progression-reverse:debut -->
 | Image | Entrées connues | Avec C | Relues | Comparées en émulation |
 | --- | ---: | ---: | ---: | ---: |
-| AppPatch | 950 | 382 (40,2 %) | 196 (20,6 %) | 90 (9,5 %) |
+| AppPatch | 951 | 386 (40,6 %) | 205 (21,6 %) | 98 (10,3 %) |
 | RomPatch 1 | 168 | 16 (9,5 %) | 13 (7,7 %) | 10 (6,0 %) |
-| RomPatch 2 | 134 | 26 (19,4 %) | 26 (19,4 %) | 25 (18,7 %) |
-| MCU BMS | 778 | 714 (91,8 %) | 136 (17,5 %) | 67 (8,6 %) |
-| MCU moteur | 152 | 138 (90,8 %) | 83 (54,6 %) | 71 (46,7 %) |
-| **Total** | 2182 | 1276 (58,5 %) | 454 (20,8 %) | 263 (12,1 %) |
+| RomPatch 2 | 134 | 28 (20,9 %) | 28 (20,9 %) | 27 (20,1 %) |
+| MCU BMS | 778 | 714 (91,8 %) | 141 (18,1 %) | 78 (10,0 %) |
+| MCU moteur | 152 | 138 (90,8 %) | 90 (59,2 %) | 81 (53,3 %) |
+| **Total** | 2183 | 1282 (58,7 %) | 477 (21,9 %) | 294 (13,5 %) |
 <!-- progression-reverse:fin -->
 
 - **Entrées connues** compte les adresses uniques des index publiés, les entrées supplémentaires du [runtime moteur](analyse-mcu/index-runtime-secondaire.tsv) et les points d’entrée établis dans le suivi. Les sous-branches internes restent rattachées à leur fonction.
@@ -62,6 +62,10 @@ Les copies binaires BLE couvrent les deux sens de recouvrement et la constructio
 La revue de l’AppPatch couvre aussi l’analyse d’entiers, la division décimale et le classement flottant. Le RomPatch 1 relie les adresses RAM aux rappels qui recopient et assemblent des valeurs. Le BMS établit le calcul signé du coefficient thermique avec sa table d’origine. Le moteur donne les 256 coefficients trigonométriques et l’ordre des troncatures en virgule fixe. [Conversions BLE](analyse-ble/conversions-texte.md) · [Tables de rappels BLE](analyse-ble/rompatch-tables-rappels.md) · [Calculs signés BMS](analyse-mcu/entiers-estimation-bms.md) · [Calculs Q15 moteur](analyse-mcu/calculs-q15-moteur.md)
 
 Les mesures analogiques BLE passent par deux filtres à accumulateur et une fenêtre de huit mesures. Six relais du RomPatch 2 montrent comment le contexte de chaque rappel est conservé en RAM. Le calendrier BMS suit le nombre d’heures publié depuis la date de référence. Le moteur couvre le décompactage au démarrage et les transitions du calendrier sur 400 ans. [Mesures analogiques BLE](analyse-ble/filtrage-analogique.md) · [Relais du RomPatch 2](analyse-ble/rompatch-relais-contextes.md) · [Calendrier BMS](analyse-mcu/calendrier-bms.md) · [Initialisation moteur](analyse-mcu/initialisation-moteur.md)
+
+### Lot du 1ᵉʳ décembre 2026
+
+L’AppPatch relie les coefficients d’étalonnage aux échantillons analogiques et reproduit les quatre arrondis des opérations binary64 sans calcul flottant de l’hôte. Le RomPatch 2 distingue le retrait en tête d’un retrait ciblé dans une file circulaire. Le BMS couvre les lectures thermiques et de tension, les recherches sur axes et le calcul sur la grille d’origine à douze par quatre nœuds. Pour le moteur, le pseudo-C couvre les transitions des deux files de télémétrie, le lecteur d’horloge et cinq gestionnaires d’exception. [Étalonnage BLE](analyse-ble/etalon-analogique.md) · [Arrondis binary64](analyse-ble/arithmetique-logicielle.md#opérations-binary64-dans-les-quatre-modes-darrondi) · [Retraits du RomPatch 2](analyse-ble/rompatch-utilitaires.md#retrait-ciblé-et-notification-du-prochain-élément) · [Mesures BMS](analyse-mcu/lecture-mesures-bms.md) · [Files moteur](analyse-mcu/files-telemetrie-moteur.md) · [Exceptions moteur](analyse-mcu/exceptions-moteur.md)
 
 ## Références
 

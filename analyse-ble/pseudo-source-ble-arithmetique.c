@@ -3,21 +3,13 @@
 #include <string.h>
 
 /* Modèle des résultats de l'AppPatch, dans le format d'échange des registres.
- * Les trois opérations binaires utilisent l'arithmétique IEEE 754 de l'hôte
- * avec arrondi au plus proche. Les conversions à état modélisent le FPSCR. */
+ * Les opérations à état reproduisent le registre de contrôle flottant FPSCR. */
 _Static_assert(sizeof(float) == 4 && sizeof(double) == 8 && FLT_RADIX == 2 &&
                FLT_MANT_DIG == 24 && DBL_MANT_DIG == 53, "binary32 et binary64 requis");
 
 static const uint64_t signe64 = UINT64_C(0x8000000000000000);
 static const uint64_t infini64 = UINT64_C(0x7ff0000000000000);
 static const uint64_t silencieux64 = UINT64_C(0x0008000000000000);
-
-static double lire_double(uint64_t bits)
-{
-    double valeur;
-    memcpy(&valeur, &bits, sizeof valeur);
-    return valeur;
-}
 
 static uint64_t bits_double(double valeur)
 {
@@ -269,41 +261,188 @@ uint32_t ble_decomposer_paire_binary64(uint64_t a, uint64_t b, uint64_t signific
     return (uint32_t)((a & signe64) >> 32) | (uint32_t)((b & signe64) >> 33);
 }
 
+#define BIT_IMPLICITE64 (UINT64_C(1) << 52)
+#define SIGNIFICANDE_ETENDU (BIT_IMPLICITE64 << 3)
+
+static ArrondiBle mode_fpscr(uint32_t fpscr)
+{
+    return (ArrondiBle)((fpscr >> FPSCR_POSITION_ARRONDI) & 3);
+}
+
+static uint64_t nan_operandes64(uint64_t a, uint64_t b, uint32_t *fpscr)
+{
+    if (est_nan_signalant64(a) || est_nan_signalant64(b)) {
+        *fpscr |= FPSCR_INVALIDE;
+    }
+    return propager_nan64(a, b);
+}
+
+/* La position basse résume tous les bits perdus pendant l'alignement. */
+static uint64_t decaler_avec_reste(uint64_t mot, unsigned distance)
+{
+    if (distance == 0) {
+        return mot;
+    }
+    if (distance >= 64) {
+        return mot != 0;
+    }
+    const uint64_t masque = (UINT64_C(1) << distance) - 1;
+    return (mot >> distance) | ((mot & masque) != 0);
+}
+
+/* Trois bits sont réservés à l'arrondi. L'exposant est biaisé. */
+static uint64_t composer_binary64(uint64_t signe, int32_t exposant,
+                                  uint64_t significande, uint32_t *fpscr)
+{
+    const ArrondiBle mode = mode_fpscr(*fpscr);
+    const int vers_infini = arrondi_vers_infini(mode, signe != 0);
+    const int subnormal = exposant <= 0;
+    if (subnormal) {
+        if (*fpscr & FPSCR_SUBNORMAUX_NULS) {
+            return signe;
+        }
+        significande = decaler_avec_reste(significande, (unsigned)(1 - exposant));
+        exposant = 1;
+    }
+
+    uint64_t valeur = significande >> 3;
+    const unsigned reste = (unsigned)(significande & 7);
+    if (reste != 0) {
+        *fpscr |= FPSCR_INEXACT;
+        if (subnormal) {
+            *fpscr |= FPSCR_SOUS_DEPASSEMENT;
+        }
+        if (vers_infini || (mode == ARRONDI_PAIR && (reste > 4 || (reste == 4 && (valeur & 1))))) {
+            ++valeur;
+        }
+    }
+    if (valeur == (BIT_IMPLICITE64 << 1)) {
+        ++exposant;
+        valeur >>= 1;
+    }
+    if (exposant >= 0x7ff) {
+        *fpscr |= FPSCR_DEPASSEMENT | FPSCR_INEXACT;
+        return signe | ((vers_infini || mode == ARRONDI_PAIR) ? infini64 : infini64 - 1);
+    }
+    return signe | (((uint64_t)(exposant - 1) << 52) + valeur);
+}
+
+static uint64_t addition_finie64(uint64_t a, uint64_t b, uint32_t *fpscr)
+{
+    if ((a & ~signe64) < (b & ~signe64)) {
+        const uint64_t ordre = a;
+        a = b;
+        b = ordre;
+    }
+    const uint64_t signe = a & signe64;
+    const int signes_opposes = ((a ^ b) & signe64) != 0;
+    if ((a & ~signe64) == 0 || (signes_opposes && (a ^ b) == signe64)) {
+        if (!signes_opposes) {
+            return signe;
+        }
+        return mode_fpscr(*fpscr) == ARRONDI_MOINS_INFINI ? signe64 : 0;
+    }
+    if ((b & ~signe64) == 0) {
+        return (a & ~signe64) < BIT_IMPLICITE64 && (*fpscr & FPSCR_SUBNORMAUX_NULS) ? signe : a;
+    }
+
+    int32_t exp_a, exp_b;
+    uint64_t sig_a = ble_decomposer_binary64(a, &exp_a) << 3;
+    uint64_t sig_b = ble_decomposer_binary64(b, &exp_b) << 3;
+    sig_b = decaler_avec_reste(sig_b, (unsigned)(exp_a - exp_b));
+
+    uint64_t somme = signes_opposes ? sig_a - sig_b : sig_a + sig_b;
+    if (somme >= (SIGNIFICANDE_ETENDU << 1)) {
+        somme = decaler_avec_reste(somme, 1);
+        ++exp_a;
+    } else {
+        while (somme < SIGNIFICANDE_ETENDU) {
+            somme <<= 1;
+            --exp_a;
+        }
+    }
+    return composer_binary64(signe, exp_a, somme, fpscr);
+}
+
 /* 0x008350BC. L'infini de signe opposé produit le NaN silencieux positif. */
-uint64_t ble_addition_binary64(uint64_t a, uint64_t b)
+uint64_t ble_addition_binary64_etat(uint64_t a, uint64_t b, uint32_t *fpscr)
 {
     if (est_nan64(a) || est_nan64(b)) {
-        return propager_nan64(a, b);
+        return nan_operandes64(a, b, fpscr);
     }
     if ((a & ~signe64) == infini64 && (a ^ b) == signe64) {
+        *fpscr |= FPSCR_INVALIDE;
         return infini64 | silencieux64;
     }
-    return bits_double(lire_double(a) + lire_double(b));
+    if ((a & ~signe64) == infini64) {
+        return a;
+    }
+    if ((b & ~signe64) == infini64) {
+        return b;
+    }
+    return addition_finie64(a, b, fpscr);
 }
 
-/* 0x00835794. Les NaN gardent leur signe avant toute inversion du second terme. */
-uint64_t ble_soustraction_binary64(uint64_t a, uint64_t b)
+/* 0x00835794. Les NaN gardent leur signe avant l'inversion du second terme. */
+uint64_t ble_soustraction_binary64_etat(uint64_t a, uint64_t b, uint32_t *fpscr)
 {
     if (est_nan64(a) || est_nan64(b)) {
-        return propager_nan64(a, b);
+        return nan_operandes64(a, b, fpscr);
     }
-    if (a == b && (a & ~signe64) == infini64) {
-        return infini64 | silencieux64;
-    }
-    return bits_double(lire_double(a) - lire_double(b));
+    return ble_addition_binary64_etat(a, b ^ signe64, fpscr);
 }
 
-/* 0x00835454. Le produit de zéro et d'un infini utilise le même NaN. */
-uint64_t ble_produit_binary64(uint64_t a, uint64_t b)
+/* 0x00835454. Le significande exact du produit tient sur 106 bits. */
+uint64_t ble_produit_binary64_etat(uint64_t a, uint64_t b, uint32_t *fpscr)
 {
     if (est_nan64(a) || est_nan64(b)) {
-        return propager_nan64(a, b);
+        return nan_operandes64(a, b, fpscr);
     }
+    const uint64_t signe = (a ^ b) & signe64;
     const uint64_t magnitude_a = a & ~signe64;
     const uint64_t magnitude_b = b & ~signe64;
-    if ((magnitude_a == 0 && magnitude_b == infini64) ||
-        (magnitude_b == 0 && magnitude_a == infini64)) {
-        return infini64 | silencieux64;
+    if (magnitude_a == infini64 || magnitude_b == infini64) {
+        if (magnitude_a == 0 || magnitude_b == 0) {
+            *fpscr |= FPSCR_INVALIDE;
+            return infini64 | silencieux64;
+        }
+        return signe | infini64;
     }
-    return bits_double(lire_double(a) * lire_double(b));
+    if (magnitude_a == 0 || magnitude_b == 0) {
+        return signe;
+    }
+
+    int32_t exp_a, exp_b;
+    const uint64_t sig_a = ble_decomposer_binary64(a, &exp_a);
+    const uint64_t sig_b = ble_decomposer_binary64(b, &exp_b);
+    const uint64_t bas_a = (uint32_t)sig_a;
+    const uint64_t bas_b = (uint32_t)sig_b;
+    const uint64_t haut_a = sig_a >> 32;
+    const uint64_t haut_b = sig_b >> 32;
+    const uint64_t croises = haut_a * bas_b + bas_a * haut_b;
+    const uint64_t bas = bas_a * bas_b;
+    const uint64_t mot_bas = bas + (croises << 32);
+    const uint64_t mot_haut = haut_a * haut_b + (croises >> 32) + (mot_bas < bas);
+    const int retenue = (mot_haut >> 41) != 0;
+    const unsigned distance = 49u + (unsigned)retenue;
+    const uint64_t significande = (mot_haut << (64 - distance)) | decaler_avec_reste(mot_bas, distance);
+    return composer_binary64(signe, exp_a + exp_b - 1023 + retenue, significande, fpscr);
+}
+
+uint64_t ble_addition_binary64(uint64_t a, uint64_t b)
+{
+    uint32_t fpscr = 0;
+    return ble_addition_binary64_etat(a, b, &fpscr);
+}
+
+uint64_t ble_soustraction_binary64(uint64_t a, uint64_t b)
+{
+    uint32_t fpscr = 0;
+    return ble_soustraction_binary64_etat(a, b, &fpscr);
+}
+
+uint64_t ble_produit_binary64(uint64_t a, uint64_t b)
+{
+    uint32_t fpscr = 0;
+    return ble_produit_binary64_etat(a, b, &fpscr);
 }

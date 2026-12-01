@@ -248,6 +248,51 @@ def verifier_fpscr(thumb, dll):
     return resultats
 
 
+def verifier_operations_fpscr(thumb, dll):
+    rng = random.Random(0x835454)
+    signe = 1 << 63
+    limites = (0, 1, 2, (1 << 51) - 1, 1 << 51, (1 << 52) - 1, 1 << 52, (1 << 52) + 1,
+               0x3C90000000000000, 0x3FDFFFFFFFFFFFFF, 0x3FE0000000000000, 0x3FEFFFFFFFFFFFFF,
+               0x3FF0000000000000, 0x3FF0000000000001, 0x4000000000000000,
+               0x7FEFFFFFFFFFFFFE, 0x7FEFFFFFFFFFFFFF, 0x7FF0000000000000, 0x7FF0000000000001,
+               0x7FF8000000000000, 0x7FFF123456789ABC)
+    signes = (*limites, *(v | signe for v in limites))
+    paires = list(product(signes, repeat=2))
+    paires.extend((rng.getrandbits(64), rng.getrandbits(64)) for _ in range(4096))
+    # Exposants proches pour les annulations et les retenues, lointains pour l'arrondi.
+    for _ in range(2048):
+        exposant = rng.randrange(2047)
+        autre = max(0, min(2046, exposant + rng.choice((-54, -53, -52, -1, 0, 1, 52, 53, 54))))
+        paires.append(((exposant << 52) | (rng.getrandbits(1) << 63) | rng.getrandbits(52),
+                       (autre << 52) | (rng.getrandbits(1) << 63) | rng.getrandbits(52)))
+    # Produits autour de la sous-normalité et du dépassement.
+    for somme in (970, 971, 972, 1022, 1023, 1024, 1025, 3068, 3069, 3070, 3071):
+        for _ in range(64):
+            premier = rng.randint(max(0, somme - 2046), min(2046, somme))
+            second = somme - premier
+            paires.append(((premier << 52) | (rng.getrandbits(1) << 63) | rng.getrandbits(52),
+                           (second << 52) | (rng.getrandbits(1) << 63) | rng.getrandbits(52)))
+
+    entier = c.c_uint64
+    modes = tuple(v << 22 for v in range(16))
+    resultats = {}
+    for adresse, operation in ((0x8350BC, "addition"), (0x835794, "soustraction"), (0x835454, "produit")):
+        fn = getattr(dll, f"ble_{operation}_binary64_etat")
+        fn.argtypes = (entier, entier, c.POINTER(c.c_uint32))
+        fn.restype = entier
+        for mode, (a, b) in product(modes, paires):
+            fpscr = mode | rng.choice((0, 1, 2, 8, 16, 0x80, 0xF0000000))
+            mots = mots_arm(a, entier) + mots_arm(b, entier)
+            natif, avant, apres = thumb.executer_etat(adresse, True, fpscr, *mots)
+            etat = c.c_uint32(avant)
+            attendu = fn(a, b, c.byref(etat))
+            assert (natif, apres) == (attendu, etat.value), (
+                hex(adresse), hex(a), hex(b), hex(avant), hex(natif), hex(apres), hex(attendu), hex(etat.value)
+            )
+        resultats[adresse] = len(paires) * len(modes)
+    return resultats
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("modele", type=Path, help="Bibliothèque de pseudo-source-ble-arithmetique.c")
@@ -262,6 +307,10 @@ def main():
     for adresse, cas in etat.items():
         print(f"{adresse:#010x} · résultat et FPSCR · {cas} comparaisons exactes")
     print(f"Total FPSCR {sum(etat.values())} comparaisons exactes")
+    operations = verifier_operations_fpscr(thumb, dll)
+    for adresse, cas in operations.items():
+        print(f"{adresse:#010x} · opération et FPSCR · {cas} comparaisons exactes")
+    print(f"Total opérations avec FPSCR {sum(operations.values())} comparaisons exactes")
 
 
 if __name__ == "__main__":

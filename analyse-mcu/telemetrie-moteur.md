@@ -6,6 +6,8 @@ L’image `SZMC-ES-ZM-0283M` publie deux blocs série ordinaires vers la carte B
 
 La routine `0x7978` produit un bloc dans une file de huit emplacements. La voie série le transmet ensuite depuis le chemin `0x7E64 → 0x796C`. Deux états internes peuvent suspendre la production. Le seuil de chaque publication est comparé à l’âge de sa dernière émission sur un compteur de 64 bits.
 
+Les deux consommateurs de files ont été comparés sur leurs propres temporisations de bloc, les écritures simulées et la progression des index. [Déroulement des files d’émission](files-telemetrie-moteur.md)
+
 | Phase | Effet dans `0x7978` | Phase suivante |
 | --- | --- | --- |
 | 0 | Met immédiatement en file un premier bloc moteur. Initialise les deux horodatages à la valeur du compteur. | 1 |

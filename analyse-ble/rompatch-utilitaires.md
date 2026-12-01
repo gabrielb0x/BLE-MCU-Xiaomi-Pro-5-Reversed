@@ -29,6 +29,19 @@ Les octets de capacité, d’index de lecture, d’index d’écriture et de nom
 
 Un producteur avance l’index d’écriture modulo la capacité uniquement après dépôt. Dans le cas d’une file pleine, il pose quand même le bit d’attente d’un événement jusque-là absent du masque. Un identifiant d’au moins 32 donne un bit nul sur ce décalage Thumb. Le retrait avance l’index de lecture modulo la capacité seulement quand la file contient un élément. Les essais comparent le contenu complet de la mémoire de file et le masque, avec rebouclages, doublons, saturation et capacité nulle. Le producteur indexé est comparé sur l’index 0 repéré chez l’appelant. L’inventaire des files et la signification des identifiants restent ouverts. [Relevés REA](preuves-rea-rompatch-utilitaires.json) · [Reconstruction C](pseudo-source-rompatch-utilitaires.c)
 
+### Retrait ciblé et notification du prochain élément
+
+`0x00219226` retire la tête et renvoie le mot retiré. Il lit ensuite la nouvelle tête ou un deuxième mot de repli quand la file est vide. Une fois la section protégée refermée, il traite ce prochain mot. Son octet bas doit être non négatif en lecture signée. Si le descripteur correspondant porte le bit 26, une seconde section protégée actualise un masque sur un octet. Le rappel final reçoit les deux octets bas du prochain mot.
+
+`0x00219284` recherche un identifiant interprété comme un octet signé. Si la tête correspond, le code utilise le même retrait. S’il trouve l’identifiant plus loin dans la file, il décale les mots suivants, en respectant le rebouclage, et recule l’index d’écriture. Ce chemin réduit le compteur et conserve le masque ainsi que l’index de lecture. Une file vide ou un identifiant absent laisse les données de la file intactes.
+
+Les **8 192 comparaisons supplémentaires** couvrent les files vides, partielles et pleines, ainsi que les retraits en tête et en position intérieure sur des états cohérents. Le vérificateur compare les mots de la file, les masques, la valeur de retour de `0x00219226` et l’ordre des appels. Les deux appels de protection et le rappel final sont simulés. Le rôle du destinataire du rappel reste à établir. [Relevés REA](preuves-rea-rompatch-retrait-file.json) · [Vérificateur](verifier_rompatch_retrait_file.py)
+
+```powershell
+zig cc -std=c11 -O2 -Wall -Wextra -Werror -shared '-Wl,--export-all-symbols' analyse-ble/pseudo-source-rompatch-utilitaires.c -o "$env:TEMP/pro5-rompatch-utilitaires.dll"
+python analyse-ble/verifier_rompatch_retrait_file.py "$env:TEMP/pro5-rompatch-utilitaires.dll"
+```
+
 ## Copie et sélection d’un candidat
 
 - `0x0021874C` recopie un octet à la fois en ordre croissant avec une longueur signée. Avec un recouvrement où la destination commence après la source, les écritures peuvent alimenter les lectures suivantes. Une longueur nulle ou négative ne touche pas la mémoire. Les **35 cas de copie** comparent la mémoire entière, y compris ces recouvrements.

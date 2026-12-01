@@ -15,7 +15,7 @@ Les calculs du trajet et les conversions de l’instantané utilisent une famill
 | `0x00835794` | Soustraction binary64 | La soustraction de deux infinis de même signe donne le NaN canonique. Le signe d’un NaN venant du second argument est préservé. | 33 393 |
 | `0x00835454` | Multiplication binary64 | Le produit d’un infini et de zéro donne le même NaN canonique. | 33 393 |
 
-Pour les trois opérations binaires, la routine choisit le premier NaN signalant dans l’ordre des arguments, sinon le premier NaN silencieux. Elle pose le bit silencieux sur la valeur retenue et conserve le reste de sa représentation. Les deux largeurs conservent le signe de zéro lors d’une conversion flottante. Le pseudo-C rend explicites les décisions liées aux NaN et à la saturation, puis emploie l’arithmétique IEEE 754 de l’hôte pour les calculs finis.
+Pour les trois opérations binaires, la routine choisit le premier NaN signalant dans l’ordre des arguments, sinon le premier NaN silencieux. Elle pose le bit silencieux sur la valeur retenue et conserve le reste de sa représentation. Les deux largeurs conservent le signe de zéro lors d’une conversion flottante. Le pseudo-C modélise les opérations binaires par des calculs entiers sur les représentations.
 
 L’entrée de soustraction à `0x00835794` débute par un prologue après le retour du bloc précédent et un demi-mot d’alignement. Elle est absente de l’inventaire automatique et son usage applicatif reste à établir. Son contrat a été comparé au Thumb en appelant directement ce prologue.
 
@@ -45,7 +45,20 @@ Pour la réduction binary64 → binary32, le mode qui force les subnormaux à z�
 | Infinis signés `0x00835786`, `0x00835F0E` | 2 060 par entrée |
 | Décomposition `0x00835716`, `0x00835780` | 5 506 par entrée |
 
-Les **218 396 comparaisons** de cette campagne ajoutent la vérification du FPSCR et des registres de sortie internes. Les pièges d’exception et les autres modes d’arrondi pour l’addition, la soustraction et la multiplication restent à caractériser. [Résultats et relevés REA](preuves-rea-fpscr-ble.json)
+Les **218 396 comparaisons** de cette campagne ajoutent la vérification du FPSCR et des registres de sortie internes. [Résultats et relevés REA](preuves-rea-fpscr-ble.json)
+
+## Opérations binary64 dans les quatre modes d’arrondi
+
+L’addition et la soustraction alignent les significandes en gardant la trace des bits perdus. Elles additionnent ou retranchent ces significandes selon le signe, puis renormalisent le résultat. Le produit tient sur 106 bits avant l’arrondi. Le pseudo-C le calcule sur deux mots de 64 bits à partir de quatre produits de moitiés. Les trois opérations partagent l’étape qui forme les bits finaux et choisit l’arrondi à partir du FPSCR.
+
+| Cas | Résultat et indicateurs observés |
+| --- | --- |
+| Annulation exacte des opérandes de signes opposés | Zéro négatif en arrondi vers moins l’infini et zéro positif dans les trois autres modes. |
+| NaN signalant ou opération invalide | Indicateur d’opération invalide ajouté. Le NaN d’un opérande garde son signe et sa charge utile. Les combinaisons invalides telles que zéro multiplié par l’infini produisent le NaN positif canonique. |
+| Dépassement | Infini ou plus grand flottant fini selon le signe et l’arrondi. Les indicateurs de dépassement et d’inexactitude accompagnent ce chemin. Si l’arrondi laisse le dernier flottant fini sans dépasser l’exposant, l’essai relève l’inexactitude seule. |
+| Résultat subnormal | Quand FZ vaut 0, un résultat subnormal exact garde les indicateurs existants. Une perte de précision peut ajouter sous-dépassement et inexactitude. Quand FZ vaut 1, ce chemin rend un zéro signé et conserve les indicateurs existants. |
+
+Les **413 376 comparaisons supplémentaires** vérifient les bits du résultat et du FPSCR pour l’addition `0x008350BC`, la soustraction `0x00835794` et le produit `0x00835454`. Chaque entrée couvre 137 792 cas, avec les seize combinaisons des quatre arrondis, de FZ et de DN. Les indicateurs initiaux varient. Les chemins comparés conservent le contenu des NaN même avec DN actif. Les branches de piège d’exception restent hors de ce banc. [Relevés REA](preuves-rea-operations-fpscr-ble.json) · [Vérificateur](verifier_arithmetique_ble.py)
 
 ## Où les calculs sont utilisés
 

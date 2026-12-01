@@ -1,0 +1,389 @@
+{
+  "image_sha256": "f60ef240f120317a2b9c02515ed3393a395e378ca039a7d86c0715a9533a46e3",
+  "releves": [
+    {
+      "evidence_id": "ev_f78dbf6855ffa1173a07a97e95b0434393914bdd86ae3c68aa469ab785f0648a",
+      "subject": {
+        "name": "mcu-primary.bin",
+        "digest": {
+          "sha256": "f60ef240f120317a2b9c02515ed3393a395e378ca039a7d86c0715a9533a46e3"
+        },
+        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin",
+        "format": "unknown",
+        "architecture": null
+      },
+      "provider": {
+        "id": "rizin",
+        "name": "Rizin",
+        "version": null
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.reverse-engineering.command-observation",
+      "operation": "execute_rizin_command",
+      "parameters": {
+        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin",
+        "command": "pD 24 @ 0x0800ae50; pxw 8 @ 0x0800ae68; pD 24 @ 0x0800ae70; pxw 8 @ 0x0800ae88; pD 14 @ 0x0800aeb4; pxw 8 @ 0x0800aec4",
+        "asm_arch": "arm",
+        "asm_bits": 16,
+        "asm_cpu": "cortexm",
+        "base_address": "0x08002000",
+        "command_timeout_ms": 12000,
+        "max_output_bytes": 18000,
+        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "command_arguments": [
+          "-N",
+          "-q",
+          "-e",
+          "scr.color=0",
+          "-a",
+          "arm",
+          "-b",
+          "16",
+          "-e",
+          "asm.cpu=cortexm",
+          "-n",
+          "-m",
+          "0x08002000",
+          "-c",
+          "pD 24 @ 0x0800ae50; pxw 8 @ 0x0800ae68; pD 24 @ 0x0800ae70; pxw 8 @ 0x0800ae88; pD 14 @ 0x0800aeb4; pxw 8 @ 0x0800aec4",
+          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin"
+        ]
+      },
+      "raw_result": {
+        "stdout": "            0x0800ae50      ldr   r0, [0x0800ae68]                     ; [0x800ae68:4]=0x20000fc7\r\n            0x0800ae52      ldrsb.w r1, [r0, 2]\r\n            0x0800ae56      add.w r0, r1, r1, lsl 2\r\n            0x0800ae5a      lsls  r0, r0, 1\r\n            0x0800ae5c      ldr   r2, [0x0800ae6c]                     ; [0x800ae6c:4]=0x2000300f\r\n            0x0800ae5e      strh  r0, [r2]\r\n            0x0800ae60      mov   r0, r2\r\n            0x0800ae62      ldrsh.w r0, [r0]\r\n            0x0800ae66      bx    lr\r\n0x0800ae68  0x20000fc7 0x2000300f                        ... .0. \r\n            0x0800ae70      ldr   r0, [0x0800ae88]                     ; [0x800ae88:4]=0x20000fc7\r\n            0x0800ae72      ldrsb.w r1, [r0, 1]\r\n            0x0800ae76      add.w r0, r1, r1, lsl 2\r\n            0x0800ae7a      lsls  r0, r0, 1\r\n            0x0800ae7c      ldr   r2, [0x0800ae8c]                     ; [0x800ae8c:4]=0x2000300f\r\n            0x0800ae7e      strh  r0, [r2, 2]\r\n            0x0800ae80      mov   r0, r2\r\n            0x0800ae82      ldrsh.w r0, [r0, 2]\r\n            0x0800ae86      bx    lr\r\n0x0800ae88  0x20000fc7 0x2000300f                        ... .0. \r\n            0x0800aeb4      ldr   r0, [0x0800aec4]                     ; [0x800aec4:4]=0x20000a4c\r\n            0x0800aeb6      ldr   r0, [r0]\r\n            0x0800aeb8      ldr   r1, [0x0800aec8]                     ; [0x800aec8:4]=0x20001359\r\n            0x0800aeba      str   r0, [r1, 0x20]\r\n            0x0800aebc      mov   r0, r1\r\n            0x0800aebe      ldr   r0, [r0, 0x20]\r\n            0x0800aec0      bx    lr\r\n0x0800aec4  0x20000a4c 0x20001359                        L.. Y.. \r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 18000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "f60ef240f120317a2b9c02515ed3393a395e378ca039a7d86c0715a9533a46e3",
+        "artifact_changed": false
+      },
+      "normalized_result": {
+        "stdout": "            0x0800ae50      ldr   r0, [0x0800ae68]                     ; [0x800ae68:4]=0x20000fc7\r\n            0x0800ae52      ldrsb.w r1, [r0, 2]\r\n            0x0800ae56      add.w r0, r1, r1, lsl 2\r\n            0x0800ae5a      lsls  r0, r0, 1\r\n            0x0800ae5c      ldr   r2, [0x0800ae6c]                     ; [0x800ae6c:4]=0x2000300f\r\n            0x0800ae5e      strh  r0, [r2]\r\n            0x0800ae60      mov   r0, r2\r\n            0x0800ae62      ldrsh.w r0, [r0]\r\n            0x0800ae66      bx    lr\r\n0x0800ae68  0x20000fc7 0x2000300f                        ... .0. \r\n            0x0800ae70      ldr   r0, [0x0800ae88]                     ; [0x800ae88:4]=0x20000fc7\r\n            0x0800ae72      ldrsb.w r1, [r0, 1]\r\n            0x0800ae76      add.w r0, r1, r1, lsl 2\r\n            0x0800ae7a      lsls  r0, r0, 1\r\n            0x0800ae7c      ldr   r2, [0x0800ae8c]                     ; [0x800ae8c:4]=0x2000300f\r\n            0x0800ae7e      strh  r0, [r2, 2]\r\n            0x0800ae80      mov   r0, r2\r\n            0x0800ae82      ldrsh.w r0, [r0, 2]\r\n            0x0800ae86      bx    lr\r\n0x0800ae88  0x20000fc7 0x2000300f                        ... .0. \r\n            0x0800aeb4      ldr   r0, [0x0800aec4]                     ; [0x800aec4:4]=0x20000a4c\r\n            0x0800aeb6      ldr   r0, [r0]\r\n            0x0800aeb8      ldr   r1, [0x0800aec8]                     ; [0x800aec8:4]=0x20001359\r\n            0x0800aeba      str   r0, [r1, 0x20]\r\n            0x0800aebc      mov   r0, r1\r\n            0x0800aebe      ldr   r0, [r0, 0x20]\r\n            0x0800aec0      bx    lr\r\n0x0800aec4  0x20000a4c 0x20001359                        L.. Y.. \r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 18000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "f60ef240f120317a2b9c02515ed3393a395e378ca039a7d86c0715a9533a46e3",
+        "artifact_changed": false
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+        "A non-zero process exit is preserved as an observed command result.",
+        "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+        "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+        "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+        "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+      ],
+      "relationship_coverage": null,
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin"
+        }
+      ],
+      "evidence_links": []
+    },
+    {
+      "evidence_id": "ev_5f772371f1ffd74e6426e3f008b1be348a3fa2fda7b16f15129456deeb8e3ed2",
+      "subject": {
+        "name": "mcu-primary.bin",
+        "digest": {
+          "sha256": "f60ef240f120317a2b9c02515ed3393a395e378ca039a7d86c0715a9533a46e3"
+        },
+        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin",
+        "format": "unknown",
+        "architecture": null
+      },
+      "provider": {
+        "id": "rizin",
+        "name": "Rizin",
+        "version": null
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.reverse-engineering.command-observation",
+      "operation": "execute_rizin_command",
+      "parameters": {
+        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin",
+        "command": "pD 18 @ 0x0800aecc; pxw 8 @ 0x0800aee0; pD 18 @ 0x0800aee8; pxw 8 @ 0x0800aefc; pD 18 @ 0x0800af24; pxw 8 @ 0x0800af38",
+        "asm_arch": "arm",
+        "asm_bits": 16,
+        "asm_cpu": "cortexm",
+        "base_address": "0x08002000",
+        "command_timeout_ms": 12000,
+        "max_output_bytes": 18000,
+        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "command_arguments": [
+          "-N",
+          "-q",
+          "-e",
+          "scr.color=0",
+          "-a",
+          "arm",
+          "-b",
+          "16",
+          "-e",
+          "asm.cpu=cortexm",
+          "-n",
+          "-m",
+          "0x08002000",
+          "-c",
+          "pD 18 @ 0x0800aecc; pxw 8 @ 0x0800aee0; pD 18 @ 0x0800aee8; pxw 8 @ 0x0800aefc; pD 18 @ 0x0800af24; pxw 8 @ 0x0800af38",
+          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin"
+        ]
+      },
+      "raw_result": {
+        "stdout": "            0x0800aecc      ldr   r0, [0x0800aee0]                     ; [0x800aee0:4]=0x20000f95\r\n            0x0800aece      ldrh  r0, [r0, 8]\r\n            0x0800aed0      ldr   r1, [0x0800aee4]                     ; [0x800aee4:4]=0x20001359\r\n            0x0800aed2      strh.w r0, [r1, 1]\r\n            0x0800aed6      mov   r0, r1\r\n            0x0800aed8      ldrh.w r0, [r0, 1]\r\n            0x0800aedc      bx    lr\r\n0x0800aee0  0x20000f95 0x20001359                        ... Y.. \r\n            0x0800aee8      ldr   r0, [0x0800aefc]                     ; [0x800aefc:4]=0x20000f95\r\n            0x0800aeea      ldrh  r0, [r0, 6]\r\n            0x0800aeec      ldr   r1, [0x0800af00]                     ; [0x800af00:4]=0x20001359\r\n            0x0800aeee      strh.w r0, [r1, 3]\r\n            0x0800aef2      mov   r0, r1\r\n            0x0800aef4      ldrh.w r0, [r0, 3]\r\n            0x0800aef8      bx    lr\r\n0x0800aefc  0x20000f95 0x20001359                        ... Y.. \r\n            0x0800af24      ldr   r0, [0x0800af38]                     ; [0x800af38:4]=0x20000fbb\r\n            0x0800af26      ldr   r0, [r0]\r\n            0x0800af28      ldr   r1, [0x0800af3c]                     ; [0x800af3c:4]=0x20001359\r\n            0x0800af2a      str.w r0, [r1, 0x1b]\r\n            0x0800af2e      mov   r0, r1\r\n            0x0800af30      ldr.w r0, [r0, 0x1b]\r\n            0x0800af34      bx    lr\r\n0x0800af38  0x20000fbb 0x20001359                        ... Y.. \r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 18000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "f60ef240f120317a2b9c02515ed3393a395e378ca039a7d86c0715a9533a46e3",
+        "artifact_changed": false
+      },
+      "normalized_result": {
+        "stdout": "            0x0800aecc      ldr   r0, [0x0800aee0]                     ; [0x800aee0:4]=0x20000f95\r\n            0x0800aece      ldrh  r0, [r0, 8]\r\n            0x0800aed0      ldr   r1, [0x0800aee4]                     ; [0x800aee4:4]=0x20001359\r\n            0x0800aed2      strh.w r0, [r1, 1]\r\n            0x0800aed6      mov   r0, r1\r\n            0x0800aed8      ldrh.w r0, [r0, 1]\r\n            0x0800aedc      bx    lr\r\n0x0800aee0  0x20000f95 0x20001359                        ... Y.. \r\n            0x0800aee8      ldr   r0, [0x0800aefc]                     ; [0x800aefc:4]=0x20000f95\r\n            0x0800aeea      ldrh  r0, [r0, 6]\r\n            0x0800aeec      ldr   r1, [0x0800af00]                     ; [0x800af00:4]=0x20001359\r\n            0x0800aeee      strh.w r0, [r1, 3]\r\n            0x0800aef2      mov   r0, r1\r\n            0x0800aef4      ldrh.w r0, [r0, 3]\r\n            0x0800aef8      bx    lr\r\n0x0800aefc  0x20000f95 0x20001359                        ... Y.. \r\n            0x0800af24      ldr   r0, [0x0800af38]                     ; [0x800af38:4]=0x20000fbb\r\n            0x0800af26      ldr   r0, [r0]\r\n            0x0800af28      ldr   r1, [0x0800af3c]                     ; [0x800af3c:4]=0x20001359\r\n            0x0800af2a      str.w r0, [r1, 0x1b]\r\n            0x0800af2e      mov   r0, r1\r\n            0x0800af30      ldr.w r0, [r0, 0x1b]\r\n            0x0800af34      bx    lr\r\n0x0800af38  0x20000fbb 0x20001359                        ... Y.. \r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 18000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "f60ef240f120317a2b9c02515ed3393a395e378ca039a7d86c0715a9533a46e3",
+        "artifact_changed": false
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+        "A non-zero process exit is preserved as an observed command result.",
+        "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+        "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+        "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+        "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+      ],
+      "relationship_coverage": null,
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin"
+        }
+      ],
+      "evidence_links": []
+    },
+    {
+      "evidence_id": "ev_31370cbb7b54a1919a149439dc4900522f88fe4e2807a807970949bca608b849",
+      "subject": {
+        "name": "mcu-primary.bin",
+        "digest": {
+          "sha256": "f60ef240f120317a2b9c02515ed3393a395e378ca039a7d86c0715a9533a46e3"
+        },
+        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin",
+        "format": "unknown",
+        "architecture": null
+      },
+      "provider": {
+        "id": "rizin",
+        "name": "Rizin",
+        "version": null
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.reverse-engineering.command-observation",
+      "operation": "execute_rizin_command",
+      "parameters": {
+        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin",
+        "command": "pD 44 @ 0x080102cc; pxw 4 @ 0x080102f8; pD 40 @ 0x08018176; pD 40 @ 0x0801819e",
+        "asm_arch": "arm",
+        "asm_bits": 16,
+        "asm_cpu": "cortexm",
+        "base_address": "0x08002000",
+        "command_timeout_ms": 12000,
+        "max_output_bytes": 18000,
+        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "command_arguments": [
+          "-N",
+          "-q",
+          "-e",
+          "scr.color=0",
+          "-a",
+          "arm",
+          "-b",
+          "16",
+          "-e",
+          "asm.cpu=cortexm",
+          "-n",
+          "-m",
+          "0x08002000",
+          "-c",
+          "pD 44 @ 0x080102cc; pxw 4 @ 0x080102f8; pD 40 @ 0x08018176; pD 40 @ 0x0801819e",
+          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin"
+        ]
+      },
+      "raw_result": {
+        "stdout": "            0x080102cc      push  {r1, r2, r3, r4, r5, r6, r7, lr}\r\n            0x080102ce      mov   r4, r0\r\n            0x080102d0      mov   r5, r1\r\n            0x080102d2      mov   r6, r2\r\n            0x080102d4      mov   r7, r3\r\n            0x080102d6      movs  r2, 0xc\r\n            0x080102d8      ldr   r0, [0x080102f8]                     ; [0x80102f8:4]=0x8019f50\r\n            0x080102da      addw  r1, r0, 0x59f\r\n            0x080102de      strd  r0, r2, [sp, 4]\r\n            0x080102e2      str   r1, [sp]\r\n            0x080102e4      subs  r0, r4, r5\r\n            0x080102e6      subw  r3, r1, 0x5cf\r\n            0x080102ea      subw  r2, r1, 0x5ff\r\n            0x080102ee      mov   r1, r6\r\n            0x080102f0      bl    0x8018d8e\r\n            0x080102f4      strb  r0, [r7]\r\n            0x080102f6      pop   {r1, r2, r3, r4, r5, r6, r7, pc}\r\n0x080102f8  0x08019f50                                   P...\r\n            0x08018176      push  {r4, r5, r6, r7, lr}\r\n            0x08018178      mov   r4, r0\r\n            0x0801817a      mov   r5, r1\r\n            0x0801817c      mov   r1, r2\r\n            0x0801817e      movs  r0, 0\r\n            0x08018180      mov   r6, r3\r\n        ,=< 0x08018182      b     0x8018196\r\n       .--> 0x08018184      ldrsh.w r7, [r5, r1, lsl 1]\r\n       :|   0x08018188      cmp   r7, r4\r\n      ,===< 0x0801818a      ble   0x8018190\r\n      |:|   0x0801818c      mov   r6, r1\r\n     ,====< 0x0801818e      b     0x8018192\r\n     |`---> 0x08018190      mov   r0, r1\r\n     `----> 0x08018192      adds  r7, r6, r0\r\n       :|   0x08018194      lsrs  r1, r7, 1\r\n       :`-> 0x08018196      subs  r7, r6, r0\r\n       :    0x08018198      cmp   r7, 1                                ; 1\r\n       `==< 0x0801819a      bhi   0x8018184\r\n            0x0801819c      pop   {r4, r5, r6, r7, pc}\r\n            0x0801819e      push  {r4, r5, r6, r7, lr}\r\n            0x080181a0      mov   r4, r0\r\n            0x080181a2      mov   r5, r1\r\n            0x080181a4      mov   r1, r2\r\n            0x080181a6      movs  r0, 0\r\n            0x080181a8      mov   r6, r3\r\n        ,=< 0x080181aa      b     0x80181be\r\n       .--> 0x080181ac      ldr.w r7, [r5, r1, lsl 2]\r\n       :|   0x080181b0      cmp   r7, r4\r\n      ,===< 0x080181b2      ble   0x80181b8\r\n      |:|   0x080181b4      mov   r6, r1\r\n     ,====< 0x080181b6      b     0x80181ba\r\n     |`---> 0x080181b8      mov   r0, r1\r\n     `----> 0x080181ba      adds  r7, r6, r0\r\n       :|   0x080181bc      lsrs  r1, r7, 1\r\n       :`-> 0x080181be      subs  r7, r6, r0\r\n       :    0x080181c0      cmp   r7, 1                                ; 1\r\n       `==< 0x080181c2      bhi   0x80181ac\r\n            0x080181c4      pop   {r4, r5, r6, r7, pc}\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 18000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "f60ef240f120317a2b9c02515ed3393a395e378ca039a7d86c0715a9533a46e3",
+        "artifact_changed": false
+      },
+      "normalized_result": {
+        "stdout": "            0x080102cc      push  {r1, r2, r3, r4, r5, r6, r7, lr}\r\n            0x080102ce      mov   r4, r0\r\n            0x080102d0      mov   r5, r1\r\n            0x080102d2      mov   r6, r2\r\n            0x080102d4      mov   r7, r3\r\n            0x080102d6      movs  r2, 0xc\r\n            0x080102d8      ldr   r0, [0x080102f8]                     ; [0x80102f8:4]=0x8019f50\r\n            0x080102da      addw  r1, r0, 0x59f\r\n            0x080102de      strd  r0, r2, [sp, 4]\r\n            0x080102e2      str   r1, [sp]\r\n            0x080102e4      subs  r0, r4, r5\r\n            0x080102e6      subw  r3, r1, 0x5cf\r\n            0x080102ea      subw  r2, r1, 0x5ff\r\n            0x080102ee      mov   r1, r6\r\n            0x080102f0      bl    0x8018d8e\r\n            0x080102f4      strb  r0, [r7]\r\n            0x080102f6      pop   {r1, r2, r3, r4, r5, r6, r7, pc}\r\n0x080102f8  0x08019f50                                   P...\r\n            0x08018176      push  {r4, r5, r6, r7, lr}\r\n            0x08018178      mov   r4, r0\r\n            0x0801817a      mov   r5, r1\r\n            0x0801817c      mov   r1, r2\r\n            0x0801817e      movs  r0, 0\r\n            0x08018180      mov   r6, r3\r\n        ,=< 0x08018182      b     0x8018196\r\n       .--> 0x08018184      ldrsh.w r7, [r5, r1, lsl 1]\r\n       :|   0x08018188      cmp   r7, r4\r\n      ,===< 0x0801818a      ble   0x8018190\r\n      |:|   0x0801818c      mov   r6, r1\r\n     ,====< 0x0801818e      b     0x8018192\r\n     |`---> 0x08018190      mov   r0, r1\r\n     `----> 0x08018192      adds  r7, r6, r0\r\n       :|   0x08018194      lsrs  r1, r7, 1\r\n       :`-> 0x08018196      subs  r7, r6, r0\r\n       :    0x08018198      cmp   r7, 1                                ; 1\r\n       `==< 0x0801819a      bhi   0x8018184\r\n            0x0801819c      pop   {r4, r5, r6, r7, pc}\r\n            0x0801819e      push  {r4, r5, r6, r7, lr}\r\n            0x080181a0      mov   r4, r0\r\n            0x080181a2      mov   r5, r1\r\n            0x080181a4      mov   r1, r2\r\n            0x080181a6      movs  r0, 0\r\n            0x080181a8      mov   r6, r3\r\n        ,=< 0x080181aa      b     0x80181be\r\n       .--> 0x080181ac      ldr.w r7, [r5, r1, lsl 2]\r\n       :|   0x080181b0      cmp   r7, r4\r\n      ,===< 0x080181b2      ble   0x80181b8\r\n      |:|   0x080181b4      mov   r6, r1\r\n     ,====< 0x080181b6      b     0x80181ba\r\n     |`---> 0x080181b8      mov   r0, r1\r\n     `----> 0x080181ba      adds  r7, r6, r0\r\n       :|   0x080181bc      lsrs  r1, r7, 1\r\n       :`-> 0x080181be      subs  r7, r6, r0\r\n       :    0x080181c0      cmp   r7, 1                                ; 1\r\n       `==< 0x080181c2      bhi   0x80181ac\r\n            0x080181c4      pop   {r4, r5, r6, r7, pc}\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 18000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "f60ef240f120317a2b9c02515ed3393a395e378ca039a7d86c0715a9533a46e3",
+        "artifact_changed": false
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+        "A non-zero process exit is preserved as an observed command result.",
+        "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+        "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+        "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+        "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+      ],
+      "relationship_coverage": null,
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin"
+        }
+      ],
+      "evidence_links": []
+    },
+    {
+      "evidence_id": "ev_54f7dbbfff044c13295220adb90adde066774c8c32b450526de9955b8776ab32",
+      "subject": {
+        "name": "mcu-primary.bin",
+        "digest": {
+          "sha256": "f60ef240f120317a2b9c02515ed3393a395e378ca039a7d86c0715a9533a46e3"
+        },
+        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin",
+        "format": "unknown",
+        "architecture": null
+      },
+      "provider": {
+        "id": "rizin",
+        "name": "Rizin",
+        "version": null
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.reverse-engineering.command-observation",
+      "operation": "execute_rizin_command",
+      "parameters": {
+        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin",
+        "command": "pD 20 @ 0x08011010; pD 20 @ 0x08011024; pxw 48 @ 0x08019ef0; pxw 16 @ 0x08019f20; pxw 8 @ 0x08019f50; px 48 @ 0x0801a4ef",
+        "asm_arch": "arm",
+        "asm_bits": 16,
+        "asm_cpu": "cortexm",
+        "base_address": "0x08002000",
+        "command_timeout_ms": 12000,
+        "max_output_bytes": 14000,
+        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "command_arguments": [
+          "-N",
+          "-q",
+          "-e",
+          "scr.color=0",
+          "-a",
+          "arm",
+          "-b",
+          "16",
+          "-e",
+          "asm.cpu=cortexm",
+          "-n",
+          "-m",
+          "0x08002000",
+          "-c",
+          "pD 20 @ 0x08011010; pD 20 @ 0x08011024; pxw 48 @ 0x08019ef0; pxw 16 @ 0x08019f20; pxw 8 @ 0x08019f50; px 48 @ 0x0801a4ef",
+          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin"
+        ]
+      },
+      "raw_result": {
+        "stdout": "            0x08011010      cmp   r0, r1\r\n        ,=< 0x08011012      bge   0x801101c\r\n        |   0x08011014      add.w r3, r0, 8\r\n        |   0x08011018      cmp   r1, r3\r\n       ,==< 0x0801101a      blt   0x8011020\r\n       |`-> 0x0801101c      strh  r0, [r2]\r\n       |,=< 0x0801101e      b     0x8011022\r\n       `--> 0x08011020      strh  r1, [r2]\r\n        `-> 0x08011022      bx    lr\r\n            0x08011024      cmp   r0, r1\r\n        ,=< 0x08011026      ble   0x8011030\r\n        |   0x08011028      add.w r3, r1, 8\r\n        |   0x0801102c      cmp   r0, r3\r\n       ,==< 0x0801102e      blt   0x8011034\r\n       |`-> 0x08011030      strh  r0, [r2]\r\n       |,=< 0x08011032      b     0x8011036\r\n       `--> 0x08011034      strh  r1, [r2]\r\n        `-> 0x08011036      bx    lr\r\n0x08019ef0  0xffffff38 0xffffff9c 0xffffffce 0xffffffe2  8...............\r\n0x08019f00  0xffffffec 0xfffffff6 0x00000000 0x0000000a  ................\r\n0x08019f10  0x00000014 0x00000032 0x00000046 0x00000064  ....2...F...d...\r\n0x08019f20  0xfffffff6 0x00000000 0x0000000a 0x00000019  ................\r\n0x08019f50  0x0000000b 0x00000003                        ........\r\n- offset -   0 1  2 3  4 5  6 7  8 9  A B  C D  E F  0123456789ABCDEF\r\n0x0801a4ef  3219 110c 0b0a 0a09 0704 0201 3219 110c  2...........2...\r\n0x0801a4ff  0b0a 0a09 0704 0201 3219 110e 0c0a 0a09  ........2.......\r\n0x0801a50f  0704 0201 321e 140f 0c0a 0a09 0704 0201  ....2...........\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 14000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "f60ef240f120317a2b9c02515ed3393a395e378ca039a7d86c0715a9533a46e3",
+        "artifact_changed": false
+      },
+      "normalized_result": {
+        "stdout": "            0x08011010      cmp   r0, r1\r\n        ,=< 0x08011012      bge   0x801101c\r\n        |   0x08011014      add.w r3, r0, 8\r\n        |   0x08011018      cmp   r1, r3\r\n       ,==< 0x0801101a      blt   0x8011020\r\n       |`-> 0x0801101c      strh  r0, [r2]\r\n       |,=< 0x0801101e      b     0x8011022\r\n       `--> 0x08011020      strh  r1, [r2]\r\n        `-> 0x08011022      bx    lr\r\n            0x08011024      cmp   r0, r1\r\n        ,=< 0x08011026      ble   0x8011030\r\n        |   0x08011028      add.w r3, r1, 8\r\n        |   0x0801102c      cmp   r0, r3\r\n       ,==< 0x0801102e      blt   0x8011034\r\n       |`-> 0x08011030      strh  r0, [r2]\r\n       |,=< 0x08011032      b     0x8011036\r\n       `--> 0x08011034      strh  r1, [r2]\r\n        `-> 0x08011036      bx    lr\r\n0x08019ef0  0xffffff38 0xffffff9c 0xffffffce 0xffffffe2  8...............\r\n0x08019f00  0xffffffec 0xfffffff6 0x00000000 0x0000000a  ................\r\n0x08019f10  0x00000014 0x00000032 0x00000046 0x00000064  ....2...F...d...\r\n0x08019f20  0xfffffff6 0x00000000 0x0000000a 0x00000019  ................\r\n0x08019f50  0x0000000b 0x00000003                        ........\r\n- offset -   0 1  2 3  4 5  6 7  8 9  A B  C D  E F  0123456789ABCDEF\r\n0x0801a4ef  3219 110c 0b0a 0a09 0704 0201 3219 110c  2...........2...\r\n0x0801a4ff  0b0a 0a09 0704 0201 3219 110e 0c0a 0a09  ........2.......\r\n0x0801a50f  0704 0201 321e 140f 0c0a 0a09 0704 0201  ....2...........\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 14000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "f60ef240f120317a2b9c02515ed3393a395e378ca039a7d86c0715a9533a46e3",
+        "artifact_changed": false
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The executable implementation, version and supported formats are unknown because no reliable identity probe was performed.",
+        "A non-zero process exit is preserved as an observed command result.",
+        "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+        "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+        "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+        "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+      ],
+      "relationship_coverage": null,
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin"
+        }
+      ],
+      "evidence_links": []
+    }
+  ],
+  "validation": {
+    "total": 198677,
+    "par_entree": {
+      "0x0800AE50": 256,
+      "0x0800AE70": 256,
+      "0x0800AEB4": 4103,
+      "0x0800AECC": 65536,
+      "0x0800AEE8": 65536,
+      "0x0800AF24": 4103,
+      "0x080102CC": 1394,
+      "0x08011010": 4420,
+      "0x08011024": 4420,
+      "0x08018176": 24325,
+      "0x0801819E": 24328
+    }
+  }
+}
