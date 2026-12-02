@@ -16,6 +16,8 @@ Quand un pointeur de fin est demandé, il désigne le premier octet qui n’appa
 
 Le mot d’erreur en RAM est à `0x0020AF70` dans cette image. `0x00828B78` retourne l’emplacement `0x0020AF60` qui contient le pointeur vers la table des classes. Le C reçoit directement la table et le mot d’erreur. Les comparaisons injectent deux tables pour établir que la décision de sauter un caractère dépend bien du bit 0. Les valeurs de la table après le démarrage sur la carte restent à établir. La campagne de lecture couvre la base automatique et les bases 2 à 36.
 
+Les trois accesseurs utilisés par ce contexte et la sélection des descripteurs de locale ont été comparés dans un lot distinct. [Contexte et locale du runtime](locale-app.md)
+
 ## Caractères, quotient et classification
 
 | Entrée | Comportement observé | Comparaisons |

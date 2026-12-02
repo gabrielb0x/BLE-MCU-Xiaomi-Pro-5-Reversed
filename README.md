@@ -22,12 +22,12 @@ L’estimation retenue est la part des **entrées connues relues individuellemen
 <!-- progression-reverse:debut -->
 | Image | Entrées connues | Avec C | Relues | Comparées en émulation |
 | --- | ---: | ---: | ---: | ---: |
-| AppPatch | 951 | 386 (40,6 %) | 205 (21,6 %) | 98 (10,3 %) |
-| RomPatch 1 | 168 | 16 (9,5 %) | 13 (7,7 %) | 10 (6,0 %) |
+| AppPatch | 954 | 389 (40,8 %) | 224 (23,5 %) | 117 (12,3 %) |
+| RomPatch 1 | 169 | 18 (10,7 %) | 18 (10,7 %) | 15 (8,9 %) |
 | RomPatch 2 | 134 | 28 (20,9 %) | 28 (20,9 %) | 27 (20,1 %) |
-| MCU BMS | 778 | 714 (91,8 %) | 141 (18,1 %) | 78 (10,0 %) |
-| MCU moteur | 152 | 138 (90,8 %) | 90 (59,2 %) | 81 (53,3 %) |
-| **Total** | 2183 | 1282 (58,7 %) | 477 (21,9 %) | 294 (13,5 %) |
+| MCU BMS | 778 | 714 (91,8 %) | 148 (19,0 %) | 89 (11,4 %) |
+| MCU moteur | 152 | 138 (90,8 %) | 94 (61,8 %) | 85 (55,9 %) |
+| **Total** | 2187 | 1287 (58,8 %) | 512 (23,4 %) | 333 (15,2 %) |
 <!-- progression-reverse:fin -->
 
 - **Entrées connues** compte les adresses uniques des index publiés, les entrées supplémentaires du [runtime moteur](analyse-mcu/index-runtime-secondaire.tsv) et les points d’entrée établis dans le suivi. Les sous-branches internes restent rattachées à leur fonction.
@@ -66,6 +66,12 @@ Les mesures analogiques BLE passent par deux filtres à accumulateur et une fen�
 ### Lot du 1ᵉʳ décembre 2026
 
 L’AppPatch relie les coefficients d’étalonnage aux échantillons analogiques et reproduit les quatre arrondis des opérations binary64 sans calcul flottant de l’hôte. Le RomPatch 2 distingue le retrait en tête d’un retrait ciblé dans une file circulaire. Le BMS couvre les lectures thermiques et de tension, les recherches sur axes et le calcul sur la grille d’origine à douze par quatre nœuds. Pour le moteur, le pseudo-C couvre les transitions des deux files de télémétrie, le lecteur d’horloge et cinq gestionnaires d’exception. [Étalonnage BLE](analyse-ble/etalon-analogique.md) · [Arrondis binary64](analyse-ble/arithmetique-logicielle.md#opérations-binary64-dans-les-quatre-modes-darrondi) · [Retraits du RomPatch 2](analyse-ble/rompatch-utilitaires.md#retrait-ciblé-et-notification-du-prochain-élément) · [Mesures BMS](analyse-mcu/lecture-mesures-bms.md) · [Files moteur](analyse-mcu/files-telemetrie-moteur.md) · [Exceptions moteur](analyse-mcu/exceptions-moteur.md)
+
+### Lot du 2 décembre 2026
+
+L’AppPatch couvre le rendu décimal, le remplissage des champs, l’encodage des caractères et l’accès aux descripteurs de locale. Le premier RomPatch complète les tables de rappels et le suivi de deux octets de résultat. Le BMS distingue les deux seuils de variation et calcule le pas de correction avec les tables d’origine. Côté moteur, le banc couvre les sauts d’amorce, les compteurs d’acquisition et le classement de mesures en RAM. [Rendu du texte BLE](analyse-ble/rendu-texte.md) · [Locale BLE](analyse-ble/locale-app.md) · [Rappels du RomPatch 1](analyse-ble/rompatch-rappels.md) · [Variation de l’estimation BMS](analyse-mcu/variations-estimation-bms.md) · [Amorce et compteurs moteur](analyse-mcu/amorce-compteurs-moteur.md)
+
+Les cinq auxiliaires du formateur relient la liste d’arguments au contexte du moteur de rendu, puis les octets au tampon final. [Curseurs et enveloppes du formateur BLE](analyse-ble/flux-texte.md)
 
 ## Références
 

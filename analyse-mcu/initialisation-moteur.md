@@ -2,6 +2,8 @@
 
 Trois points d’entrée de l’image secondaire du paquet `0007` sont reproduits avec le même pseudo-C isolé. Deux contrôlent les données privées du démarrage et le troisième fait avancer le calendrier logiciel. [Pseudo-C](initialisation_moteur.c) · [Structures](initialisation_moteur.h) · [Relevés REA](preuves-image-secondaire/rea-initialisation-calendrier-moteur.json)
 
+Le parcours du vecteur de réinitialisation à cette préparation RAM a été comparé, tout comme les compteurs d’acquisition. [Amorce et compteurs](amorce-compteurs-moteur.md)
+
 ## Préparation de la RAM
 
 `0x09A8` parcourt deux descripteurs de 16 octets, chacun formé de trois mots d’arguments et d’un mot d’adresse de routine. Le parcours appelle d’abord `0x09CC` pour décompacter une région de `0x838` octets à partir du bloc de données du fichier. Il appelle ensuite `0x83D4` pour mettre à zéro les `0x1370` octets qui suivent dans la RAM. La branche suivante atteint `0x00C8`, où l’émulation s’arrête. Les deux appels sont observés dans l’ordre avec leurs trois arguments. Les 7 080 octets initialisés et les sentinelles adjacentes concordent avec le C dans chacun des 16 essais.

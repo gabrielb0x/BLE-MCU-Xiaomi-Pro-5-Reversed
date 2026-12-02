@@ -7,7 +7,8 @@ from pathlib import Path
 from random import Random
 from struct import pack
 
-from unicorn import UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE
+from unicorn import UC_HOOK_CODE, UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE
+from unicorn.arm_const import UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3
 
 from verifier_rompatch_utilitaires import DONNEES, RomPatchThumb, interface
 
@@ -37,6 +38,35 @@ class TablesThumb(RomPatchThumb):
         self.lectures.append((adresse, taille))
 
 
+def verifier_rappels_vides(thumb, dll):
+    fonction = interface(dll, "rappel_vide", None)
+    registres = (UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3)
+    rng = Random(0x1814)
+    instructions = []
+
+    def noter_instruction(cpu, adresse, taille, donnees):
+        instructions.append((adresse, taille))
+
+    initial = rng.randbytes(TAILLE_RAM)
+    thumb.vm.mem_write(DONNEES, initial)
+    for adresse in (0x1814, 0x1860, 0x1D20):
+        hook = thumb.vm.hook_add(UC_HOOK_CODE, noter_instruction)
+        try:
+            for _ in range(256):
+                mots = tuple(rng.getrandbits(32) for _ in range(4))
+                instructions.clear()
+                thumb.lectures.clear()
+                thumb.ecritures.clear()
+                fonction()
+                assert thumb.executer(adresse, *mots) == mots[0]
+                assert tuple(thumb.vm.reg_read(r) for r in registres) == mots[1:]
+                assert instructions == [(adresse, 2)] and not thumb.lectures and not thumb.ecritures
+        finally:
+            thumb.vm.hook_del(hook)
+        assert thumb.vm.mem_read(DONNEES, TAILLE_RAM) == initial
+        print(f"0x{adresse:08X} : 256 retours sans effet")
+
+
 def verifier(thumb, dll):
     rng = Random(0x1FB8)
     for adresse, suffixe, nombre, options_lues in (
@@ -45,6 +75,7 @@ def verifier(thumb, dll):
         (0x1A60, "renseigner_table_1a60", 29, True),
         (0x1FB8, "renseigner_rappels_octets", 11, False),
         (0x24CE, "renseigner_table_24ce", 4, False),
+        (0x1816, "renseigner_table_1816", 6, False),
     ):
         types = (c.c_uint8, ECRIRE, c.c_void_p) if options_lues else (ECRIRE, c.c_void_p)
         fonction = interface(dll, suffixe, None, *types)
@@ -87,7 +118,10 @@ def main():
     assert sha256(source[:0x2FC8]).hexdigest() == (
         "3d110a35f71c92c2cc6c1127ce68bd8bb28e34c7528df67a9710b8043c75d20c"
     )
-    verifier(TablesThumb(source), c.CDLL(str(args.bibliotheque.resolve())))
+    thumb = TablesThumb(source)
+    dll = c.CDLL(str(args.bibliotheque.resolve()))
+    verifier(thumb, dll)
+    verifier_rappels_vides(thumb, dll)
 
 
 if __name__ == "__main__":

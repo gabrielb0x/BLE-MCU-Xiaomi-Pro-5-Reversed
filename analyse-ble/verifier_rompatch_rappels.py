@@ -8,7 +8,8 @@ from random import Random
 from struct import pack, unpack
 
 from unicorn import UC_HOOK_CODE
-from unicorn.arm_const import UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R3
+from unicorn.arm_const import UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_R0, UC_ARM_REG_R1
+from unicorn.arm_const import UC_ARM_REG_R2, UC_ARM_REG_R3, UC_ARM_REG_SP
 
 from verifier_rompatch_utilitaires import RomPatchThumb, interface
 
@@ -32,6 +33,22 @@ class Etat(c.Structure):
 
 
 OBSERVER = c.CFUNCTYPE(None, c.c_void_p, c.c_int, c.c_uint16)
+
+MOT_AUXILIAIRE = 0x00201E14
+RESULTAT_PREMIER = 0x00200164 + 0x345
+RESULTAT_SECOND = 0x00200164 + 0x362
+
+
+class SourceDeuxOctets(c.Structure):
+    _fields_ = [(nom, c.c_uint8) for nom in ("drapeaux", "premier", "second")]
+
+
+class EtatDeuxOctets(c.Structure):
+    _fields_ = [("source", c.POINTER(SourceDeuxOctets)), ("auxiliaire", c.c_uint32),
+                ("premier", c.c_uint8), ("second", c.c_uint8)]
+
+
+OBSERVER_DEUX = c.CFUNCTYPE(None, c.c_void_p, c.c_uint, c.c_uint8, c.c_uint8)
 
 
 class RappelsThumb(RomPatchThumb):
@@ -61,6 +78,67 @@ class RappelsThumb(RomPatchThumb):
             self.vm.mem_write(CONTEXTE + 4, pack("<I", SOURCE_B))
             self.vm.mem_write(COMPTEUR, pack("<H", self.compteur_apres_rappel))
         cpu.reg_write(UC_ARM_REG_PC, cpu.reg_read(UC_ARM_REG_LR))
+
+
+class DeuxOctetsThumb(RomPatchThumb):
+    def __init__(self, source):
+        super().__init__(source)
+        self.vm.mem_map(0, 0x2000)
+        self.vm.mem_write(0x400, source[0x400:0x2FC8])
+        for adresse in (0x2D52, 0x2D5C, 0x2A50):
+            self.vm.hook_add(UC_HOOK_CODE, self.intercepter, begin=adresse, end=adresse)
+
+    def intercepter(self, cpu, adresse, taille, donnees):
+        if adresse == 0x2A50:
+            assert tuple(cpu.reg_read(r) for r in (UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2)) == (
+                0x21600003, 0x432, 2
+            )
+            a = cpu.reg_read(UC_ARM_REG_R3)
+            (b,) = unpack("<I", cpu.mem_read(cpu.reg_read(UC_ARM_REG_SP), 4))
+            self.trace.append((2, a, b))
+        else:
+            etape = int(adresse == 0x2D5C)
+            self.trace.append((etape, 0, 0))
+            if etape == 0:
+                assert cpu.reg_read(UC_ARM_REG_R0) == MOT_AUXILIAIRE
+            if etape == self.mutation:
+                cpu.mem_write(CONTEXTE + 4, pack("<I", SOURCE_B))
+        cpu.reg_write(UC_ARM_REG_PC, cpu.reg_read(UC_ARM_REG_LR))
+
+
+def verifier_deux_octets(thumb, dll):
+    comparer = interface(dll, "actualiser_deux_octets", None, c.POINTER(EtatDeuxOctets),
+                          OBSERVER_DEUX, c.c_void_p)
+    rng = Random(0x1E36)
+    for cas in range(2048):
+        auxiliaire = rng.getrandbits(32) if cas & 1 else 0
+        flag = cas // 8
+        a = SourceDeuxOctets(flag, rng.getrandbits(8), rng.getrandbits(8))
+        b = SourceDeuxOctets(flag ^ 4, rng.getrandbits(8), rng.getrandbits(8))
+        etat = EtatDeuxOctets(c.pointer(a), auxiliaire, rng.getrandbits(8), rng.getrandbits(8))
+        for adresse, source in ((SOURCE_A, a), (SOURCE_B, b)):
+            thumb.vm.mem_write(adresse + 1, bytes([source.drapeaux]))
+            thumb.vm.mem_write(adresse + 5, bytes([source.premier, source.second]))
+        thumb.vm.mem_write(CONTEXTE + 4, pack("<I", SOURCE_A))
+        thumb.vm.mem_write(MOT_AUXILIAIRE, pack("<I", auxiliaire))
+        thumb.vm.mem_write(RESULTAT_PREMIER - 1, bytes([0xA5, etat.premier, 0xB6]))
+        thumb.vm.mem_write(RESULTAT_SECOND - 1, bytes([0xC7, etat.second, 0xD8]))
+        thumb.trace = []
+        thumb.mutation = (-1, 0, 1, 1)[(cas // 2) % 4]
+        thumb.executer(0x1E36)
+        trace = []
+
+        @OBSERVER_DEUX
+        def observer(_, etape, premier, second):
+            trace.append((etape, premier, second))
+            if etape == thumb.mutation:
+                etat.source = c.pointer(b)
+
+        comparer(c.byref(etat), observer, None)
+        assert trace == thumb.trace
+        assert thumb.vm.mem_read(RESULTAT_PREMIER - 1, 3) == bytes([0xA5, etat.premier, 0xB6])
+        assert thumb.vm.mem_read(RESULTAT_SECOND - 1, 3) == bytes([0xC7, etat.second, 0xD8])
+    return 2048
 
 
 def ecrire_source(vm, adresse, source):
@@ -124,6 +202,7 @@ def main():
     assert sha256(source).hexdigest() == "061d34cac06fb31d93ff8f47650cd09d61fa46e7a883b35c23f35cabff1e6df7"
     modele = c.CDLL(str(options.bibliotheque.resolve()))
     compte = verifier(RappelsThumb(source), modele)
+    compte[0x1E36] = verifier_deux_octets(DeuxOctetsThumb(source), modele)
     for adresse, total in compte.items():
         print(f"{adresse:#010x} · {total} comparaisons concordantes")
     print(f"{sum(compte.values())} comparaisons")

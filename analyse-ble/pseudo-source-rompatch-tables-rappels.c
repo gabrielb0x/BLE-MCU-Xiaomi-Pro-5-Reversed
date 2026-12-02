@@ -16,6 +16,26 @@ static void renseigner_table(const struct EntreeRappel *table, size_t taille,
         ecrire(memoire, table[i].adresse_ram, table[i].pointeur_thumb);
 }
 
+/* 0x00001814, 0x00001860 et 0x00001D20. Retour Thumb immédiat. */
+void rompatch_rappel_vide(void)
+{
+}
+
+/* 0x00001816. Les six écritures sont en RAM et les cibles restent symboliques
+   pour l'hôte. La routine ne les appelle pas. */
+void rompatch_renseigner_table_1816(RomPatchEcrireMot ecrire, void *memoire)
+{
+    static const struct EntreeRappel table[] = {
+        {0x00201058, 0x00204085},
+        {0x00201044, 0x00203FE5},
+        {0x00200568, 0x00203FAB},
+        {0x00200548, 0x00203F5F},
+        {0x0020054C, 0x00203F15},
+        {0x00200FE0, 0x00203EFD},
+    };
+    renseigner_table(table, sizeof table / sizeof table[0], ecrire, memoire);
+}
+
 /* 0x00001862. L'image fournie donne le pointeur RAM et son emplacement. */
 void rompatch_renseigner_rappel_1862(RomPatchEcrireMot ecrire, void *memoire)
 {

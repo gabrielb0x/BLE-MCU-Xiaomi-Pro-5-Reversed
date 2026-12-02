@@ -74,3 +74,12 @@ RomPatch 2	comparee	0x00219226 0x00219284	analyse-ble/rompatch-utilitaires.md
 MCU BMS	comparee	0x0800AE50 0x0800AE70 0x0800AEB4 0x0800AECC 0x0800AEE8 0x0800AF24 0x080102CC 0x08011010 0x08011024 0x08018176 0x0801819E	analyse-mcu/lecture-mesures-bms.md
 MCU moteur	comparee	0x5D80 0x7E64 0x5940 0x796C	analyse-mcu/files-telemetrie-moteur.md
 MCU moteur	comparee	0x45DC 0x4754 0x00DA 0x00DE 0x00E2 0x838C	analyse-mcu/exceptions-moteur.md
+AppPatch	comparee	0x008296AC 0x00828B78 0x008296B4 0x00834DA0 0x00834DCC	analyse-ble/locale-app.md
+RomPatch 1	comparee	0x00001814 0x00001816 0x00001860 0x00001D20	analyse-ble/rompatch-tables-rappels.md
+RomPatch 1	entree_comparee	0x00001E36	analyse-ble/rompatch-rappels.md
+AppPatch	comparee	0x00828C00 0x00828C2C 0x00828C4E 0x00828C60 0x00828C72 0x00828D64 0x0082A090	analyse-ble/rendu-texte.md
+AppPatch	entree_comparee	0x00828CC4 0x008296BC	analyse-ble/rendu-texte.md
+MCU BMS	comparee	0x08008978 0x08010704 0x08010740 0x08010808 0x08012F88 0x08012FC8 0x08014650 0x08018328 0x080184F8 0x08018504 0x0801854C 0x08018570	analyse-mcu/variations-estimation-bms.md
+MCU moteur	comparee	0x00D4 0x00C0 0x00C8 0x9AF4	analyse-mcu/amorce-compteurs-moteur.md
+AppPatch	comparee	0x00829EB8 0x00829E92 0x00828BB0 0x00828BD4	analyse-ble/flux-texte.md
+AppPatch	entree_comparee	0x00829E88	analyse-ble/flux-texte.md

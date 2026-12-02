@@ -28,6 +28,37 @@ typedef enum {
 
 typedef void (*ObserverRappelsRomPatch)(void *, EffetRappelsRomPatch, uint16_t);
 
+typedef struct {
+    uint8_t drapeaux;
+    uint8_t premier;
+    uint8_t second;
+} SourceDeuxOctets;
+
+typedef struct {
+    const SourceDeuxOctets *source;
+    uint32_t mot_auxiliaire;
+    uint8_t premier;
+    uint8_t second;
+} EtatDeuxOctets;
+
+typedef void (*ObserverDeuxOctets)(void *contexte, unsigned etape, uint8_t premier, uint8_t second);
+
+/* 0x00001E36. Les rappels précèdent la lecture de la source. */
+void rompatch_actualiser_deux_octets(EtatDeuxOctets *etat, ObserverDeuxOctets observer,
+                                     void *contexte)
+{
+    if (etat->mot_auxiliaire != 0) {
+        observer(contexte, 0, 0, 0);
+    }
+    observer(contexte, 1, 0, 0);
+    const SourceDeuxOctets *source = etat->source;
+    if ((source->drapeaux & 4) == 0) {
+        etat->premier = source->premier;
+        etat->second = source->second;
+        observer(contexte, 2, source->premier, source->second);
+    }
+}
+
 /* 0x00001E74. Les rappels peuvent actualiser la source avant la copie. */
 void rompatch_actualiser_premier_octet(EtatRappelsRomPatch *etat,
                                        ObserverRappelsRomPatch observer, void *contexte)
