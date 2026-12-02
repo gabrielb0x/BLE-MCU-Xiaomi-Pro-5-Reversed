@@ -67,6 +67,8 @@ La comparaison C/Thumb donne **768 jeux concordants** pour la copie du tampon et
 
 `0x5160` lit les mesures et états de l’autre liaison série. `0x7978` met en file trois octets scalaires et trois demi-mots provenant de cette zone. Le récepteur BLE `0x00812476`, l’instantané `0x00827242` et le cache applicatif `0x008268AC` donnent les rapprochements suivants.
 
+Le parcours des six valeurs dans le cache du moteur et les tests de copie des métadonnées sont détaillés avec leurs comparaisons Thumb. [Relais des mesures batterie](relais-mesures-batterie-moteur.md)
+
 | Mesure ou état | Traitement moteur et BLE |
 | --- | --- |
 | Niveau batterie | `0x5160` borne la valeur reçue à 100. `0x7978` reprend ce niveau. Côté BLE, le chemin alimente `electricity` et la jauge. |

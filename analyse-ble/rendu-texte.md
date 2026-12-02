@@ -1,6 +1,6 @@
 # Rendu des chaînes et des entiers dans l’AppPatch
 
-Neuf entrées du runtime de l’AppPatch BLE `2.7.0_0015` ont été reconstruites en C. Elles composent un champ de texte ou d’entier, puis remettent chaque octet à une fonction de sortie. Le banc observe cette destination en mémoire. [Pseudo-C](pseudo-source-ble-rendu-texte.c) · [Observations REA](preuves-rea-rendu-texte-ble.json) · [Lecture d’entiers](conversions-texte.md#lecture-dentiers)
+Seize entrées du runtime de l’AppPatch BLE `2.7.0_0015` ont été reconstruites en C. Elles composent un champ de texte ou d’entier, puis remettent chaque octet à une fonction de sortie. Le banc observe cette destination en mémoire. [Pseudo-C](pseudo-source-ble-rendu-texte.c) · [Observations REA du premier lot](preuves-rea-rendu-texte-ble.json) · [Lecture d’entiers](conversions-texte.md#lecture-dentiers)
 
 ## Contexte de rendu
 
@@ -31,11 +31,29 @@ Le compositeur `0x008296BC` sépare les zéros de précision du remplissage de l
 
 Les deux entrées sont absentes de l’index automatique. Leurs prologues et les branches directes du répartiteur et du formateur établissent leurs frontières. Le banc confirme le comportement de la première sur **4 056 cas** et celui de la seconde sur **2 160 cas**.
 
+## Octal, hexadécimal et décimal à deux mots
+
+| Adresse | Chemin vérifié | Cas concordants |
+| --- | --- | ---: |
+| `0x00828E20` | Compose les chiffres octaux en prenant trois bits à la fois sur les deux mots de l’entier. | 3 570 |
+| `0x00828E62` | Réduit l’argument à un mot selon les options de largeur, puis le rend en octal. | 3 570 |
+| `0x00828E7A` | Aligne le pointeur d’argument à huit octets et lit les deux mots de l’entier octal. | 3 570 |
+| `0x00828E90` | Compose les chiffres hexadécimaux en prenant quatre bits à la fois sur les deux mots. | 3 570 |
+| `0x00828EE6` | Réduit l’argument à un mot selon les options de largeur, puis le rend en hexadécimal. | 3 570 |
+| `0x00828F02` | Aligne le pointeur d’argument à huit octets et lit les deux mots de l’entier hexadécimal. | 3 570 |
+| `0x00829F1C` | Lit les deux mots décimaux après alignement, puis choisit signe et magnitude pour les conversions signées ou non signées. | 10 710 |
+
+Le répartiteur appelle les enveloppes d’argument. Elles rejoignent les routines communes avant la composition déjà comparée. Ces sept entrées sont absentes de l’index automatique. Les relevés montrent les bifurcations qui y aboutissent et les chemins de retour. [Observations REA des entiers sur un et deux mots](preuves-rea-rendu-bases-ble.json)
+
+Le préfixe octal se compose d’un zéro. Quand ce préfixe est choisi, la routine décrémente le champ de précision, y compris si cette précision est inactive dans le composeur. En hexadécimal, le préfixe vaut `0x` ou `0X` selon le même bit que les lettres des chiffres. Pour les entiers nuls, ce préfixe est omis. Les essais hexadécimaux couvrent le rendu des entiers. Le cas spécifique d’affichage d’un pointeur reste hors du banc.
+
+Le lecteur décimal à deux mots calcule d’abord la magnitude. Il transmet à chaque division par dix le quotient précédent et convertit le reste en chiffre. Le C utilise les opérateurs de division et de reste non signés de 64 bits. Les essais couvrent les bornes signées et non signées, les changements de longueur en octal et en hexadécimal, les signes et les préfixes, ainsi que l’alignement depuis un pointeur décalé de quatre octets.
+
 ## Vérification hors matériel
 
 Le trajet du format vers le tampon est suivi séparément, depuis les deux enveloppes jusqu’aux curseurs de lecture et d’écriture. [Curseurs et enveloppes](flux-texte.md)
 
-Les **74 328 comparaisons** confrontent les retours, la RAM et les séquences d’appel au Thumb. Les arguments, les chaînes et le tampon de sortie sont synthétiques. Les essais distinguent notamment les valeurs minimales à largeur signée, la précision nulle, les tables de classe à plusieurs valeurs et le comptage des octets avant ou après leur soumission. [Vérificateur](verifier_rendu_texte_ble.py)
+Les **106 458 comparaisons** confrontent les retours, la RAM et les séquences d’appel au Thumb. Les arguments, les chaînes et le tampon de sortie sont synthétiques. Les essais distinguent notamment les valeurs minimales à largeur signée, la précision nulle, les tables de classe à plusieurs valeurs et le comptage des octets avant ou après leur soumission. [Vérificateur](verifier_rendu_texte_ble.py)
 
 ```powershell
 zig cc -std=c11 -O2 -Wall -Wextra -Werror -shared '-Wl,--export-all-symbols' analyse-ble/pseudo-source-ble-rendu-texte.c -o "$env:TEMP/pro5-rendu-texte.dll"

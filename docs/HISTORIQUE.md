@@ -2,6 +2,12 @@
 
 [Retour au README](../README.md)
 
+## Lectures de batterie, calcul de charge et filtres
+
+Les essais couvrent les cinq lecteurs de télémétrie du cache AppPatch. Les deux derniers ajoutent les types signés, les dates et les représentations textuelles des métadonnées. Le reverse détaille aussi sept entrées de rendu d’entiers et les aides flottantes qui choisissent une action pour les valeurs spéciales ou traitent un sous-dépassement. [Lectures du cache](../analyse-ble/lecture-cache.md) · [Rendu du texte](../analyse-ble/rendu-texte.md) · [Cas spéciaux flottants](../analyse-ble/arithmetique-logicielle.md#répartition-des-cas-spéciaux-et-sous-dépassement)
+
+L’image BMS relie la mise à jour de l’estimation de charge aux valeurs publiées en RAM et au cumul du nombre de cycles. L’image moteur précise le relais des champs batterie et deux filtres d’acquisition, ainsi que l’établissement de la référence sur 1 024 échantillons. [Charge et cycles du BMS](../analyse-mcu/publication-charge-bms.md) · [Relais batterie du MCU moteur](../analyse-mcu/relais-mesures-batterie-moteur.md) · [Filtres d’acquisition](../analyse-mcu/filtres-acquisition-moteur.md)
+
 ## Diagnostics et télémétrie
 
 L’AppPatch couvre les réponses issues du cache pour 27 propriétés scalaires et cinq pages de trajet. Le pseudo-C suit les octets d’objet et assemble désormais par calculs entiers les résultats binary64 des conversions exactes. Le second RomPatch sélectionne un candidat à partir de quatre tables après avoir appliqué son facteur d’échelle. [Lecture du cache BLE](../analyse-ble/lecture-cache.md) · [Assemblage binary64](../analyse-ble/arithmetique-logicielle.md#assemblage-du-significande-binary64) · [Facteurs du RomPatch 2](../analyse-ble/rompatch-utilitaires.md#mise-à-léchelle-avant-la-sélection)

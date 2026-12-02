@@ -191,6 +191,15 @@ uint32_t ble_binary64_vers_binary32(uint64_t bits)
     return ble_binary64_vers_binary32_etat(bits, &fpscr);
 }
 
+/* 0x00835E04. Transfert de la fraction déjà préparée par le répartiteur. */
+uint64_t ble_etendre_fraction_speciale32(uint32_t motif)
+{
+    const uint32_t extension = motif >> 31 ? UINT32_C(0xf0000000) : UINT32_C(0x70000000);
+    const uint32_t haut = extension | (motif >> 3);
+    const uint32_t bas = motif << 29;
+    return ((uint64_t)haut << 32) | bas;
+}
+
 /* 0x00835D98. */
 uint64_t ble_binary32_vers_binary64_etat(uint32_t bits, uint32_t *fpscr)
 {
@@ -209,7 +218,7 @@ uint64_t ble_binary32_vers_binary64_etat(uint32_t bits, uint32_t *fpscr)
         if (!(fraction & UINT32_C(0x00400000))) {
             *fpscr |= FPSCR_INVALIDE;
         }
-        return signe_etendu | infini64 | silencieux64 | ((uint64_t)fraction << 29);
+        return ble_etendre_fraction_speciale32(bits | UINT32_C(0x00400000));
     }
     return signe_etendu | ((uint64_t)(exposant + 896u) << 52) | ((uint64_t)fraction << 29);
 }
@@ -283,6 +292,92 @@ uint32_t ble_decomposer_paire_binary64(uint64_t a, uint64_t b, uint64_t signific
 static ArrondiBle mode_fpscr(uint32_t fpscr)
 {
     return (ArrondiBle)((fpscr >> FPSCR_POSITION_ARRONDI) & 3);
+}
+
+/* Les deux répartiteurs utilisent le même ordre de priorité pour les NaN. */
+static unsigned classe_speciale_flottante(uint64_t a, uint64_t b, uint64_t signe,
+                                         uint64_t infini, uint64_t silencieux,
+                                         uint32_t table, uint32_t mot_herite)
+{
+    const uint64_t magnitude_a = a & ~signe;
+    const uint64_t magnitude_b = b & ~signe;
+    const unsigned signe_a = (a & signe) != 0;
+    const unsigned signe_b = (b & signe) != 0;
+    const int unaire = (table >> 31) != 0;
+    const int signalant_a = magnitude_a > infini && !(a & silencieux);
+    const int signalant_b = magnitude_b > infini && !(b & silencieux);
+    if (signalant_a || (!unaire && signalant_b)) {
+        return 9;
+    }
+    if (magnitude_a > infini || (!unaire && magnitude_b > infini)) {
+        return 8;
+    }
+    if (magnitude_a == infini) {
+        const int second_infini = unaire ? mot_herite == 0 : magnitude_b == infini;
+        return 2u + 3u * signe_a + (second_infini ? 1u + signe_b : 0u);
+    }
+    return signe_b;
+}
+
+/* 0x00835614 et 0x00835E12. L'appelant place les dix cases de trois bits
+ * dans un mot en ligne, suivi d'un second mot décrivant l'opération. */
+unsigned ble_action_speciale64(uint64_t a, uint64_t b, uint32_t table, uint32_t mot_herite)
+{
+    const unsigned classe = classe_speciale_flottante(a, b, signe64, infini64, silencieux64,
+                                                       table, mot_herite);
+    return (table >> (3u * classe)) & 7u;
+}
+
+unsigned ble_action_speciale32(uint32_t a, uint32_t b, uint32_t table, uint32_t mot_herite)
+{
+    const unsigned classe = classe_speciale_flottante(a, b, UINT32_C(0x80000000),
+                                                       UINT32_C(0x7f800000), UINT32_C(0x00400000),
+                                                       table, mot_herite);
+    return (table >> (3u * classe)) & 7u;
+}
+
+/* 0x00835F18. Domaine du modèle : exposant de travail entre 0 et 193,
+ * exceptions flottantes non bloquantes. La fraction ne contient pas le bit implicite. */
+uint32_t ble_reduire_sous_depassement32(uint32_t motif, uint32_t continuation, uint32_t *fpscr)
+{
+    const uint32_t signe = motif & UINT32_C(0x80000000);
+    if (*fpscr & FPSCR_SUBNORMAUX_NULS) {
+        return signe;
+    }
+
+    const unsigned distance = 193u - ((motif >> 23) & 255u);
+    const uint32_t significande = (motif & UINT32_C(0x007fffff)) | UINT32_C(0x00800000);
+    const uint32_t partie = distance < 24u ? significande >> distance : 0;
+    const uint32_t reste = distance < 24u ? significande - (partie << distance) : significande;
+    const int inexact_en_amont = (continuation & UINT32_C(0x40000000)) != 0;
+    if (reste == 0) {
+        if (inexact_en_amont) {
+            *fpscr |= FPSCR_SOUS_DEPASSEMENT | FPSCR_INEXACT;
+        }
+        return signe | partie;
+    }
+
+    *fpscr |= FPSCR_SOUS_DEPASSEMENT | FPSCR_INEXACT;
+    const ArrondiBle mode = mode_fpscr(*fpscr);
+    if (mode == ARRONDI_PAIR) {
+        if (distance > 24u) {
+            return signe;
+        }
+        const uint32_t milieu = UINT32_C(1) << (distance - 1u);
+        /* Au milieu apparent, les indicateurs disent si l'étape précédente
+         * a déjà arrondi le significande vers le haut ou vers le bas. */
+        const int au_dessus = (continuation >> 31) != 0;
+        const int arrondir_milieu = au_dessus || (!inexact_en_amont && (partie & 1u));
+        const int arrondir = reste > milieu || (reste == milieu && arrondir_milieu);
+        return signe | (partie + arrondir);
+    }
+    return signe | (partie + arrondi_vers_infini(mode, signe));
+}
+
+/* 0x00836016. Entrée utilisée quand le mot est déjà sous forme subnormale. */
+uint32_t ble_conserver_subnormal32(uint32_t motif, uint32_t fpscr)
+{
+    return (fpscr & FPSCR_SUBNORMAUX_NULS) ? motif & UINT32_C(0x80000000) : motif;
 }
 
 static uint64_t nan_operandes64(uint64_t a, uint64_t b, uint32_t *fpscr)

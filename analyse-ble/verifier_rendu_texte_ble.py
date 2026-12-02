@@ -270,6 +270,53 @@ def verifier_nombres(thumb, dll):
     return cas_ecrire, cas_decimal
 
 
+def verifier_entiers_multimots(thumb, dll):
+    ptr = c.POINTER(FormatTexte)
+    alea = Random(0x00828E20)
+    octal = interface(dll, "octal", c.c_uint32, ptr, c.c_uint64)
+    octal_32 = interface(dll, "octal_32", c.c_uint32, ptr, c.c_uint32)
+    hexa = interface(dll, "hexadecimal", c.c_uint32, ptr, c.c_uint64)
+    hexa_32 = interface(dll, "hexadecimal_32", c.c_uint32, ptr, c.c_uint32)
+    decimal = interface(dll, "decimal_64", c.c_uint32, ptr, c.c_uint32, c.c_uint64)
+    cas = tuple((1 << bit) + delta for bit in (3, 4, 8, 15, 16, 31, 32, 63)
+                for delta in (-1, 0, 1))
+    cas += (0, 1, (1 << 64) - 1, *(alea.getrandbits(64) for _ in range(24)))
+    options = (0, 1 | 8, 2 | 4, 4 | 32, 8, 16 | 8, 32 | 8, 16 | 32 | 8,
+               0x80 | 2, 0x80 | 32, 0x100 | 8, 0x400 | 8, 0x800 | 8, 0x800 | 0x80 | 8)
+    spec = (
+        (0x00828E20, octal, (ord("o"),), "registres"),
+        (0x00828E62, octal_32, (ord("o"),), "mot"),
+        (0x00828E7A, octal, (ord("o") | 0x80,), "alignement"),
+        (0x00828E90, hexa, (ord("x"),), "registres"),
+        (0x00828EE6, hexa_32, (ord("x"),), "mot"),
+        (0x00828F02, hexa, (ord("x") | 0x80,), "alignement"),
+        (0x00829F1C, decimal, tuple(ord(s) | 0x80 for s in "idu"), "alignement"),
+    )
+    comptes = {}
+    for adresse, appel, conversions, passage in spec:
+        nombre = 0
+        configurations = product(conversions, options, ((-1, 0), (0, 0), (6, 1), (12, 4), (32, 22)), cas)
+        for conversion, drapeaux, (largeur, precision), valeur in configurations:
+            banc = CasRendu(thumb, alea, drapeaux, largeur, precision)
+            if appel is decimal:
+                attendu = appel(c.byref(banc.format), conversion, valeur)
+            else:
+                attendu = appel(c.byref(banc.format), valeur)
+            if passage == "registres":
+                observe = thumb.run(adresse, CONTEXTE, conversion, valeur & MASQUE32, valeur >> 32)
+            else:
+                thumb.cpu.mem_write(TEXTE, pack("<2Q", valeur ^ 0xA567AD567, valeur))
+                pointeur = TEXTE if passage == "mot" else TEXTE + 4
+                if passage == "mot":
+                    thumb.cpu.mem_write(TEXTE, pack("<I", valeur & MASQUE32))
+                observe = thumb.run(adresse, CONTEXTE, conversion, pointeur)
+            assert attendu == observe, (hex(adresse), conversion, drapeaux, valeur)
+            banc.comparer((hex(adresse), conversion, drapeaux, largeur, precision, valeur))
+            nombre += 1
+        comptes[adresse] = nombre
+    return comptes
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("bibliotheque", type=Path)
@@ -286,7 +333,7 @@ def main():
         0x0082A090: verifier_encodeur(thumb, dll),
         0x00828D64: verifier_chaines_larges(thumb, dll),
         0x008296BC: nombre, 0x00828CC4: decimal,
-    }
+    } | verifier_entiers_multimots(thumb, dll)
     for adresse, total in cas.items():
         print(f"0x{adresse:08X} : {total} cas concordants")
     print("Total", sum(cas.values()))

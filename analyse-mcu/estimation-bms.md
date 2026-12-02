@@ -26,7 +26,7 @@ Les routines `0x08019306` et `0x0801936A` choisissent un intervalle dans une lis
 
 ## Lissage de l’estimation
 
-Le traitement `0x08009A30` lit le courant et l’estimation corrigée, prépare la contribution et appelle `0x08010408`. Les aides `0x08010644`, `0x0801064A` et `0x08010650` chargent les bornes de saturation ou les représentations intermédiaires utilisées par la routine. [Pseudo-C de la grille et du lissage](estimation_bms.c)
+Le traitement `0x08009A30` lit le courant et l’estimation corrigée, prépare la contribution et appelle `0x08010408`. Les aides `0x08010644`, `0x0801064A` et `0x08010650` chargent les bornes de saturation ou les représentations intermédiaires utilisées par la routine. La valeur de travail alimente ensuite l’instantané local et le cumul des écarts de charge. [Pseudo-C de la grille et du lissage](estimation_bms.c) · [Publication de la charge et cumul](publication-charge-bms.md)
 
 - En montée, avec courant positif et cible au-dessus de la valeur courante, le coefficient discret progresse de 1 à 2 puis 5 selon le courant et l’écart. La correction est bornée par la cible et par le seuil interne de 9 940. Une valeur déjà supérieure à ce seuil est conservée par cette branche.
 - En descente, avec courant négatif et cible plus basse, le facteur passe de 1 à 2, 3 puis 7. Il respecte également un minimum dérivé du coefficient d’entrée. La proposition est bornée par la cible et le chemin conserve le plancher de 100 quand l’estimation l’atteignait déjà.

@@ -4,6 +4,8 @@ Ce lot couvre six entrées Thumb dans l’image secondaire `SZMC-ES-ZM-0283M`. L
 
 ## Comparaison de deux mesures
 
+La valeur A provient de l’un des deux filtres de l’IRQ 12. Les deux filtres, la préparation de leur référence et la réduction des trois sommes sont vérifiés dans le lot consacré à l’acquisition. [Sommes et filtres d’acquisition](filtres-acquisition-moteur.md)
+
 La supervision `0x1DFC` appelle `0x4920` avant les conversions thermiques de `0x4018`. `0x4920` incrémente un compteur de 64 bits. Lors d’un rebouclage complet, elle lui donne la valeur 1. Elle incrémente aussi un âge sur 16 bits à chaque appel. La division 64 bits à `0x013C` sert à tester le reste modulo 10.
 
 | Champ RAM | Comportement observé |

@@ -5,11 +5,13 @@ enum {
     ALIGNER_A_GAUCHE = 1u << 0,
     SIGNE_PLUS = 1u << 1,
     SIGNE_ESPACE = 1u << 2,
+    PREFIXE_DE_BASE = 1u << 3,
     COMPLETER_PAR_ZERO = 1u << 4,
     PRECISION_EXPLICITE = 1u << 5,
     ARGUMENT_DOUBLE_MOT = 1u << 7,
     ARGUMENT_DEMI_MOT = 1u << 8,
-    ARGUMENT_OCTET = 1u << 10
+    ARGUMENT_OCTET = 1u << 10,
+    LETTRES_MAJUSCULES = 1u << 11
 };
 
 typedef void (*DestinationOctet)(uint32_t octet, uint32_t argument);
@@ -183,30 +185,86 @@ uint32_t ble_format_ecrire_nombre(FormatTexteBle *format, uint32_t nombre_chiffr
     return format->options & ARGUMENT_DOUBLE_MOT ? 2 : 1;
 }
 
-/* 0x00828CC4. Entrée décimale du répartiteur interne. */
-uint32_t ble_format_decimal(FormatTexteBle *format, uint32_t conversion, uint32_t argument)
+static uint32_t composer_decimal(FormatTexteBle *format, bool non_signe,
+                                  bool negatif, uint64_t module)
 {
-    uint32_t module;
     uint8_t signe = 0;
-    if (conversion == 'u') {
-        module = ble_format_entier_non_signe(argument, format->options);
-    } else {
-        const int32_t entier = ble_format_entier_signe(argument, format->options);
-        module = (uint32_t)entier;
-        if (entier < 0) {
-            module = 0u - module;
-            signe = '-';
-        } else if (format->options & SIGNE_PLUS) {
-            signe = '+';
-        } else if (format->options & SIGNE_ESPACE) {
-            signe = ' ';
-        }
-    }
-
+    if (negatif)
+        signe = '-';
+    else if (!non_signe && (format->options & SIGNE_PLUS))
+        signe = '+';
+    else if (!non_signe && (format->options & SIGNE_ESPACE))
+        signe = ' ';
     uint32_t taille = 0;
     while (module != 0) {
         format->chiffres[taille++] = (uint8_t)('0' + module % 10);
         module /= 10;
     }
     return ble_format_ecrire_nombre(format, taille, &signe, signe != 0);
+}
+
+/* 0x00828CC4. Entrée décimale à un mot du répartiteur interne. */
+uint32_t ble_format_decimal(FormatTexteBle *format, uint32_t conversion, uint32_t argument)
+{
+    if (conversion == 'u')
+        return composer_decimal(format, true, false,
+                                ble_format_entier_non_signe(argument, format->options));
+    const int32_t entier = ble_format_entier_signe(argument, format->options);
+    const uint64_t module = (uint64_t)(entier < 0 ? -(int64_t)entier : entier);
+    return composer_decimal(format, false, entier < 0, module);
+}
+
+/* 0x00829F1C. Entrée décimale à deux mots, relus après alignement à huit octets. */
+uint32_t ble_format_decimal_64(FormatTexteBle *format, uint32_t conversion, uint64_t argument)
+{
+    const bool non_signe = conversion == ('u' | 0x80);
+    const bool negatif = !non_signe && (argument >> 63) != 0;
+    return composer_decimal(format, non_signe, negatif, negatif ? 0u - argument : argument);
+}
+
+static uint32_t extraire_chiffres(FormatTexteBle *format, uint64_t mot,
+                                  unsigned bits, const uint8_t *alphabet)
+{
+    uint32_t taille = 0;
+    const unsigned masque = (1u << bits) - 1;
+    while (mot != 0) {
+        format->chiffres[taille++] = alphabet[mot & masque];
+        mot >>= bits;
+    }
+    return taille;
+}
+
+/* 0x00828E20. Le préfixe octal consomme une position dans la précision. */
+uint32_t ble_format_octal(FormatTexteBle *format, uint64_t mot)
+{
+    static const uint8_t chiffres[] = "01234567";
+    const uint32_t taille = extraire_chiffres(format, mot, 3, chiffres);
+    const bool prefixe = (format->options & PREFIXE_DE_BASE)
+                     && ((format->options & PRECISION_EXPLICITE) || taille != 0);
+    if (prefixe)
+        --format->precision;
+    return ble_format_ecrire_nombre(format, taille, chiffres, prefixe);
+}
+
+/* 0x00828E62. L'enveloppe à un mot applique les modificateurs de largeur. */
+uint32_t ble_format_octal_32(FormatTexteBle *format, uint32_t mot)
+{
+    return ble_format_octal(format, ble_format_entier_non_signe(mot, format->options));
+}
+
+/* 0x00828E90. Chemin des entiers hexadécimaux. */
+uint32_t ble_format_hexadecimal(FormatTexteBle *format, uint64_t mot)
+{
+    const bool majuscules = (format->options & LETTRES_MAJUSCULES) != 0;
+    const uint8_t *const alphabet = (const uint8_t *)(majuscules ? "0123456789ABCDEF" : "0123456789abcdef");
+    const uint8_t *const prefixe = (const uint8_t *)(majuscules ? "0X" : "0x");
+    const uint32_t taille = extraire_chiffres(format, mot, 4, alphabet);
+    const bool avec_prefixe = (format->options & PREFIXE_DE_BASE) && taille != 0;
+    return ble_format_ecrire_nombre(format, taille, prefixe, avec_prefixe ? 2 : 0);
+}
+
+/* 0x00828EE6. L'enveloppe à un mot sélectionne la largeur avant de déléguer. */
+uint32_t ble_format_hexadecimal_32(FormatTexteBle *format, uint32_t mot)
+{
+    return ble_format_hexadecimal(format, ble_format_entier_non_signe(mot, format->options));
 }

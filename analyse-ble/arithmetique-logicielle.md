@@ -79,3 +79,35 @@ Sous Windows, les comparaisons se relancent depuis la racine avec Zig et le modu
 zig cc -std=c11 -O2 -ffp-contract=off -shared '-Wl,--export-all-symbols' analyse-ble/pseudo-source-ble-arithmetique.c -o "$env:TEMP/pro5-arithmetique.dll"
 python analyse-ble/verifier_arithmetique_ble.py "$env:TEMP/pro5-arithmetique.dll"
 ```
+
+## Répartition des cas spéciaux et sous-dépassement
+
+Les réductions, élargissements et opérations binary64 passent dans certains cas par un répartiteur. L’adresse de retour du `BL` permet au répartiteur de lire deux mots placés par l’appelant dans le flot d’instructions. Le premier contient dix champs de trois bits et un bit haut pour le chemin unaire. Le code calcule une classe d’après les motifs des opérandes et lit le champ à ce rang. Un NaN signalant a priorité sur un NaN silencieux et les infinis tombent dans des classes qui tiennent compte des signes. Pour les actions 0 à 3, le répartiteur saute à un bloc placé après les deux mots. Les actions 4 à 7 continuent dans le répartiteur. Le banc compare le choix de l’action, avec deux tables synthétiques qui permettent de distinguer les dix rangs même quand des actions coïncident. [Relevés REA](preuves-rea-cas-speciaux-ble.json)
+
+| Classe du chemin à deux opérandes | Rang dans le mot |
+| --- | ---: |
+| Premier opérande fini, second positif ou négatif | 0 ou 1 |
+| Premier opérande `+∞`, second fini, `+∞` ou `−∞` | 2, 3 ou 4 |
+| Premier opérande `−∞`, second fini, `+∞` ou `−∞` | 5, 6 ou 7 |
+| Au moins un NaN silencieux, aucun NaN signalant | 8 |
+| Au moins un NaN signalant | 9 |
+
+L’élargissement binary32 appelle le répartiteur avec le premier mot `0xBA000000`. Pour un NaN silencieux, l’action observée mène à `0x00835E04`, qui place les bits de la fraction dans deux mots et complète le mot haut. Le banc observe ce saut dans la conversion réelle et compare aussi l’auxiliaire isolé sur des motifs de 32 bits.
+
+Dans la réduction binary64 vers binary32, `0x00834FFC` et `0x00835020` sautent à `0x00835F18`. Ce bloc reçoit un exposant de travail et les indicateurs de l’étape précédente. Si le résultat provisoire tombe exactement au milieu de deux valeurs, il tient compte de l’arrondi déjà effectué. Cela évite de traiter un milieu apparent comme une égalité exacte. Lorsque le mode FZ est actif, il rend le zéro du signe d’origine en conservant le FPSCR. `0x00836016` reçoit un motif déjà subnormal. Il le conserve dans le chemin ordinaire ou le réduit à son signe avec FZ. Les essais désactivent les pièges d’exception et comparent les bits rendus ainsi que les indicateurs du FPSCR.
+
+| Adresse | Portion comparée | Cas concordants |
+| --- | --- | ---: |
+| `0x00835614` | Choix de l’action pour les opérandes binary64. | 6 688 |
+| `0x00835E12` | Choix de l’action pour les opérandes binary32. | 6 688 |
+| `0x00835E04` | Élargissement d’une fraction spéciale, y compris les appels depuis la conversion réelle. | 8 262 |
+| `0x00835F18` | Arrondi du sous-dépassement avec les quatre modes et les indicateurs en amont. | 29 408 |
+| `0x00836016` | Retour du motif subnormal en fonction de FZ, hors piège. | 8 288 |
+| **Total** | | **59 334** |
+
+[Vérificateur](verifier_cas_speciaux_ble.py)
+
+```powershell
+zig cc -std=c11 -O2 -Wall -Wextra -Werror -shared '-Wl,--export-all-symbols' analyse-ble/pseudo-source-ble-arithmetique.c -o "$env:TEMP/pro5-arithmetique.dll"
+python analyse-ble/verifier_cas_speciaux_ble.py "$env:TEMP/pro5-arithmetique.dll"
+```

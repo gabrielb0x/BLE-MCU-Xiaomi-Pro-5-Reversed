@@ -46,7 +46,7 @@ Le décompte part des tables Thumb `TBB` des getters. Les 50 branches comprennen
 | Booléen | `isBodyLock`, `isCruise`, `isTailLight`, `isAsr`, `isSwitchMile`, `isOpenLux`, `isTcs`, `isDownhill`, `isParking`, `isFindCar`, `isSysOn`, `lockMove` |
 | Texte | `tyreKeepDate`, `curCompTime`, état de liaison, sept réponses de métadonnées et cinq pages d’historique |
 
-Les deux lecteurs scalaires, le lecteur des pages de trajet et huit constructeurs d’objets ont été comparés au Thumb. Les essais suivent le type, les octets de représentation et les effets en RAM depuis la lecture locale. [Lecture et structure des objets du cache](lecture-cache.md)
+Les cinq lecteurs du cache et huit constructeurs d’objets ont été comparés au Thumb sur les branches de télémétrie. Les essais suivent le type, les octets de représentation et les effets en RAM. Ils couvrent les valeurs scalaires, les pages de trajet, deux dates et les représentations textuelles des métadonnées. [Lecture et structure des objets du cache](lecture-cache.md)
 
 ### Conditions de publication
 

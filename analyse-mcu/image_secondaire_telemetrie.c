@@ -231,6 +231,44 @@ static void mcu_integrer_echantillon(FiltreEntreeMoteur *filtre, int16_t mesure,
     filtre->sortie = interpreter_demi_mot_signe((uint16_t)quotient);
 }
 
+/* 0x0BA0–0x0BE0. L’écart centré est réduit à un demi-mot avant le filtre. */
+void mcu_filtrer_mesures_acquisition(FiltreEntreeMoteur filtres[2], int16_t mesures_brutes[2],
+                                    uint32_t mesure, uint16_t reference, uint16_t autre_mesure)
+{
+    mesures_brutes[0] = interpreter_demi_mot_signe((uint16_t)(mesure - reference));
+    mesures_brutes[1] = interpreter_demi_mot_signe(autre_mesure);
+    mcu_integrer_echantillon(&filtres[0], mesures_brutes[0], 3);
+    mcu_integrer_echantillon(&filtres[1], mesures_brutes[1], 8);
+}
+
+/* La sortie est formée des bits 10 à 25 de l’accumulateur. */
+uint16_t mcu_reduire_somme_acquisition(uint32_t somme)
+{
+    return (uint16_t)(somme >> 10);
+}
+
+/* 0x0AF0–0x0B18. Le modèle expose la mise à jour des données d’échantillonnage. */
+void mcu_accumuler_reference_acquisition(uint32_t *somme, uint16_t *compte, uint16_t *reference,
+                                          uint16_t *miroir, uint32_t echantillon, uint16_t mesure_miroir)
+{
+    *somme += echantillon;
+    *miroir = mesure_miroir;
+    ++*compte;
+    if (*compte == 1024) {
+        *compte = 0;
+        *reference = mcu_reduire_somme_acquisition(*somme);
+    }
+}
+
+/* 0x0B1C–0x0B4A. Trois accumulateurs et un seul compte de mesures. */
+void mcu_accumuler_triplet_acquisition(uint32_t sommes[3], const uint32_t echantillons[3],
+                                        uint16_t *compte)
+{
+    for (unsigned i = 0; i < 3; ++i)
+        sommes[i] += echantillons[i];
+    ++*compte;
+}
+
 /* Trois filtres analogiques contigus dans le traitement SysTick (0x476A–0x47BA). */
 void mcu_filtrer_entrees_thermiques(FiltreEntreeMoteur filtres[3], const MesuresAcquisesMoteur *mesures)
 {
