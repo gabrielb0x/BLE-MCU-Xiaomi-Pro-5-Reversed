@@ -21,6 +21,14 @@ L’entrée de soustraction à `0x00835794` débute par un prologue après le re
 
 La première campagne utilise `FPSCR=0` et compare les mots de résultat bit à bit. Elle comprend des motifs pseudo-aléatoires déterministes, les transitions de puissance de deux pour les entiers, les subnormaux, les infinis, les zéros signés, les deux catégories de NaN et des voisins immédiats des milieux d’arrondi. Les opérations binaires sont aussi comparées sur des paires de signes opposés de même exposant. Ce premier total est de **215 393 comparaisons**. [Vérificateur](verifier_arithmetique_ble.py)
 
+## Assemblage du significande binary64
+
+Dans la conversion binary32 → binary64, les subnormaux non nuls empruntent un saut direct de `0x00835DDE` à `0x00835412`. L’appel fournit la fraction dans `r1` et le biais `0x36B00000` avec le signe dans `r3`. L’auxiliaire compte les zéros de tête avec `CLZ`, décale la fraction jusqu’au premier bit haut, puis la répartit entre les deux mots de retour. L’addition dans le mot haut combine le signe, le biais, l’ajustement d’exposant et le premier bit du significande. Le saut établit l’usage de cette entrée, absente de l’inventaire automatique. [Relevé REA](preuves-rea-significande-ble.json)
+
+Les conversions d’entiers à `0x008353E4` et `0x0083542C` assemblent les mots de la même façon avec un biais de `0x40000000`. Elles traitent zéro avant la normalisation et la variante signée prend la magnitude en arithmétique non signée, y compris pour `−2³¹`. Le pseudo-C partage cette opération et représente désormais les trois conversions entièrement par des manipulations de bits.
+
+Le banc appelle l’auxiliaire sur **16 948 couples** de significande et de biais, avec zéro, les voisins des puissances de deux et des motifs sur les 32 bits. Il compare les deux mots de retour et vérifie que le FPSCR conserve sa valeur initiale. Les campagnes sur les entrées de conversion vérifient également leurs chemins publics et leurs cas particuliers. [Vérificateur](verifier_arithmetique_ble.py)
+
 ## Décomposition, arrondi et registre FPSCR
 
 Les entrées `0x00835780` et `0x00835716` séparent respectivement un ou deux opérandes en significandes, exposants et signes. Le significande fini non nul est ramené à 53 bits utiles, y compris pour un subnormal. Pour ce dernier, l’exposant interne peut devenir négatif. Le motif nul donne un significande nul et l’exposant interne −72 dans l’appel isolé. La variante à deux opérandes renvoie les deux signes dans les bits hauts de `r6`, l’exposant du premier dans `r4` et celui du second dans `r5`. Les deux entrées conservent le FPSCR dans les essais.

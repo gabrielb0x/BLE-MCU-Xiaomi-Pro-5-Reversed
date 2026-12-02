@@ -199,3 +199,40 @@ uint8_t rompatch_indice_candidat(float valeur, const float *candidats, int32_t l
     }
     return indice;
 }
+
+typedef struct {
+    uint8_t actif;
+    uint16_t masque;
+    uint8_t echelles[4];
+} EchellesCandidatsRomPatch;
+
+typedef struct {
+    const float *courte;
+    const float *intermediaire;
+    const float *speciale;
+    const float *longue;
+} TablesCandidatsRomPatch;
+
+/* 0x0021BBF0. La base des quatre tables est en RAM et les diviseurs sont des littéraux. */
+uint32_t rompatch_indice_candidat_avec_echelle(uint32_t choix, uint32_t mesure,
+                                               const EchellesCandidatsRomPatch *echelles,
+                                               const TablesCandidatsRomPatch *tables)
+{
+    if (choix < 9 || choix > 12) {
+        return choix;
+    }
+
+    const unsigned index = choix - 9;
+    float echelle = 1.0f;
+    if (!(echelles->masque & (1u << choix)) && echelles->actif != 0) {
+        const float diviseur = choix == 11 ? 10.0f : 100.0f;
+        echelle = (float)echelles->echelles[index] / diviseur;
+    }
+    const float mesure_unitaire = (float)mesure / 1000.0f;
+    const float cible = mesure_unitaire / echelle;
+    const float *const candidats[] = {
+        tables->courte, tables->intermediaire, tables->speciale, tables->longue
+    };
+    const int32_t nombres[] = {4, 8, 8, 16};
+    return rompatch_indice_candidat(cible, candidats[index], nombres[index]);
+}

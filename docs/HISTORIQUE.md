@@ -2,6 +2,12 @@
 
 [Retour au README](../README.md)
 
+## Diagnostics et télémétrie
+
+L’AppPatch couvre les réponses issues du cache pour 27 propriétés scalaires et cinq pages de trajet. Le pseudo-C suit les octets d’objet et assemble désormais par calculs entiers les résultats binary64 des conversions exactes. Le second RomPatch sélectionne un candidat à partir de quatre tables après avoir appliqué son facteur d’échelle. [Lecture du cache BLE](../analyse-ble/lecture-cache.md) · [Assemblage binary64](../analyse-ble/arithmetique-logicielle.md#assemblage-du-significande-binary64) · [Facteurs du RomPatch 2](../analyse-ble/rompatch-utilitaires.md#mise-à-léchelle-avant-la-sélection)
+
+Neuf routines du BMS couvrent les transitions de diagnostic des tensions, des températures et de la magnitude du courant. Côté moteur, cinq blocs comparent les transitions de mesures, le suivi des secteurs, le filtre et les champs issus de la télémétrie. [Supervision du BMS](../analyse-mcu/supervision-diagnostic-bms.md) · [Blocs de mesure et de diagnostic du moteur](../analyse-mcu/mesures-diagnostic-moteur.md)
+
 ## Lot du 21 novembre 2026
 
 Le reverse a relié le statut moteur au champ `fault` et à son rendu sur l’afficheur. Il a aussi retrouvé le chemin des deux blocs hexadécimaux côté batterie et reconstruit les interpolations des deux voies thermiques du moteur. [Défauts BLE](../analyse-ble/diagnostics.md) · [Métadonnées batterie](../analyse-ble/telemetrie-sortante.md#les-deux-blocs-de-métadonnées-batterie) · [Mesures et diagnostics MCU](../analyse-mcu/telemetrie-moteur.md)

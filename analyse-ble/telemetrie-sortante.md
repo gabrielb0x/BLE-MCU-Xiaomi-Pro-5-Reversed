@@ -46,6 +46,8 @@ Le décompte part des tables Thumb `TBB` des getters. Les 50 branches comprennen
 | Booléen | `isBodyLock`, `isCruise`, `isTailLight`, `isAsr`, `isSwitchMile`, `isOpenLux`, `isTcs`, `isDownhill`, `isParking`, `isFindCar`, `isSysOn`, `lockMove` |
 | Texte | `tyreKeepDate`, `curCompTime`, état de liaison, sept réponses de métadonnées et cinq pages d’historique |
 
+Les deux lecteurs scalaires, le lecteur des pages de trajet et huit constructeurs d’objets ont été comparés au Thumb. Les essais suivent le type, les octets de représentation et les effets en RAM depuis la lecture locale. [Lecture et structure des objets du cache](lecture-cache.md)
+
 ### Conditions de publication
 
 - `0x00817F08` poste l’événement consommé par `0x00817F28`, retrouvé dans la table du répartiteur. Ce rappel lance la vérification si l’identifiant de connexion applicative lu vaut zéro. Sinon il efface le drapeau d’armement et arrête le temporisateur. Le premier SET du chemin examiné, lorsque le drapeau est libre, arme cette vérification à 600 ms. Le journal de création qui mentionne 300 ms et le rappel de transport GATT à 20 ms appartiennent à des étapes distinctes.

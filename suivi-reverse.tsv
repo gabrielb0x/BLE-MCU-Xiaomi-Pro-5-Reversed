@@ -85,3 +85,8 @@ AppPatch	comparee	0x00829EB8 0x00829E92 0x00828BB0 0x00828BD4	analyse-ble/flux-t
 AppPatch	entree_comparee	0x00829E88	analyse-ble/flux-texte.md
 AppPatch	comparee	0x00831FD0	docs/securite.md
 MCU BMS	comparee	0x08005B82 0x08005BC4	docs/securite.md
+AppPatch	comparee	0x0081B7C8 0x0081B8C8 0x0081C084 0x0082FC00 0x0082FC54 0x0082FDA8 0x0082FDBC 0x0082FE14 0x0082FEA8 0x0082FEBC 0x0082FEE0	analyse-ble/lecture-cache.md
+AppPatch	entree_comparee	0x00835412	analyse-ble/arithmetique-logicielle.md
+RomPatch 2	comparee	0x0021BBF0	analyse-ble/rompatch-utilitaires.md
+MCU BMS	comparee	0x08011BF8 0x08011CD0 0x08012468 0x080125C4 0x08016A54 0x08016B2C 0x08016BEC 0x08016CAC 0x08016DF8	analyse-mcu/supervision-diagnostic-bms.md
+MCU moteur	comparee	0x0A24 0x0E08 0x1DFC 0x229C 0x7978	analyse-mcu/mesures-diagnostic-moteur.md

@@ -139,6 +139,30 @@ def verifier(thumb, dll):
             for adresse, nom, retour, types, cas in entrees}
 
 
+def verifier_significande(thumb, dll):
+    adresse = 0x00835412
+    fonction = dll.ble_compacter_significande64
+    fonction.restype = c.c_uint64
+    fonction.argtypes = (c.c_uint32, c.c_uint32)
+    rng = random.Random(adresse)
+    bordures = {0, MASQUE32}
+    for bit in range(32):
+        bordures.update(((1 << bit) - 1, 1 << bit, (1 << bit) + 1))
+    cas = list(product(sorted(bordures), (0, 0x36B00000, 0x40000000,
+                                         0xB6B00000, 0xC0000000, MASQUE32)))
+    cas.extend((rng.getrandbits(32), rng.getrandbits(32)) for _ in range(16384))
+    for significande, biais in cas:
+        fpscr = (rng.randrange(16) << 22) | (rng.getrandbits(5))
+        natif, avant, apres = thumb.executer_etat(adresse, True, fpscr,
+                                                  rng.getrandbits(32), significande,
+                                                  rng.getrandbits(32), biais)
+        modele = fonction(significande, biais)
+        assert (natif, apres) == (modele, avant), (
+            hex(significande), hex(biais), hex(natif), hex(modele), hex(avant), hex(apres)
+        )
+    return len(cas)
+
+
 def verifier_fpscr(thumb, dll):
     rng = random.Random(0x836054)
     zones = (
@@ -303,6 +327,7 @@ def main():
     for adresse, cas in resultats.items():
         print(f"{adresse} {cas} comparaisons exactes")
     print(f"Total {sum(resultats.values())} comparaisons exactes")
+    print(f"0x00835412 · significande et FPSCR · {verifier_significande(thumb, dll)} comparaisons exactes")
     etat = verifier_fpscr(thumb, dll)
     for adresse, cas in etat.items():
         print(f"{adresse:#010x} · résultat et FPSCR · {cas} comparaisons exactes")

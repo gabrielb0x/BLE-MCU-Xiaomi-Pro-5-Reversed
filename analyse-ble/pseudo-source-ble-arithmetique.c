@@ -1,22 +1,11 @@
-#include <float.h>
 #include <stdint.h>
-#include <string.h>
 
 /* Modèle des résultats de l'AppPatch, dans le format d'échange des registres.
  * Les opérations à état reproduisent le registre de contrôle flottant FPSCR. */
-_Static_assert(sizeof(float) == 4 && sizeof(double) == 8 && FLT_RADIX == 2 &&
-               FLT_MANT_DIG == 24 && DBL_MANT_DIG == 53, "binary32 et binary64 requis");
 
 static const uint64_t signe64 = UINT64_C(0x8000000000000000);
 static const uint64_t infini64 = UINT64_C(0x7ff0000000000000);
 static const uint64_t silencieux64 = UINT64_C(0x0008000000000000);
-
-static uint64_t bits_double(double valeur)
-{
-    uint64_t bits;
-    memcpy(&bits, &valeur, sizeof bits);
-    return bits;
-}
 
 static int est_nan64(uint64_t bits)
 {
@@ -39,16 +28,36 @@ static uint64_t propager_nan64(uint64_t a, uint64_t b)
     return est_nan64(a) ? a : b;
 }
 
+/* 0x00835412. Le premier 1 du significande est ajouté au mot haut :
+ * il complète l'exposant et ne figure plus dans la fraction encodée. */
+uint64_t ble_compacter_significande64(uint32_t significande, uint32_t biais_mot_haut)
+{
+    uint32_t normalise = significande;
+    unsigned zeros_initiaux = significande == 0 ? 32u : 0u;
+    while (normalise != 0 && (normalise & UINT32_C(0x80000000)) == 0) {
+        normalise <<= 1;
+        ++zeros_initiaux;
+    }
+    const uint32_t haut = biais_mot_haut + ((UINT32_C(29) - zeros_initiaux) << 20)
+                            + (normalise >> 11);
+    const uint32_t bas = normalise << 21;
+    return ((uint64_t)haut << 32) | bas;
+}
+
 /* 0x008353E4. */
 uint64_t ble_i32_vers_binary64(int32_t valeur)
 {
-    return bits_double((double)valeur);
+    const uint32_t motif = (uint32_t)valeur;
+    const uint32_t signe = motif & UINT32_C(0x80000000);
+    const uint32_t magnitude = signe != 0 ? UINT32_C(0) - motif : motif;
+    return magnitude == 0 ? 0
+           : ble_compacter_significande64(magnitude, signe | UINT32_C(0x40000000));
 }
 
 /* 0x0083542C. Le même motif d'entrée est traité comme non signé. */
 uint64_t ble_u32_vers_binary64(uint32_t valeur)
 {
-    return bits_double((double)valeur);
+    return valeur == 0 ? 0 : ble_compacter_significande64(valeur, UINT32_C(0x40000000));
 }
 
 enum {
@@ -185,17 +194,24 @@ uint32_t ble_binary64_vers_binary32(uint64_t bits)
 /* 0x00835D98. */
 uint64_t ble_binary32_vers_binary64_etat(uint32_t bits, uint32_t *fpscr)
 {
-    if ((bits & UINT32_C(0x7fffffff)) > UINT32_C(0x7f800000)) {
-        if (!(bits & UINT32_C(0x00400000))) {
+    const uint32_t signe = bits & UINT32_C(0x80000000);
+    const uint32_t exposant = (bits >> 23) & UINT32_C(0xff);
+    const uint32_t fraction = bits & UINT32_C(0x007fffff);
+    const uint64_t signe_etendu = (uint64_t)signe << 32;
+    if (exposant == 0) {
+        return fraction == 0 ? signe_etendu
+               : ble_compacter_significande64(fraction, signe | UINT32_C(0x36b00000));
+    }
+    if (exposant == UINT32_C(0xff)) {
+        if (fraction == 0) {
+            return signe_etendu | infini64;
+        }
+        if (!(fraction & UINT32_C(0x00400000))) {
             *fpscr |= FPSCR_INVALIDE;
         }
-        return ((uint64_t)(bits & UINT32_C(0x80000000)) << 32) |
-               infini64 | silencieux64 |
-               ((uint64_t)(bits & UINT32_C(0x003fffff)) << 29);
+        return signe_etendu | infini64 | silencieux64 | ((uint64_t)fraction << 29);
     }
-    float valeur;
-    memcpy(&valeur, &bits, sizeof valeur);
-    return bits_double((double)valeur);
+    return signe_etendu | ((uint64_t)(exposant + 896u) << 52) | ((uint64_t)fraction << 29);
 }
 
 uint64_t ble_binary32_vers_binary64(uint32_t bits)

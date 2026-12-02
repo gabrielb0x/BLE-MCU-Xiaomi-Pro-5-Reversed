@@ -48,3 +48,21 @@ python analyse-ble/verifier_rompatch_retrait_file.py "$env:TEMP/pro5-rompatch-ut
 - `0x0021BBAE` parcourt un tableau de flottants et renvoie le premier indice d’écart absolu minimal strictement inférieur à **100**. Il renvoie zéro par défaut, y compris pour un tableau vide. Les comparaisons non ordonnées sont ignorées. Le compteur natif est signé sur huit bits et les tailles vues chez l’appelant sont 4, 8 et 16. Les **1 065 essais** couvrent aussi les listes jusqu’à 127 éléments, les égalités, l’écart de 100, les infinis et les NaN.
 
 Les essais exécutent les routines du firmware d’origine dans Unicorn, en RAM synthétique, et les comparent à une bibliothèque compilée depuis le pseudo-C. Ils couvrent **30 558 comparaisons** sur dix entrées. [Vérificateur](verifier_rompatch_utilitaires.py) · [Preuves REA](preuves-rea-rompatch-utilitaires.json)
+
+### Mise à l’échelle avant la sélection
+
+`0x0021BBF0` calcule l’entrée de `0x0021BBAE` à partir d’une mesure non signée. Il la convertit en binary32, la divise par 1 000, puis divise le résultat par un facteur tiré du contexte. Le facteur reste à 1 si le contexte est inactif ou si le masque contient le bit du choix. Sinon, le code divise un octet du contexte par 100, sauf pour le choix 11 qui le divise par 10. Les lectures des registres flottants ont confirmé les diviseurs 100 et 1 000. Le désassembleur affiche ces deux littéraux quatre octets plus loin que l’adresse effectivement lue.
+
+| Choix | Nombre de valeurs dans la table |
+| --- | ---: |
+| 9 | 4 |
+| 10 | 8 |
+| 11 | 8 |
+| 12 | 16 |
+
+Un choix hors de cet ensemble est renvoyé tel quel. Si le facteur vaut zéro pour un choix pris en charge, le Thumb obtient un NaN pour une mesure nulle ou un infini pour une mesure positive. Sur les tables du banc, ces deux cas donnent l’indice zéro. Les **8 192 comparaisons** vérifient l’indice, l’argument flottant transmis au sélecteur et les copies des tables. Le banc injecte des tables en RAM et substitue la copie ROM pour trois d’entre elles. Le rôle physique des tables et leur contenu après initialisation restent à établir. [Relevé REA](preuves-rea-rompatch-echelles.json) · [Vérificateur](verifier_rompatch_echelles.py)
+
+```powershell
+zig cc -std=c11 -O2 -Wall -Wextra -Werror -shared '-Wl,--export-all-symbols' analyse-ble/pseudo-source-rompatch-utilitaires.c -o "$env:TEMP/pro5-rompatch-echelles.dll"
+python analyse-ble/verifier_rompatch_echelles.py "$env:TEMP/pro5-rompatch-echelles.dll"
+```
