@@ -7,7 +7,7 @@
         "digest": {
           "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
         },
-        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "local_path": "app-decoded.bin",
         "format": "unknown",
         "architecture": null
       },
@@ -20,7 +20,7 @@
       "predicate_type": "rea.reverse-engineering.command-observation",
       "operation": "execute_rizin_command",
       "parameters": {
-        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "path": "app-decoded.bin",
         "command": "pD 326 @ 0x817898; pxw 68 @ 0x817b84",
         "asm_arch": "arm",
         "asm_bits": 16,
@@ -28,7 +28,7 @@
         "base_address": "0x0080E000",
         "command_timeout_ms": 12000,
         "max_output_bytes": 32000,
-        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "provider_executable": "rizin.exe",
         "command_arguments": [
           "-N",
           "-q",
@@ -45,7 +45,7 @@
           "0x0080E000",
           "-c",
           "pD 326 @ 0x817898; pxw 68 @ 0x817b84",
-          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+          "app-decoded.bin"
         ]
       },
       "raw_result": {
@@ -87,7 +87,7 @@
       "locations": [
         {
           "kind": "artifact-path",
-          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+          "path": "app-decoded.bin"
         }
       ],
       "evidence_links": []
@@ -99,7 +99,7 @@
         "digest": {
           "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
         },
-        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "local_path": "app-decoded.bin",
         "format": "unknown",
         "architecture": null
       },
@@ -112,7 +112,7 @@
       "predicate_type": "rea.reverse-engineering.command-observation",
       "operation": "execute_rizin_command",
       "parameters": {
-        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "path": "app-decoded.bin",
         "command": "pD 318 @ 0x8179de; pxw 68 @ 0x817b84",
         "asm_arch": "arm",
         "asm_bits": 16,
@@ -120,7 +120,7 @@
         "base_address": "0x0080E000",
         "command_timeout_ms": 12000,
         "max_output_bytes": 32000,
-        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "provider_executable": "rizin.exe",
         "command_arguments": [
           "-N",
           "-q",
@@ -137,7 +137,7 @@
           "0x0080E000",
           "-c",
           "pD 318 @ 0x8179de; pxw 68 @ 0x817b84",
-          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+          "app-decoded.bin"
         ]
       },
       "raw_result": {
@@ -179,7 +179,7 @@
       "locations": [
         {
           "kind": "artifact-path",
-          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+          "path": "app-decoded.bin"
         }
       ],
       "evidence_links": []
@@ -191,7 +191,7 @@
         "digest": {
           "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
         },
-        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "local_path": "app-decoded.bin",
         "format": "unknown",
         "architecture": null
       },
@@ -204,7 +204,7 @@
       "predicate_type": "rea.reverse-engineering.command-observation",
       "operation": "execute_rizin_command",
       "parameters": {
-        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "path": "app-decoded.bin",
         "command": "pD 186 @ 0x817bd6; pD 116 @ 0x817824",
         "asm_arch": "arm",
         "asm_bits": 16,
@@ -212,7 +212,7 @@
         "base_address": "0x0080E000",
         "command_timeout_ms": 12000,
         "max_output_bytes": 32000,
-        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "provider_executable": "rizin.exe",
         "command_arguments": [
           "-N",
           "-q",
@@ -229,7 +229,7 @@
           "0x0080E000",
           "-c",
           "pD 186 @ 0x817bd6; pD 116 @ 0x817824",
-          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+          "app-decoded.bin"
         ]
       },
       "raw_result": {
@@ -271,7 +271,7 @@
       "locations": [
         {
           "kind": "artifact-path",
-          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+          "path": "app-decoded.bin"
         }
       ],
       "evidence_links": []
@@ -283,7 +283,7 @@
         "digest": {
           "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
         },
-        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "local_path": "app-decoded.bin",
         "format": "unknown",
         "architecture": null
       },
@@ -296,7 +296,7 @@
       "predicate_type": "rea.reverse-engineering.command-observation",
       "operation": "execute_rizin_command",
       "parameters": {
-        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "path": "app-decoded.bin",
         "command": "pd 33 @ 0x818f54; pd 28 @ 0x818994; pd 14 @ 0x81788e",
         "asm_arch": "arm",
         "asm_bits": 16,
@@ -304,7 +304,7 @@
         "base_address": "0x0080E000",
         "command_timeout_ms": 12000,
         "max_output_bytes": 32000,
-        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "provider_executable": "rizin.exe",
         "command_arguments": [
           "-N",
           "-q",
@@ -321,7 +321,7 @@
           "0x0080E000",
           "-c",
           "pd 33 @ 0x818f54; pd 28 @ 0x818994; pd 14 @ 0x81788e",
-          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+          "app-decoded.bin"
         ]
       },
       "raw_result": {
@@ -363,7 +363,7 @@
       "locations": [
         {
           "kind": "artifact-path",
-          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+          "path": "app-decoded.bin"
         }
       ],
       "evidence_links": []
@@ -375,7 +375,7 @@
         "digest": {
           "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
         },
-        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "local_path": "app-decoded.bin",
         "format": "unknown",
         "architecture": null
       },
@@ -388,7 +388,7 @@
       "predicate_type": "rea.reverse-engineering.command-observation",
       "operation": "execute_rizin_command",
       "parameters": {
-        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "path": "app-decoded.bin",
         "command": "pD 122 @ 0x81887a; pD 280 @ 0x818f54; pD 146 @ 0x817c9c; pxw 16 @ 0x819358; pxw 8 @ 0x818c40",
         "asm_arch": "arm",
         "asm_bits": 16,
@@ -396,7 +396,7 @@
         "base_address": "0x0080E000",
         "command_timeout_ms": 12000,
         "max_output_bytes": 32000,
-        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "provider_executable": "rizin.exe",
         "command_arguments": [
           "-N",
           "-q",
@@ -413,7 +413,7 @@
           "0x0080E000",
           "-c",
           "pD 122 @ 0x81887a; pD 280 @ 0x818f54; pD 146 @ 0x817c9c; pxw 16 @ 0x819358; pxw 8 @ 0x818c40",
-          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+          "app-decoded.bin"
         ]
       },
       "raw_result": {
@@ -455,7 +455,7 @@
       "locations": [
         {
           "kind": "artifact-path",
-          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+          "path": "app-decoded.bin"
         }
       ],
       "evidence_links": []
@@ -467,7 +467,7 @@
         "digest": {
           "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
         },
-        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "local_path": "app-decoded.bin",
         "format": "unknown",
         "architecture": null
       },
@@ -480,7 +480,7 @@
       "predicate_type": "rea.reverse-engineering.command-observation",
       "operation": "execute_rizin_command",
       "parameters": {
-        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "path": "app-decoded.bin",
         "command": "pD 58 @ 0x817e18; pD 112 @ 0x81a016; pxw 4 @ 0x81a384; pxw 4 @ 0x8278c8; pD 196 @ 0x827778",
         "asm_arch": "arm",
         "asm_bits": 16,
@@ -488,7 +488,7 @@
         "base_address": "0x0080E000",
         "command_timeout_ms": 12000,
         "max_output_bytes": 32000,
-        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "provider_executable": "rizin.exe",
         "command_arguments": [
           "-N",
           "-q",
@@ -505,7 +505,7 @@
           "0x0080E000",
           "-c",
           "pD 58 @ 0x817e18; pD 112 @ 0x81a016; pxw 4 @ 0x81a384; pxw 4 @ 0x8278c8; pD 196 @ 0x827778",
-          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+          "app-decoded.bin"
         ]
       },
       "raw_result": {
@@ -547,7 +547,7 @@
       "locations": [
         {
           "kind": "artifact-path",
-          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+          "path": "app-decoded.bin"
         }
       ],
       "evidence_links": []

@@ -6,7 +6,7 @@
       "digest": {
         "sha256": "e655f3d61d4995b34294b87ca54d0b2b03ec523018d41e9be80e6bdc8527f4b6"
       },
-      "local_path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin",
+      "local_path": "secondary.bin",
       "format": "unknown",
       "architecture": null
     },
@@ -19,13 +19,13 @@
     "predicate_type": "rea.reverse-engineering.command-observation",
     "operation": "execute_rizin_command",
     "parameters": {
-      "path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin",
+      "path": "secondary.bin",
       "command": "pd 38 @ 0xe8; pd 50 @ 0x13c; pd 30 @ 0x1e8; pd 55 @ 0x800; pd 18 @ 0x82a4; pd 13 @ 0x82d2; pd 35 @ 0x790; pxw 8 @ 0x7f8",
       "asm_arch": "arm",
       "asm_bits": 16,
       "asm_cpu": "cortex",
       "base_address": "0x0",
-      "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+      "provider_executable": "rizin.exe",
       "command_arguments": [
         "-N",
         "-q",
@@ -42,7 +42,7 @@
         "0x0",
         "-c",
         "pd 38 @ 0xe8; pd 50 @ 0x13c; pd 30 @ 0x1e8; pd 55 @ 0x800; pd 18 @ 0x82a4; pd 13 @ 0x82d2; pd 35 @ 0x790; pxw 8 @ 0x7f8",
-        "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin"
+        "secondary.bin"
       ]
     },
     "raw_result": {
@@ -84,7 +84,7 @@
     "locations": [
       {
         "kind": "artifact-path",
-        "path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin"
+        "path": "secondary.bin"
       }
     ],
     "evidence_links": []
@@ -96,7 +96,7 @@
       "digest": {
         "sha256": "e655f3d61d4995b34294b87ca54d0b2b03ec523018d41e9be80e6bdc8527f4b6"
       },
-      "local_path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin",
+      "local_path": "secondary.bin",
       "format": "unknown",
       "architecture": null
     },
@@ -109,13 +109,13 @@
     "predicate_type": "rea.reverse-engineering.command-observation",
     "operation": "execute_rizin_command",
     "parameters": {
-      "path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin",
+      "path": "secondary.bin",
       "command": "pd 25 @ 0x19c; pd 12 @ 0x20c; pd 28 @ 0x868; pd 18 @ 0x8ea; pd 22 @ 0x7c4",
       "asm_arch": "arm",
       "asm_bits": 16,
       "asm_cpu": "cortex",
       "base_address": "0x0",
-      "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+      "provider_executable": "rizin.exe",
       "command_arguments": [
         "-N",
         "-q",
@@ -132,7 +132,7 @@
         "0x0",
         "-c",
         "pd 25 @ 0x19c; pd 12 @ 0x20c; pd 28 @ 0x868; pd 18 @ 0x8ea; pd 22 @ 0x7c4",
-        "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin"
+        "secondary.bin"
       ]
     },
     "raw_result": {
@@ -174,7 +174,7 @@
     "locations": [
       {
         "kind": "artifact-path",
-        "path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin"
+        "path": "secondary.bin"
       }
     ],
     "evidence_links": []
@@ -186,7 +186,7 @@
       "digest": {
         "sha256": "e655f3d61d4995b34294b87ca54d0b2b03ec523018d41e9be80e6bdc8527f4b6"
       },
-      "local_path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin",
+      "local_path": "secondary.bin",
       "format": "unknown",
       "architecture": null
     },
@@ -199,13 +199,13 @@
     "predicate_type": "rea.reverse-engineering.command-observation",
     "operation": "execute_rizin_command",
     "parameters": {
-      "path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin",
+      "path": "secondary.bin",
       "command": "pD 0xaa @ 0x230; pD 8 @ 0x2da; pD 0x7a @ 0x2e2; pD 0x7c @ 0x35c; pD 0x72 @ 0x878",
       "asm_arch": "arm",
       "asm_bits": 16,
       "asm_cpu": "cortex",
       "base_address": "0x0",
-      "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+      "provider_executable": "rizin.exe",
       "command_arguments": [
         "-N",
         "-q",
@@ -222,7 +222,7 @@
         "0x0",
         "-c",
         "pD 0xaa @ 0x230; pD 8 @ 0x2da; pD 0x7a @ 0x2e2; pD 0x7c @ 0x35c; pD 0x72 @ 0x878",
-        "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin"
+        "secondary.bin"
       ]
     },
     "raw_result": {
@@ -264,7 +264,7 @@
     "locations": [
       {
         "kind": "artifact-path",
-        "path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin"
+        "path": "secondary.bin"
       }
     ],
     "evidence_links": []
@@ -276,7 +276,7 @@
       "digest": {
         "sha256": "e655f3d61d4995b34294b87ca54d0b2b03ec523018d41e9be80e6bdc8527f4b6"
       },
-      "local_path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin",
+      "local_path": "secondary.bin",
       "format": "unknown",
       "architecture": null
     },
@@ -289,13 +289,13 @@
     "predicate_type": "rea.reverse-engineering.command-observation",
     "operation": "execute_rizin_command",
     "parameters": {
-      "path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin",
+      "path": "secondary.bin",
       "command": "pD 0x2c @ 0x6fc; pD 0xa4 @ 0x904; pxw 4 @ 0x608; pxw 4 @ 0x6f8; pD 0x22 @ 0x74c",
       "asm_arch": "arm",
       "asm_bits": 16,
       "asm_cpu": "cortex",
       "base_address": "0x0",
-      "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+      "provider_executable": "rizin.exe",
       "command_arguments": [
         "-N",
         "-q",
@@ -312,7 +312,7 @@
         "0x0",
         "-c",
         "pD 0x2c @ 0x6fc; pD 0xa4 @ 0x904; pxw 4 @ 0x608; pxw 4 @ 0x6f8; pD 0x22 @ 0x74c",
-        "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin"
+        "secondary.bin"
       ]
     },
     "raw_result": {
@@ -354,7 +354,7 @@
     "locations": [
       {
         "kind": "artifact-path",
-        "path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin"
+        "path": "secondary.bin"
       }
     ],
     "evidence_links": []
@@ -366,7 +366,7 @@
       "digest": {
         "sha256": "e655f3d61d4995b34294b87ca54d0b2b03ec523018d41e9be80e6bdc8527f4b6"
       },
-      "local_path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin",
+      "local_path": "secondary.bin",
       "format": "unknown",
       "architecture": null
     },
@@ -379,13 +379,13 @@
     "predicate_type": "rea.reverse-engineering.command-observation",
     "operation": "execute_rizin_command",
     "parameters": {
-      "path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin",
+      "path": "secondary.bin",
       "command": "pD 0x146 @ 0x3d8; pD 0x22 @ 0x52a",
       "asm_arch": "arm",
       "asm_bits": 16,
       "asm_cpu": "cortex",
       "base_address": "0x0",
-      "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+      "provider_executable": "rizin.exe",
       "command_arguments": [
         "-N",
         "-q",
@@ -402,7 +402,7 @@
         "0x0",
         "-c",
         "pD 0x146 @ 0x3d8; pD 0x22 @ 0x52a",
-        "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin"
+        "secondary.bin"
       ]
     },
     "raw_result": {
@@ -444,7 +444,7 @@
     "locations": [
       {
         "kind": "artifact-path",
-        "path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin"
+        "path": "secondary.bin"
       }
     ],
     "evidence_links": []
@@ -456,7 +456,7 @@
       "digest": {
         "sha256": "e655f3d61d4995b34294b87ca54d0b2b03ec523018d41e9be80e6bdc8527f4b6"
       },
-      "local_path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin",
+      "local_path": "secondary.bin",
       "format": "unknown",
       "architecture": null
     },
@@ -469,13 +469,13 @@
     "predicate_type": "rea.reverse-engineering.command-observation",
     "operation": "execute_rizin_command",
     "parameters": {
-      "path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin",
+      "path": "secondary.bin",
       "command": "pD 0x1c @ 0x51e",
       "asm_arch": "arm",
       "asm_bits": 16,
       "asm_cpu": "cortex",
       "base_address": "0x0",
-      "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+      "provider_executable": "rizin.exe",
       "command_arguments": [
         "-N",
         "-q",
@@ -492,7 +492,7 @@
         "0x0",
         "-c",
         "pD 0x1c @ 0x51e",
-        "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin"
+        "secondary.bin"
       ]
     },
     "raw_result": {
@@ -534,7 +534,7 @@
     "locations": [
       {
         "kind": "artifact-path",
-        "path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-rea-tools\\mcu-secondary\\secondary.bin"
+        "path": "secondary.bin"
       }
     ],
     "evidence_links": []

@@ -7,7 +7,7 @@
         "digest": {
           "sha256": "3d110a35f71c92c2cc6c1127ce68bd8bb28e34c7528df67a9710b8043c75d20c"
         },
-        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\rom\\stage1.rom",
+        "local_path": "stage1.rom",
         "format": "unknown",
         "architecture": null
       },
@@ -20,7 +20,7 @@
       "predicate_type": "rea.reverse-engineering.command-observation",
       "operation": "execute_rizin_command",
       "parameters": {
-        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\rom\\stage1.rom",
+        "path": "stage1.rom",
         "command": "pd 4 @ 0x1862; pxw 8 @ 0x186c; pd 4 @ 0x1d22; pxw 8 @ 0x1d2c; pd 32 @ 0x1fb8; pxw 44 @ 0x2024",
         "asm_arch": "arm",
         "asm_bits": 16,
@@ -28,7 +28,7 @@
         "base_address": "0x0",
         "command_timeout_ms": 12000,
         "max_output_bytes": 22000,
-        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "provider_executable": "rizin.exe",
         "command_arguments": [
           "-N",
           "-q",
@@ -45,7 +45,7 @@
           "0x0",
           "-c",
           "pd 4 @ 0x1862; pxw 8 @ 0x186c; pd 4 @ 0x1d22; pxw 8 @ 0x1d2c; pd 32 @ 0x1fb8; pxw 44 @ 0x2024",
-          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\rom\\stage1.rom"
+          "stage1.rom"
         ]
       },
       "raw_result": {
@@ -87,7 +87,7 @@
       "locations": [
         {
           "kind": "artifact-path",
-          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\rom\\stage1.rom"
+          "path": "stage1.rom"
         }
       ],
       "evidence_links": []
@@ -99,7 +99,7 @@
         "digest": {
           "sha256": "3d110a35f71c92c2cc6c1127ce68bd8bb28e34c7528df67a9710b8043c75d20c"
         },
-        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\rom\\stage1.rom",
+        "local_path": "stage1.rom",
         "format": "unknown",
         "architecture": null
       },
@@ -112,7 +112,7 @@
       "predicate_type": "rea.reverse-engineering.command-observation",
       "operation": "execute_rizin_command",
       "parameters": {
-        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\rom\\stage1.rom",
+        "path": "stage1.rom",
         "command": "pd 99 @ 0x1a60; pxw 224 @ 0x1c3c; pd 13 @ 0x24ce; pxw 16 @ 0x255c",
         "asm_arch": "arm",
         "asm_bits": 16,
@@ -120,7 +120,7 @@
         "base_address": "0x0",
         "command_timeout_ms": 12000,
         "max_output_bytes": 22000,
-        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "provider_executable": "rizin.exe",
         "command_arguments": [
           "-N",
           "-q",
@@ -137,7 +137,7 @@
           "0x0",
           "-c",
           "pd 99 @ 0x1a60; pxw 224 @ 0x1c3c; pd 13 @ 0x24ce; pxw 16 @ 0x255c",
-          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\rom\\stage1.rom"
+          "stage1.rom"
         ]
       },
       "raw_result": {
@@ -179,7 +179,7 @@
       "locations": [
         {
           "kind": "artifact-path",
-          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-ble-re\\rom\\stage1.rom"
+          "path": "stage1.rom"
         }
       ],
       "evidence_links": []

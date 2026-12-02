@@ -1,6 +1,6 @@
 # Xiaomi Electric Scooter 5 Pro — MCU 0007 et BLE 2.7.0_0015
 
-[Progression du reverse et références par image](README.md#progression-du-reverse)
+[Progression du reverse et références par image](../README.md#progression-du-reverse)
 
 **Le firmware BLE contient un chemin de mise à jour du MCU.** L'AppPatch Realtek reçoit les données via GATT et possède un relais UART/XMODEM avec le contrôleur. Avant d'envoyer au MCU sa demande de vérification, la branche étudiée vérifie localement le paquet, dont le modèle, la version et la signature. Les deux binaires permettent d'expliquer ce trajet. L'acceptation d'un firmware modifié et la récupération après un échec de démarrage restent à établir. Xiaomi documente la mise à jour du modèle depuis Xiaomi Home. [Xiaomi Electric Scooter 5 Pro](https://www.mi.com/global/product/xiaomi-electric-scooter-5-pro/)
 
@@ -8,10 +8,10 @@
 
 | Entrée | Images retrouvées | Pseudo-source |
 | --- | --- | --- |
-| `xiaomi.scooter.5pro-mcu-0007.bin` | Application principale liée à `0x08003000` et deuxième application liée à `0x00000000`. Chacune possède ses vecteurs, son démarrage et son espace d'adressage. | C embarqué. [Conteneur](analyse-mcu/format-conteneur.md) · [Image principale](analyse-mcu/image-principale.md) · [C principal](analyse-mcu/image_principale_pseudo.c) · [Image secondaire](analyse-mcu/image-secondaire.md) · [C secondaire](analyse-mcu/image_secondaire_pseudo.c) |
-| `xiaomi.scooter.5pro-ble-2.7.0_0015.bin` | RomPatch Realtek et AppPatch RTL8762C. L'AppPatch a été décompressé à partir des douze blocs LZMA du fichier. | C embarqué. Plusieurs chemins de fichiers d'origine en `.c` subsistent dans l'AppPatch. [Conteneur](analyse-ble/format-conteneur.md) · [Architecture](analyse-ble/architecture-ble.md) · [C BLE](analyse-ble/pseudo-source-ble.c) |
+| `xiaomi.scooter.5pro-mcu-0007.bin` | Application principale liée à `0x08003000` et deuxième application liée à `0x00000000`. Chacune possède ses vecteurs, son démarrage et son espace d'adressage. | C embarqué. [Conteneur](../analyse-mcu/format-conteneur.md) · [Image principale](../analyse-mcu/image-principale.md) · [C principal](../analyse-mcu/image_principale_pseudo.c) · [Image secondaire](../analyse-mcu/image-secondaire.md) · [C secondaire](../analyse-mcu/image_secondaire_pseudo.c) |
+| `xiaomi.scooter.5pro-ble-2.7.0_0015.bin` | RomPatch Realtek et AppPatch RTL8762C. L'AppPatch a été décompressé à partir des douze blocs LZMA du fichier. | C embarqué. Plusieurs chemins de fichiers d'origine en `.c` subsistent dans l'AppPatch. [Conteneur](../analyse-ble/format-conteneur.md) · [Architecture](../analyse-ble/architecture-ble.md) · [C BLE](../analyse-ble/pseudo-source-ble.c) |
 
-REA 6.9.0 a servi aux empreintes, aux mesures d'entropie et aux observations avec Rizin. Ghidra 12.1.3 a été utilisé directement pour la décompilation ARM, avec les cartographies vérifiées pour chaque image. Un rendu a été obtenu pour les 777 fonctions détectées dans le MCU principal, les 147 du MCU secondaire, les 941 de l'AppPatch et les 302 des plages lisibles du RomPatch. Les fichiers C annotés reconstruisent les chemins étudiés manuellement. Les inventaires conservent aussi les adresses dont le rôle reste à établir. [Inventaire MCU principal](analyse-mcu/inventaire-principal.txt) · [Inventaire MCU secondaire](analyse-mcu/inventaire-secondaire.tsv) · [Inventaire BLE](analyse-ble/inventaire-fonctions.tsv)
+REA 6.9.0 a servi aux empreintes, aux mesures d'entropie et aux observations avec Rizin. Ghidra 12.1.3 a été utilisé directement pour la décompilation ARM, avec les cartographies vérifiées pour chaque image. Un rendu a été obtenu pour les 777 fonctions détectées dans le MCU principal, les 147 du MCU secondaire, les 941 de l'AppPatch et les 302 des plages lisibles du RomPatch. Les fichiers C annotés reconstruisent les chemins étudiés manuellement. Les inventaires conservent aussi les adresses dont le rôle reste à établir. [Inventaire MCU principal](../analyse-mcu/inventaire-principal.txt) · [Inventaire MCU secondaire](../analyse-mcu/inventaire-secondaire.tsv) · [Inventaire BLE](../analyse-ble/inventaire-fonctions.tsv)
 
 ## Référentiels C par adresse
 
@@ -19,26 +19,26 @@ Les référentiels donnent une entrée à chaque fonction reconnue, avec un fich
 
 | Image | Entrées | Accès |
 | --- | ---: | --- |
-| MCU principal DEPRD5C | 778, dont une routine auxiliaire confirmée via REA | [Référentiel MCU principal](analyse-mcu/decompilation-principale/README.md) |
-| MCU secondaire SZMC-ES-ZM-0283M | 147 | [Référentiel MCU secondaire](analyse-mcu/decompilation-secondaire/README.md) |
-| BLE AppPatch et plages lisibles du RomPatch | 1 243 | [Référentiel BLE](analyse-ble/decompilation/README.md) |
+| MCU principal DEPRD5C | 778, dont une routine auxiliaire confirmée via REA | [Référentiel MCU principal](../analyse-mcu/decompilation-principale/README.md) |
+| MCU secondaire SZMC-ES-ZM-0283M | 147 | [Référentiel MCU secondaire](../analyse-mcu/decompilation-secondaire/README.md) |
+| BLE AppPatch et plages lisibles du RomPatch | 1 243 | [Référentiel BLE](../analyse-ble/decompilation/README.md) |
 
 ### Routines reconstruites et vérifiées
 
-- **MCU principal.** La revue documente 32 adresses liées à l’ADC, à la télémétrie, aux diagnostics et aux calculs. Le C explicite le parcours des échantillons DMA, les comparaisons partielles entre voisins et la conversion par la table de mesure. [C annoté](analyse-mcu/image_principale_pseudo.c) · [Revue fonction par fonction](analyse-mcu/revue-fonctions-principales.md)
-- **MCU secondaire.** Le C du runtime couvre 35 entrées. Les divisions renvoient le quotient et le reste. Le désassemblage a retrouvé trois entrées courtes de soustraction absentes de l’inventaire Ghidra initial. Les tests comparent notamment les conversions, l’arithmétique binary32 et binary64 et le calcul de la destination de branchements indirects. [C du runtime](analyse-mcu/image_secondaire_runtime.c) · [Index et résultats](analyse-mcu/runtime-secondaire.md) · [Script de comparaison](verifier_runtime_secondaire.py)
-- **BLE.** Le C des services décrit les temporisateurs, les demandes radio, la file GAP, les événements de liaison et les valeurs Mi. Les deux fonctions de recherche concordent avec le binaire sur 543 essais et la conversion des intervalles a été vérifiée sur les 65 536 entrées de 16 bits. [C des services BLE](analyse-ble/pseudo-source-ble-services.c) · [Relevés REA](analyse-ble/preuves-services-ble.json)
+- **MCU principal.** La revue documente 32 adresses liées à l’ADC, à la télémétrie, aux diagnostics et aux calculs. Le C explicite le parcours des échantillons DMA, les comparaisons partielles entre voisins et la conversion par la table de mesure. [C annoté](../analyse-mcu/image_principale_pseudo.c) · [Revue fonction par fonction](../analyse-mcu/revue-fonctions-principales.md)
+- **MCU secondaire.** Le C du runtime couvre 35 entrées. Les divisions renvoient le quotient et le reste. Le désassemblage a retrouvé trois entrées courtes de soustraction absentes de l’inventaire Ghidra initial. Les tests comparent notamment les conversions, l’arithmétique binary32 et binary64 et le calcul de la destination de branchements indirects. [C du runtime](../analyse-mcu/image_secondaire_runtime.c) · [Index et résultats](../analyse-mcu/runtime-secondaire.md) · [Script de comparaison](../verifier_runtime_secondaire.py)
+- **BLE.** Le C des services décrit les temporisateurs, les demandes radio, la file GAP, les événements de liaison et les valeurs Mi. Les deux fonctions de recherche concordent avec le binaire sur 543 essais et la conversion des intervalles a été vérifiée sur les 65 536 entrées de 16 bits. [C des services BLE](../analyse-ble/pseudo-source-ble-services.c) · [Relevés REA](../analyse-ble/preuves-services-ble.json)
 
 ## Télémétrie reçue par le téléphone
 
-- **BLE 2.7.0_0015.** Inventaire des 50 branches de lecture et des 34 branches de rapport, du cache de trajet, des caractéristiques de sortie et de l’afficheur. Le code explique les conversions et le déclenchement des rapports. [Cartographie des sorties BLE](analyse-ble/telemetrie-sortante.md) · [Pseudo-C des calculs BLE](analyse-ble/pseudo-source-ble-telemetrie.c)
-- **MCU 0007.** Deux blocs série côté moteur, filtre de vitesse, voies thermiques et estimation locale du niveau de batterie. Le BMS principal possède son propre service de lecture de mesures. [Télémétrie moteur](analyse-mcu/telemetrie-moteur.md) · [Pseudo-C du MCU moteur](analyse-mcu/image_secondaire_telemetrie.c) · [Groupes de lecture du BMS](analyse-mcu/image-principale.md#exposition-des-mesures-par-la-liaison-série)
+- **BLE 2.7.0_0015.** Inventaire des 50 branches de lecture et des 34 branches de rapport, du cache de trajet, des caractéristiques de sortie et de l’afficheur. Le code explique les conversions et le déclenchement des rapports. [Cartographie des sorties BLE](../analyse-ble/telemetrie-sortante.md) · [Pseudo-C des calculs BLE](../analyse-ble/pseudo-source-ble-telemetrie.c)
+- **MCU 0007.** Deux blocs série côté moteur, filtre de vitesse, voies thermiques et estimation locale du niveau de batterie. Le BMS principal possède son propre service de lecture de mesures. [Télémétrie moteur](../analyse-mcu/telemetrie-moteur.md) · [Pseudo-C du MCU moteur](../analyse-mcu/image_secondaire_telemetrie.c) · [Groupes de lecture du BMS](../analyse-mcu/image-principale.md#exposition-des-mesures-par-la-liaison-série)
 
 ## Chaîne observée et limites
 
-La relecture des registres I²C et de leurs destinations RAM attribue à l’image **DEPRD5C** un rôle de gestion de batterie (BMS). L’image **SZMC-ES-ZM-0283M** contient des routines d’acquisition et de commande moteur. Le chemin de mise à jour détaillé pour DEPRD5C concerne la première image. La sélection de la cible et l’amorçage de la seconde restent à suivre sur cette variante. [Rôle de DEPRD5C](analyse-mcu/image-principale.md#périphériques-et-supervision) · [Image secondaire](analyse-mcu/image-secondaire.md)
+La relecture des registres I²C et de leurs destinations RAM attribue à l’image **DEPRD5C** un rôle de gestion de batterie (BMS). L’image **SZMC-ES-ZM-0283M** contient des routines d’acquisition et de commande moteur. Le chemin de mise à jour détaillé pour DEPRD5C concerne la première image. La sélection de la cible et l’amorçage de la seconde restent à suivre sur cette variante. [Rôle de DEPRD5C](../analyse-mcu/image-principale.md#périphériques-et-supervision) · [Image secondaire](../analyse-mcu/image-secondaire.md)
 
-Le réglage de régulateur a été retrouvé dans le code BLE. Il est stocké, relu et inclus dans une trame de conduite que l’image secondaire décode. Sa boucle périodique contient une logique de stabilité et de maintien d’une commande. Dans le chemin d’initialisation BLE étudié, la remise à zéro d’un état actif précède la comparaison des variantes. La disponibilité de l’option dans Xiaomi Home et son comportement physique restent à vérifier pour chaque révision. [Régulateur et fonctions de service](analyse-ble/options-regionales.md) · [Traitement MCU secondaire](analyse-mcu/image-secondaire.md#maintien-de-la-commande-de-conduite)
+Le réglage de régulateur a été retrouvé dans le code BLE. Il est stocké, relu et inclus dans une trame de conduite que l’image secondaire décode. Sa boucle périodique contient une logique de stabilité et de maintien d’une commande. Dans le chemin d’initialisation BLE étudié, la remise à zéro d’un état actif précède la comparaison des variantes. La disponibilité de l’option dans Xiaomi Home et son comportement physique restent à vérifier pour chaque révision. [Régulateur et fonctions de service](../analyse-ble/options-regionales.md) · [Traitement MCU secondaire](../analyse-mcu/image-secondaire.md#maintien-de-la-commande-de-conduite)
 
 | Étape | Preuve statique | Portée |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ Les chaînes UART de lecture de version, de lecture des métadonnées, de vérif
 
 ## Vérification des pseudo-sources
 
-Les adresses ci-dessous ont été contrôlées avec REA/Rizin. Le script exécute les instructions Thumb originales dans Unicorn 2.1.4 et compare leurs résultats à des modèles indépendants. Il ne charge que les images dont les empreintes sont vérifiées, avec des plages d’exécution bornées et sans périphérique ni connexion à la trottinette. [Script de vérification](verifier_routines.py) · [Preuves REA MCU](analyse-mcu/preuves-validation.json) · [Preuves REA BLE](analyse-ble/preuves-validation.json)
+Les adresses ci-dessous ont été contrôlées avec REA/Rizin. Le script exécute les instructions Thumb originales dans Unicorn 2.1.4 et compare leurs résultats à des modèles indépendants. Il ne charge que les images dont les empreintes sont vérifiées, avec des plages d’exécution bornées et sans périphérique ni connexion à la trottinette. [Script de vérification](../verifier_routines.py) · [Preuves REA MCU](../analyse-mcu/preuves-validation.json) · [Preuves REA BLE](../analyse-ble/preuves-validation.json)
 
 | Image | Routine | Résultat |
 | --- | --- | --- |
@@ -66,7 +66,7 @@ Le test se relance avec `python -B verifier_routines.py` depuis un environnement
 
 Les trois pseudo-sources ont aussi été compilées en fichiers objets C11. Les fonctions C des CRC, de l’horloge et de l’expansion des données RAM ont été compilées séparément, puis comparées aux instructions Thumb sur les mêmes entrées. Les résultats ont concordé. Les opérations externes annotées dans le C restent des dépendances à ce stade.
 
-Les vérifications ciblées dans les rapports MCU couvrent aussi les agrégats de défauts, la lecture de l’horloge matérielle et son CRC-8 pour l’image principale, ainsi que 900 scénarios du calendrier logiciel de l’image secondaire. [Vérifications MCU principal](analyse-mcu/image-principale.md#couverture-et-reproductibilité) · [Vérifications MCU secondaire](analyse-mcu/image-secondaire.md#traçabilité-et-couverture)
+Les vérifications ciblées dans les rapports MCU couvrent aussi les agrégats de défauts, la lecture de l’horloge matérielle et son CRC-8 pour l’image principale, ainsi que 900 scénarios du calendrier logiciel de l’image secondaire. [Vérifications MCU principal](../analyse-mcu/image-principale.md#couverture-et-reproductibilité) · [Vérifications MCU secondaire](../analyse-mcu/image-secondaire.md#traçabilité-et-couverture)
 
 ## Risque de briquage
 

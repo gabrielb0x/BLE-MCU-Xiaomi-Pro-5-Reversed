@@ -7,7 +7,7 @@
         "digest": {
           "sha256": "e655f3d61d4995b34294b87ca54d0b2b03ec523018d41e9be80e6bdc8527f4b6"
         },
-        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-moteur-dec01\\moteur.bin",
+        "local_path": "moteur.bin",
         "format": "unknown",
         "architecture": null
       },
@@ -20,7 +20,7 @@
       "predicate_type": "rea.reverse-engineering.command-observation",
       "operation": "execute_rizin_command",
       "parameters": {
-        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-moteur-dec01\\moteur.bin",
+        "path": "moteur.bin",
         "command": "pxw 192 @ 0; pD 10 @ 0x00da; pD 2 @ 0x45dc; pD 2 @ 0x4754; pD 6 @ 0x838c; pxw 4 @ 0x8394",
         "asm_arch": "arm",
         "asm_bits": 16,
@@ -28,7 +28,7 @@
         "base_address": "0x00000000",
         "command_timeout_ms": 12000,
         "max_output_bytes": 18000,
-        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "provider_executable": "rizin.exe",
         "command_arguments": [
           "-N",
           "-q",
@@ -45,7 +45,7 @@
           "0x00000000",
           "-c",
           "pxw 192 @ 0; pD 10 @ 0x00da; pD 2 @ 0x45dc; pD 2 @ 0x4754; pD 6 @ 0x838c; pxw 4 @ 0x8394",
-          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-moteur-dec01\\moteur.bin"
+          "moteur.bin"
         ]
       },
       "raw_result": {
@@ -87,7 +87,7 @@
       "locations": [
         {
           "kind": "artifact-path",
-          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-moteur-dec01\\moteur.bin"
+          "path": "moteur.bin"
         }
       ],
       "evidence_links": []

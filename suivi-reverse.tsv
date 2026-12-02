@@ -83,3 +83,5 @@ MCU BMS	comparee	0x08008978 0x08010704 0x08010740 0x08010808 0x08012F88 0x08012F
 MCU moteur	comparee	0x00D4 0x00C0 0x00C8 0x9AF4	analyse-mcu/amorce-compteurs-moteur.md
 AppPatch	comparee	0x00829EB8 0x00829E92 0x00828BB0 0x00828BD4	analyse-ble/flux-texte.md
 AppPatch	entree_comparee	0x00829E88	analyse-ble/flux-texte.md
+AppPatch	comparee	0x00831FD0	docs/securite.md
+MCU BMS	comparee	0x08005B82 0x08005BC4	docs/securite.md

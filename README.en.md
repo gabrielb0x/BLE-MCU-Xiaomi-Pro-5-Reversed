@@ -1,0 +1,63 @@
+# Xiaomi Electric Scooter 5 Pro
+
+**Reverse engineering the BLE, battery management, and motor firmware, with a local emulation dashboard.**
+
+[Français](README.md) · [How the scooter works (French)](docs/COMMENT-CA-MARCHE.md) · [Security review (French)](docs/securite.md) · [MIT license](LICENSE)
+
+This project follows how the scooter measures, calculates, and publishes its data. It includes component reports, readable C pseudocode, REA evidence, and verification scripts that compare the models with the original ARM Thumb instructions.
+
+| Component | Analysis coverage |
+| --- | --- |
+| **BLE AppPatch and RomPatch** | Telemetry, display, trip statistics, analog signal processing, and internal routines. [Architecture](analyse-ble/architecture-ble.md) · [Telemetry](analyse-ble/telemetrie-sortante.md) |
+| **Battery management MCU** | Cell and temperature readings, charge estimation, and calculations using firmware lookup tables. [BMS image](analyse-mcu/image-principale.md) · [Measurement review](analyse-mcu/revue-fonctions-principales.md) |
+| **Motor MCU** | Startup, acquisition, temperature conversion, counters, and the publication of measurements. [Motor image](analyse-mcu/image-secondaire.md) · [Telemetry](analyse-mcu/telemetrie-moteur.md) |
+
+## Quick start
+
+1. Install Python 3.10 or later, the [Unicorn](https://www.unicorn-engine.org/) 2 Python package, and [Zig](https://ziglang.org/). Use `zig` on your PATH or set `PRO5_ZIG` to its location.
+2. Place the two firmware files listed below at the root of your clone.
+3. Run the dashboard from the repository root and open its local address.
+
+```sh
+python -m dashboard.serveur
+```
+
+[Open the dashboard at 127.0.0.1:8765](http://127.0.0.1:8765/) · [Scenarios and tests](dashboard/README.md)
+
+The dashboard compares original Thumb code with compiled C pseudocode. Its three scenarios cover trip calculations, battery cell summaries, and motor temperature curves.
+
+### Local inputs
+
+| File | SHA-256 |
+| --- | --- |
+| `xiaomi.scooter.5pro-ble-2.7.0_0015.bin` | `061d34cac06fb31d93ff8f47650cd09d61fa46e7a883b35c23f35cabff1e6df7` |
+| `xiaomi.scooter.5pro-mcu-0007.bin` | `ddcd65400c4fbdb45cb4cdbec2e812026d7bc6cb755fd9dd0180800caed5f9b8` |
+
+These binaries are local inputs. The MIT license covers original project contributions and the emulation dashboard. Third-party firmware and material remain subject to their own rights. [License text](LICENSE)
+
+## Reverse-engineering progress
+
+<!-- progression-reverse:debut -->
+| Image | Known entries | With C | Reviewed | Compared in emulation |
+| --- | ---: | ---: | ---: | ---: |
+| AppPatch | 954 | 389 (40.8%) | 224 (23.5%) | 118 (12.4%) |
+| RomPatch 1 | 169 | 18 (10.7%) | 18 (10.7%) | 15 (8.9%) |
+| RomPatch 2 | 134 | 28 (20.9%) | 28 (20.9%) | 27 (20.1%) |
+| BMS MCU | 778 | 714 (91.8%) | 150 (19.3%) | 91 (11.7%) |
+| Motor MCU | 152 | 138 (90.8%) | 94 (61.8%) | 85 (55.9%) |
+| **Total** | 2187 | 1287 (58.8%) | 514 (23.5%) | 336 (15.4%) |
+<!-- progression-reverse:fin -->
+
+**With C** includes raw decompiler output and rewritten models. **Reviewed** counts entries with a supporting reference. **Compared in emulation** counts entries for which at least one behavior was checked against original Thumb code. The chip ROM and an opaque RomPatch region limit measurable coverage. [Address register](suivi-reverse.tsv) · [Research history](docs/HISTORIQUE.md)
+
+## Repository layout
+
+```text
+docs/           User guide, technical overview, security review, and research history
+analyse-ble/    BLE reports, evidence, and models
+analyse-mcu/    Battery and motor reports, evidence, and models
+dashboard/      Emulation harness and local web interface
+tools/          Repository maintenance tools
+```
+
+[BLE index](analyse-ble/README.md) · [MCU index](analyse-mcu/README.md) · [Technical overview](docs/SYNTHESE.md) · [Maintainer’s guide](docs/ARBORESCENCE.md)

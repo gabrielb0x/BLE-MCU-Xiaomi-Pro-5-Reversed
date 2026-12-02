@@ -6,7 +6,7 @@
       "digest": {
         "sha256": "ddcd65400c4fbdb45cb4cdbec2e812026d7bc6cb755fd9dd0180800caed5f9b8"
       },
-      "local_path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-mcu-0007.bin",
+      "local_path": "xiaomi.scooter.5pro-mcu-0007.bin",
       "format": "file",
       "architecture": null
     },
@@ -19,14 +19,14 @@
     "predicate_type": "rea.analysis",
     "operation": "inspect_byte_entropy",
     "parameters": {
-      "path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-mcu-0007.bin",
+      "path": "xiaomi.scooter.5pro-mcu-0007.bin",
       "block_size": 4096,
       "offset": 0
     },
     "raw_result": null,
     "normalized_result": {
       "artifact": {
-        "path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-mcu-0007.bin",
+        "path": "xiaomi.scooter.5pro-mcu-0007.bin",
         "bytes": 149504,
         "sha256": "ddcd65400c4fbdb45cb4cdbec2e812026d7bc6cb755fd9dd0180800caed5f9b8"
       },
@@ -257,10 +257,10 @@
     "locations": [
       {
         "kind": "artifact-path",
-        "path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-mcu-0007.bin"
+        "path": "xiaomi.scooter.5pro-mcu-0007.bin"
       }
     ],
     "evidence_links": [],
-    "caller_input_path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-mcu-0007.bin"
+    "caller_input_path": "xiaomi.scooter.5pro-mcu-0007.bin"
   }
 ]

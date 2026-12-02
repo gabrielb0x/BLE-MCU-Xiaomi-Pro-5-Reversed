@@ -6,3 +6,8 @@
 *.py[cod]
 __pycache__/
 .venv/
+.env
+.env.*
+!.env.example
+*.pcap
+*.pcapng

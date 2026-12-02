@@ -6,7 +6,7 @@
       "digest": {
         "sha256": "061d34cac06fb31d93ff8f47650cd09d61fa46e7a883b35c23f35cabff1e6df7"
       },
-      "local_path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
+      "local_path": "xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
       "format": "file",
       "architecture": null
     },
@@ -19,7 +19,7 @@
     "predicate_type": "rea.analysis",
     "operation": "inspect_byte_entropy",
     "parameters": {
-      "path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
+      "path": "xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
       "block_size": 4096,
       "offset": 12232,
       "length": 11776
@@ -27,7 +27,7 @@
     "raw_result": null,
     "normalized_result": {
       "artifact": {
-        "path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
+        "path": "xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
         "bytes": 152552,
         "sha256": "061d34cac06fb31d93ff8f47650cd09d61fa46e7a883b35c23f35cabff1e6df7"
       },
@@ -83,11 +83,11 @@
     "locations": [
       {
         "kind": "artifact-path",
-        "path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-ble-2.7.0_0015.bin"
+        "path": "xiaomi.scooter.5pro-ble-2.7.0_0015.bin"
       }
     ],
     "evidence_links": [],
-    "caller_input_path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-ble-2.7.0_0015.bin"
+    "caller_input_path": "xiaomi.scooter.5pro-ble-2.7.0_0015.bin"
   },
   {
     "evidence_id": "ev_3d4165785e630f71331a57eb744b1e43e7249b2605094288bc43e1c62556e100",
@@ -96,7 +96,7 @@
       "digest": {
         "sha256": "061d34cac06fb31d93ff8f47650cd09d61fa46e7a883b35c23f35cabff1e6df7"
       },
-      "local_path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
+      "local_path": "xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
       "format": "file",
       "architecture": null
     },
@@ -109,14 +109,14 @@
     "predicate_type": "rea.analysis",
     "operation": "inspect_byte_entropy",
     "parameters": {
-      "path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
+      "path": "xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
       "block_size": 4096,
       "offset": 0
     },
     "raw_result": null,
     "normalized_result": {
       "artifact": {
-        "path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
+        "path": "xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
         "bytes": 152552,
         "sha256": "061d34cac06fb31d93ff8f47650cd09d61fa46e7a883b35c23f35cabff1e6df7"
       },
@@ -352,11 +352,11 @@
     "locations": [
       {
         "kind": "artifact-path",
-        "path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-ble-2.7.0_0015.bin"
+        "path": "xiaomi.scooter.5pro-ble-2.7.0_0015.bin"
       }
     ],
     "evidence_links": [],
-    "caller_input_path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-ble-2.7.0_0015.bin"
+    "caller_input_path": "xiaomi.scooter.5pro-ble-2.7.0_0015.bin"
   },
   {
     "evidence_id": "ev_1effd1f813bbba40c57d5d1596d9036d138368cc8b5dc3e9533dce06aff9f0d8",
@@ -365,7 +365,7 @@
       "digest": {
         "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
       },
-      "local_path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+      "local_path": "app-decoded.bin",
       "format": "file",
       "architecture": null
     },
@@ -378,14 +378,14 @@
     "predicate_type": "rea.analysis",
     "operation": "inspect_byte_entropy",
     "parameters": {
-      "path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+      "path": "app-decoded.bin",
       "block_size": 4096,
       "offset": 0
     },
     "raw_result": null,
     "normalized_result": {
       "artifact": {
-        "path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin",
+        "path": "app-decoded.bin",
         "bytes": 181612,
         "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
       },
@@ -645,10 +645,10 @@
     "locations": [
       {
         "kind": "artifact-path",
-        "path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+        "path": "app-decoded.bin"
       }
     ],
     "evidence_links": [],
-    "caller_input_path": "C:\\Users\\gab ex_749\\AppData\\Local\\Temp\\pro5-ble-re\\app-decoded.bin"
+    "caller_input_path": "app-decoded.bin"
   }
 ]

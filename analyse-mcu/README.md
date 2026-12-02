@@ -1,0 +1,13 @@
+# Analyse du MCU
+
+Le paquet `0007` contient deux images. Les adresses de l’image BMS et les offsets de l’image moteur suivent des conventions distinctes. [Format et découpage du paquet](format-conteneur.md)
+
+| Pour étudier | Image BMS | Image moteur |
+| --- | --- | --- |
+| Les rôles et l’organisation | [Image principale](image-principale.md) | [Image secondaire](image-secondaire.md) |
+| Le démarrage et le temps | [Amorce BMS](amorce-bms.md) · [Calendrier](calendrier-bms.md) | [Initialisation](initialisation-moteur.md) · [Compteurs](amorce-compteurs-moteur.md) |
+| Les mesures | [Lectures et grilles BMS](lecture-mesures-bms.md) · [Estimations](estimation-bms.md) | [Acquisition](pilote-acquisition-moteur.md) · [Télémétrie moteur](telemetrie-moteur.md) |
+| Les calculs et les états | [Pas de correction BMS](variations-estimation-bms.md) | [Calculs Q15](calculs-q15-moteur.md) · [Files de télémétrie](files-telemetrie-moteur.md) |
+| Une adresse ou une entrée de fonction | [Index BMS](decompilation-principale/README.md) | [Index moteur](decompilation-secondaire/README.md) |
+
+Les rapports contiennent les liens vers le pseudo-C, les vérificateurs et les relevés. [Suivi des adresses](../suivi-reverse.tsv) · [Audit défensif](../docs/securite.md)

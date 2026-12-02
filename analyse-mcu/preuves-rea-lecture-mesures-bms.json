@@ -8,7 +8,7 @@
         "digest": {
           "sha256": "f60ef240f120317a2b9c02515ed3393a395e378ca039a7d86c0715a9533a46e3"
         },
-        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin",
+        "local_path": "mcu-primary.bin",
         "format": "unknown",
         "architecture": null
       },
@@ -21,7 +21,7 @@
       "predicate_type": "rea.reverse-engineering.command-observation",
       "operation": "execute_rizin_command",
       "parameters": {
-        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin",
+        "path": "mcu-primary.bin",
         "command": "pD 24 @ 0x0800ae50; pxw 8 @ 0x0800ae68; pD 24 @ 0x0800ae70; pxw 8 @ 0x0800ae88; pD 14 @ 0x0800aeb4; pxw 8 @ 0x0800aec4",
         "asm_arch": "arm",
         "asm_bits": 16,
@@ -29,7 +29,7 @@
         "base_address": "0x08002000",
         "command_timeout_ms": 12000,
         "max_output_bytes": 18000,
-        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "provider_executable": "rizin.exe",
         "command_arguments": [
           "-N",
           "-q",
@@ -46,7 +46,7 @@
           "0x08002000",
           "-c",
           "pD 24 @ 0x0800ae50; pxw 8 @ 0x0800ae68; pD 24 @ 0x0800ae70; pxw 8 @ 0x0800ae88; pD 14 @ 0x0800aeb4; pxw 8 @ 0x0800aec4",
-          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin"
+          "mcu-primary.bin"
         ]
       },
       "raw_result": {
@@ -88,7 +88,7 @@
       "locations": [
         {
           "kind": "artifact-path",
-          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin"
+          "path": "mcu-primary.bin"
         }
       ],
       "evidence_links": []
@@ -100,7 +100,7 @@
         "digest": {
           "sha256": "f60ef240f120317a2b9c02515ed3393a395e378ca039a7d86c0715a9533a46e3"
         },
-        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin",
+        "local_path": "mcu-primary.bin",
         "format": "unknown",
         "architecture": null
       },
@@ -113,7 +113,7 @@
       "predicate_type": "rea.reverse-engineering.command-observation",
       "operation": "execute_rizin_command",
       "parameters": {
-        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin",
+        "path": "mcu-primary.bin",
         "command": "pD 18 @ 0x0800aecc; pxw 8 @ 0x0800aee0; pD 18 @ 0x0800aee8; pxw 8 @ 0x0800aefc; pD 18 @ 0x0800af24; pxw 8 @ 0x0800af38",
         "asm_arch": "arm",
         "asm_bits": 16,
@@ -121,7 +121,7 @@
         "base_address": "0x08002000",
         "command_timeout_ms": 12000,
         "max_output_bytes": 18000,
-        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "provider_executable": "rizin.exe",
         "command_arguments": [
           "-N",
           "-q",
@@ -138,7 +138,7 @@
           "0x08002000",
           "-c",
           "pD 18 @ 0x0800aecc; pxw 8 @ 0x0800aee0; pD 18 @ 0x0800aee8; pxw 8 @ 0x0800aefc; pD 18 @ 0x0800af24; pxw 8 @ 0x0800af38",
-          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin"
+          "mcu-primary.bin"
         ]
       },
       "raw_result": {
@@ -180,7 +180,7 @@
       "locations": [
         {
           "kind": "artifact-path",
-          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin"
+          "path": "mcu-primary.bin"
         }
       ],
       "evidence_links": []
@@ -192,7 +192,7 @@
         "digest": {
           "sha256": "f60ef240f120317a2b9c02515ed3393a395e378ca039a7d86c0715a9533a46e3"
         },
-        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin",
+        "local_path": "mcu-primary.bin",
         "format": "unknown",
         "architecture": null
       },
@@ -205,7 +205,7 @@
       "predicate_type": "rea.reverse-engineering.command-observation",
       "operation": "execute_rizin_command",
       "parameters": {
-        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin",
+        "path": "mcu-primary.bin",
         "command": "pD 44 @ 0x080102cc; pxw 4 @ 0x080102f8; pD 40 @ 0x08018176; pD 40 @ 0x0801819e",
         "asm_arch": "arm",
         "asm_bits": 16,
@@ -213,7 +213,7 @@
         "base_address": "0x08002000",
         "command_timeout_ms": 12000,
         "max_output_bytes": 18000,
-        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "provider_executable": "rizin.exe",
         "command_arguments": [
           "-N",
           "-q",
@@ -230,7 +230,7 @@
           "0x08002000",
           "-c",
           "pD 44 @ 0x080102cc; pxw 4 @ 0x080102f8; pD 40 @ 0x08018176; pD 40 @ 0x0801819e",
-          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin"
+          "mcu-primary.bin"
         ]
       },
       "raw_result": {
@@ -272,7 +272,7 @@
       "locations": [
         {
           "kind": "artifact-path",
-          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin"
+          "path": "mcu-primary.bin"
         }
       ],
       "evidence_links": []
@@ -284,7 +284,7 @@
         "digest": {
           "sha256": "f60ef240f120317a2b9c02515ed3393a395e378ca039a7d86c0715a9533a46e3"
         },
-        "local_path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin",
+        "local_path": "mcu-primary.bin",
         "format": "unknown",
         "architecture": null
       },
@@ -297,7 +297,7 @@
       "predicate_type": "rea.reverse-engineering.command-observation",
       "operation": "execute_rizin_command",
       "parameters": {
-        "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin",
+        "path": "mcu-primary.bin",
         "command": "pD 20 @ 0x08011010; pD 20 @ 0x08011024; pxw 48 @ 0x08019ef0; pxw 16 @ 0x08019f20; pxw 8 @ 0x08019f50; px 48 @ 0x0801a4ef",
         "asm_arch": "arm",
         "asm_bits": 16,
@@ -305,7 +305,7 @@
         "base_address": "0x08002000",
         "command_timeout_ms": 12000,
         "max_output_bytes": 14000,
-        "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+        "provider_executable": "rizin.exe",
         "command_arguments": [
           "-N",
           "-q",
@@ -322,7 +322,7 @@
           "0x08002000",
           "-c",
           "pD 20 @ 0x08011010; pD 20 @ 0x08011024; pxw 48 @ 0x08019ef0; pxw 16 @ 0x08019f20; pxw 8 @ 0x08019f50; px 48 @ 0x0801a4ef",
-          "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin"
+          "mcu-primary.bin"
         ]
       },
       "raw_result": {
@@ -364,7 +364,7 @@
       "locations": [
         {
           "kind": "artifact-path",
-          "path": "C:\\Users\\GABEX_~1\\AppData\\Local\\Temp\\pro5-bms-dec-lecture\\mcu-primary.bin"
+          "path": "mcu-primary.bin"
         }
       ],
       "evidence_links": []

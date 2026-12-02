@@ -6,7 +6,7 @@
       "digest": {
         "sha256": "ddcd65400c4fbdb45cb4cdbec2e812026d7bc6cb755fd9dd0180800caed5f9b8"
       },
-      "local_path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-mcu-0007.bin",
+      "local_path": "xiaomi.scooter.5pro-mcu-0007.bin",
       "format": "unknown",
       "architecture": null
     },
@@ -19,13 +19,13 @@
     "predicate_type": "rea.reverse-engineering.command-observation",
     "operation": "execute_rizin_command",
     "parameters": {
-      "path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-mcu-0007.bin",
+      "path": "xiaomi.scooter.5pro-mcu-0007.bin",
       "command": "pd 44 @ 0x08006c14; pxw 4 @ 0x08006c80; pd 34 @ 0x0800ba44; pd 28 @ 0x080144c0; pd 40 @ 0x0801469c; pd 54 @ 0x08014d04; pd 40 @ 0x0801530c; pd 30 @ 0x0800a7f8",
       "asm_arch": "arm",
       "asm_bits": 16,
       "asm_cpu": "cortexm",
       "base_address": "0x08002000",
-      "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+      "provider_executable": "rizin.exe",
       "command_arguments": [
         "-N",
         "-q",
@@ -42,7 +42,7 @@
         "0x08002000",
         "-c",
         "pd 44 @ 0x08006c14; pxw 4 @ 0x08006c80; pd 34 @ 0x0800ba44; pd 28 @ 0x080144c0; pd 40 @ 0x0801469c; pd 54 @ 0x08014d04; pd 40 @ 0x0801530c; pd 30 @ 0x0800a7f8",
-        "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-mcu-0007.bin"
+        "xiaomi.scooter.5pro-mcu-0007.bin"
       ]
     },
     "raw_result": {
@@ -84,7 +84,7 @@
     "locations": [
       {
         "kind": "artifact-path",
-        "path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-mcu-0007.bin"
+        "path": "xiaomi.scooter.5pro-mcu-0007.bin"
       }
     ],
     "evidence_links": []
@@ -96,7 +96,7 @@
       "digest": {
         "sha256": "ddcd65400c4fbdb45cb4cdbec2e812026d7bc6cb755fd9dd0180800caed5f9b8"
       },
-      "local_path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-mcu-0007.bin",
+      "local_path": "xiaomi.scooter.5pro-mcu-0007.bin",
       "format": "unknown",
       "architecture": null
     },
@@ -109,13 +109,13 @@
     "predicate_type": "rea.reverse-engineering.command-observation",
     "operation": "execute_rizin_command",
     "parameters": {
-      "path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-mcu-0007.bin",
+      "path": "xiaomi.scooter.5pro-mcu-0007.bin",
       "command": "pxw 4 @ 0x0800ec60; pxw 4 @ 0x0800ed04; pxw 8 @ 0x0800ee44; pd 25 @ 0x0800aa90; pd 28 @ 0x08012a5c; pd 20 @ 0x0800e9a8; pd 22 @ 0x0800e9be; pd 36 @ 0x08013894; pd 38 @ 0x08014a78",
       "asm_arch": "arm",
       "asm_bits": 16,
       "asm_cpu": "cortexm",
       "base_address": "0x08002000",
-      "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+      "provider_executable": "rizin.exe",
       "command_arguments": [
         "-N",
         "-q",
@@ -132,7 +132,7 @@
         "0x08002000",
         "-c",
         "pxw 4 @ 0x0800ec60; pxw 4 @ 0x0800ed04; pxw 8 @ 0x0800ee44; pd 25 @ 0x0800aa90; pd 28 @ 0x08012a5c; pd 20 @ 0x0800e9a8; pd 22 @ 0x0800e9be; pd 36 @ 0x08013894; pd 38 @ 0x08014a78",
-        "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-mcu-0007.bin"
+        "xiaomi.scooter.5pro-mcu-0007.bin"
       ]
     },
     "raw_result": {
@@ -174,7 +174,7 @@
     "locations": [
       {
         "kind": "artifact-path",
-        "path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-mcu-0007.bin"
+        "path": "xiaomi.scooter.5pro-mcu-0007.bin"
       }
     ],
     "evidence_links": []
@@ -186,7 +186,7 @@
       "digest": {
         "sha256": "ddcd65400c4fbdb45cb4cdbec2e812026d7bc6cb755fd9dd0180800caed5f9b8"
       },
-      "local_path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-mcu-0007.bin",
+      "local_path": "xiaomi.scooter.5pro-mcu-0007.bin",
       "format": "unknown",
       "architecture": null
     },
@@ -199,13 +199,13 @@
     "predicate_type": "rea.reverse-engineering.command-observation",
     "operation": "execute_rizin_command",
     "parameters": {
-      "path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-mcu-0007.bin",
+      "path": "xiaomi.scooter.5pro-mcu-0007.bin",
       "command": "pd 160 @ 0x080066ec; pxw 0x28 @ 0x080068b0; pd 40 @ 0x08014b50",
       "asm_arch": "arm",
       "asm_bits": 16,
       "asm_cpu": "cortexm",
       "base_address": "0x08002000",
-      "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+      "provider_executable": "rizin.exe",
       "command_arguments": [
         "-N",
         "-q",
@@ -222,7 +222,7 @@
         "0x08002000",
         "-c",
         "pd 160 @ 0x080066ec; pxw 0x28 @ 0x080068b0; pd 40 @ 0x08014b50",
-        "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-mcu-0007.bin"
+        "xiaomi.scooter.5pro-mcu-0007.bin"
       ]
     },
     "raw_result": {
@@ -264,7 +264,7 @@
     "locations": [
       {
         "kind": "artifact-path",
-        "path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-mcu-0007.bin"
+        "path": "xiaomi.scooter.5pro-mcu-0007.bin"
       }
     ],
     "evidence_links": []
@@ -276,7 +276,7 @@
       "digest": {
         "sha256": "ddcd65400c4fbdb45cb4cdbec2e812026d7bc6cb755fd9dd0180800caed5f9b8"
       },
-      "local_path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-mcu-0007.bin",
+      "local_path": "xiaomi.scooter.5pro-mcu-0007.bin",
       "format": "unknown",
       "architecture": null
     },
@@ -289,13 +289,13 @@
     "predicate_type": "rea.reverse-engineering.command-observation",
     "operation": "execute_rizin_command",
     "parameters": {
-      "path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-mcu-0007.bin",
+      "path": "xiaomi.scooter.5pro-mcu-0007.bin",
       "command": "pd 27 @ 0x08005034; pd 37 @ 0x08005600; pd 30 @ 0x08003df4; pxw 4 @ 0x080141e4; pxw 4 @ 0x080144fc; pxw 4 @ 0x080146d4",
       "asm_arch": "arm",
       "asm_bits": 16,
       "asm_cpu": "cortexm",
       "base_address": "0x08002000",
-      "provider_executable": "C:\\Users\\gab ex_749\\AppData\\Local\\Programs\\REA\\tools\\rizin\\rizin-win-installer-clang_cl-64\\bin\\rizin.exe",
+      "provider_executable": "rizin.exe",
       "command_arguments": [
         "-N",
         "-q",
@@ -312,7 +312,7 @@
         "0x08002000",
         "-c",
         "pd 27 @ 0x08005034; pd 37 @ 0x08005600; pd 30 @ 0x08003df4; pxw 4 @ 0x080141e4; pxw 4 @ 0x080144fc; pxw 4 @ 0x080146d4",
-        "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-mcu-0007.bin"
+        "xiaomi.scooter.5pro-mcu-0007.bin"
       ]
     },
     "raw_result": {
@@ -354,7 +354,7 @@
     "locations": [
       {
         "kind": "artifact-path",
-        "path": "C:\\Users\\gab ex_749\\Desktop\\Autres projets\\PRO5CTMFRM\\xiaomi.scooter.5pro-mcu-0007.bin"
+        "path": "xiaomi.scooter.5pro-mcu-0007.bin"
       }
     ],
     "evidence_links": []
