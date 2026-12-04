@@ -36,7 +36,7 @@ La condition basse, l’attente égale à 1 et la condition haute sont évaluée
 | `0x20000FDF` | Produit de l’octet publié par le quotient entier non signé de la référence à `0x20000FDB` divisée par 100, avec conservation du mot bas. |
 | `0x200013AB` | Demi-mot bas de l’estimation d’origine en centièmes. |
 
-Une référence de 9 849 est donc divisée en 98 avant le produit. Pour une estimation de 5 451, le résultat de ce produit vaut 5 390. La base physique de cette capacité reste à confirmer dans le consommateur. Les tests isolent également le comportement signé de l’auxiliaire, tandis que son appelant élargit un demi-mot sans signe.
+Une référence de 9 849 est donc divisée en 98 avant le produit. Pour une estimation de 5 451, le résultat de ce produit vaut 5 390. Le mot obtenu alimente le bloc batterie étendu et aboutit à `batSoc` côté BLE. Les tests isolent également le comportement signé de l’auxiliaire, tandis que son appelant élargit un demi-mot sans signe. [Calcul de la référence et empaquetage](capacite-publiee-bms.md) · [Propriété BLE](../analyse-ble/capacite-restante.md)
 
 ## Cumul des écarts de charge
 

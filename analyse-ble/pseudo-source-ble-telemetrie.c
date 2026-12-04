@@ -31,6 +31,14 @@ float ble_estimer_autonomie(uint8_t niveau_batterie)
     return ((float)niveau_batterie * 60.0f) / 100.0f + 0.5f;
 }
 
+/* 0x00812152–0x00812160. Le second demi-mot de la charge utile est
+ * transmis par le BMS en dizaines d'unités. L'AppPatch rétablit l'échelle. */
+uint16_t ble_decoder_capacite_restante(uint8_t octet_haut, uint8_t octet_bas)
+{
+    const uint16_t dizaines = (uint16_t)(((uint16_t)octet_haut << 8) | octet_bas);
+    return (uint16_t)((uint32_t)dizaines * 10u);
+}
+
 /* 0x00827242, puis projection dans le cache à 0x008268AC.
  * Le MCU transmet la magnitude du courant et un indicateur de sens. */
 typedef struct {

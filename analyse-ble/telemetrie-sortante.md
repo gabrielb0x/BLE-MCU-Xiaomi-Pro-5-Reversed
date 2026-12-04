@@ -62,7 +62,7 @@ Le champ `fault` combine dans `0x00814FE8` les états locaux du BLE et les état
 
 ### Les deux blocs de métadonnées batterie
 
-Le MCU moteur relaie les deux blocs reçus côté batterie dans `0x5160`. Les copies observées préservent les octets. Côté BLE, les branches à `0x00811EA4` et `0x00811E6C` mettent à jour les blocs de 10 et 8 octets. `0x00827242` en recopie les 18 octets contigus dans l’instantané. Les deux lectures de `0x0081BF86` fournissent des chaînes de 20 et 16 caractères hexadécimaux minuscules, terminées par un NUL. Le formateur est partagé à `0x0081BA80`. Il laisse la destination intacte pour une longueur nulle. La provenance série est établie. La signification individuelle des octets et leur production dans l’image BMS principale restent ouvertes. [Relevés REA du relais et du formateur](preuves-rea-metadonnees-batterie.json)
+Le MCU moteur relaie les deux blocs reçus côté batterie dans `0x5160`. Les copies observées préservent les octets. Côté BLE, les branches à `0x00811EA4` et `0x00811E6C` mettent à jour les blocs de 10 et 8 octets. `0x00827242` en recopie les 18 octets contigus dans l’instantané. Les deux lectures de `0x0081BF86` fournissent des chaînes de 20 et 16 caractères hexadécimaux minuscules, terminées par un NUL. Le formateur est partagé à `0x0081BA80`. Il laisse la destination intacte pour une longueur nulle. Le dernier demi-mot du bloc de 10 octets vient d’une référence fixe du BMS divisée par dix. Celui du bloc de 8 octets vient d’un autre champ dont l’unité reste ouverte. [Relevés REA du relais et du formateur](preuves-rea-metadonnees-batterie.json) · [Origine des blocs dans le BMS](../analyse-mcu/capacite-publiee-bms.md#les-représentations-série-et-leur-rapport-avec-le-ble)
 
 ## Origine et conversion des mesures
 
@@ -74,7 +74,7 @@ Le MCU moteur relaie les deux blocs reçus côté batterie dans `0x5160`. Les co
 | `remainMileage` | Estimation locale `(niveau × 60 / 100) + 0,5`. Ce calcul est fait avant le contrôle d’activité du trajet. Le cache applique ensuite son facteur 100. |
 | `currentMileage`, `sumMileage` | Distance du trajet et valeur cumulée. Le cache applique un facteur 100. Le calcul réintègre la valeur de départ conservée avant le trajet pour le cumul. |
 | `driveTime` | Durée du trajet à partir du compteur local. Le calcul intermédiaire multiplie les secondes deux fois par une constante proche de `0,0167`, puis le cache applique un facteur 100. |
-| `electricity`, `batSoc` | Deux champs distincts. Le premier est l’octet de niveau transporté par le MCU moteur. Le second est un demi-mot séparé, dont le chemin série étudié applique un facteur 10. |
+| `electricity`, `batSoc` | `electricity` est le niveau de charge en pourcentage. `batSoc` est l’estimation de capacité restante en mAh, publiée par pas de 10 à partir d’un demi-mot distinct. [Raccord BMS → moteur → BLE](capacite-restante.md) |
 | `batVoltage` | Tension brute du groupe batterie multipliée par `0,001`, puis conversion en centièmes dans le cache. |
 | `batCurrent` | Magnitude issue du groupe batterie multipliée par `0,01`. Un drapeau séparé détermine le signe. Le cache conserve des centièmes. |
 | `batPower` | Produit calculé par le BLE à partir de la tension et de la magnitude du courant. Le calcul de ce champ ne réutilise pas le signe de `batCurrent`. |

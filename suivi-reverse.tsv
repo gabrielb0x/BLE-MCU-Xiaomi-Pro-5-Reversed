@@ -97,3 +97,14 @@ MCU moteur	comparee	0x4018 0x5160 0x7978	analyse-mcu/relais-mesures-batterie-mot
 MCU moteur	comparee	0x0A9C	analyse-mcu/filtres-acquisition-moteur.md
 AppPatch	entree_comparee	0x00828E20 0x00828E62 0x00828E7A 0x00828E90 0x00828EE6 0x00828F02 0x00829F1C	analyse-ble/rendu-texte.md
 MCU BMS	comparee	0x08008838 0x08009A30 0x0800AD9C 0x0800ADB4 0x0800AE14 0x0800AE20 0x08012E8C 0x08012EA0 0x08012ED0 0x08012F18 0x08012F30 0x08012FBC 0x0801301C 0x08018510 0x0801857C	analyse-mcu/publication-charge-bms.md
+AppPatch	comparee	0x00813B14 0x00827220	analyse-ble/utilitaires-instantane.md
+AppPatch	entree_comparee	0x008138BE 0x0081778A 0x00827162	analyse-ble/utilitaires-instantane.md
+RomPatch 2	comparee	0x00219062 0x00219064 0x002194E2 0x0021B1A6 0x0021B214	analyse-ble/rompatch-listes-compteurs.md
+MCU moteur	comparee	0x594C 0x4758 0x7978	analyse-mcu/cadence-telemetrie-moteur.md
+MCU BMS	comparee	0x08008CCC 0x08008E50 0x0800ADC0 0x0800ADCC 0x08012E74 0x08012E80 0x08012F3C 0x08012F48 0x08012F7C 0x08012FE0 0x08012FEC 0x08014598 0x080184D4 0x080184E0 0x08018534 0x08018540	analyse-mcu/cumuls-courant-bms.md
+MCU BMS	relue	0x0800352A 0x08005994 0x0800783C	analyse-mcu/capacite-publiee-bms.md
+MCU BMS	comparee	0x080090D8 0x08013034 0x0801537C	analyse-mcu/capacite-publiee-bms.md
+AppPatch	entree_comparee	0x0081213C	analyse-ble/capacite-restante.md
+AppPatch	comparee	0x0081C256 0x0081B7C8 0x00827242 0x008268AC	analyse-ble/capacite-restante.md
+AppPatch	relue	0x00817824 0x0081CD0C	analyse-ble/capacite-restante.md
+MCU moteur	comparee	0x5160	analyse-ble/capacite-restante.md

@@ -2,6 +2,12 @@
 
 [Retour au README](../README.md)
 
+## Lot du 4 décembre 2026
+
+La capacité restante a été suivie du calcul BMS à la propriété `batSoc` du BLE, en passant par le relais moteur. Le banc rejoue les morceaux de calcul et de copie des trois images. La jauge de pourcentage et le courant instantané gardent leurs propres champs. [Capacité restante](../analyse-ble/capacite-restante.md) · [Références et descripteurs du BMS](../analyse-mcu/capacite-publiee-bms.md)
+
+Le reverse couvre aussi les cumuls de courant du BMS et leur coefficient, la cadence et le vieillissement des mesures côté moteur, ainsi que l’estimation d’autonomie et les aides de rendu de l’AppPatch. Le RomPatch 2 ajoute deux traitements de listes, une lecture de diagnostic et le calcul d’une durée sur compteur. [Cumuls du BMS](../analyse-mcu/cumuls-courant-bms.md) · [Cadence moteur](../analyse-mcu/cadence-telemetrie-moteur.md) · [Utilitaires de l’instantané BLE](../analyse-ble/utilitaires-instantane.md) · [Listes et compteurs](../analyse-ble/rompatch-listes-compteurs.md)
+
 ## Lectures de batterie, calcul de charge et filtres
 
 Les essais couvrent les cinq lecteurs de télémétrie du cache AppPatch. Les deux derniers ajoutent les types signés, les dates et les représentations textuelles des métadonnées. Le reverse détaille aussi sept entrées de rendu d’entiers et les aides flottantes qui choisissent une action pour les valeurs spéciales ou traitent un sous-dépassement. [Lectures du cache](../analyse-ble/lecture-cache.md) · [Rendu du texte](../analyse-ble/rendu-texte.md) · [Cas spéciaux flottants](../analyse-ble/arithmetique-logicielle.md#répartition-des-cas-spéciaux-et-sous-dépassement)

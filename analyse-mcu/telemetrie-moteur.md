@@ -8,6 +8,8 @@ La routine `0x7978` produit un bloc dans une file de huit emplacements. La voie 
 
 Les deux consommateurs de files ont été comparés sur leurs propres temporisations de bloc, les écritures simulées et la progression des index. [Déroulement des files d’émission](files-telemetrie-moteur.md)
 
+Le calcul des âges de télémétrie, les tests de fraîcheur et les sommes additives réalisées avant l’envoi sont vérifiés dans le banc de cadence. [Cadence et calculs](cadence-telemetrie-moteur.md)
+
 | Phase | Effet dans `0x7978` | Phase suivante |
 | --- | --- | --- |
 | 0 | Met immédiatement en file un premier bloc moteur. Initialise les deux horodatages à la valeur du compteur. | 1 |
@@ -92,8 +94,8 @@ La réception valide remet à zéro l’âge et l’indicateur. La valeur reçue
 
 ## Raccord avec l’image BMS principale
 
-L’autre image du paquet, `DEPRD5C`, expose des groupes de mesures sur son propre chemin série. La présence de groupes de tensions de cellule, de températures et de diagnostics corrobore son rôle BMS. Le raccord de chaque descripteur principal au bloc périodique moteur reste à établir sur la carte. [Inventaire des groupes de lecture du BMS](image-principale.md#exposition-des-mesures-par-la-liaison-série) · [Consommation et propriétés côté BLE](../analyse-ble/telemetrie-sortante.md)
+L’autre image du paquet, `DEPRD5C`, expose des groupes de mesures sur son propre chemin série. Le bloc batterie étendu a été recoupé depuis le descripteur du BMS jusqu’au consommateur BLE. `0x5688` met ses six demi-mots en cache et `0x75AE–0x75EE` réassemble le bloc d’origine. Le second demi-mot devient `batSoc`. [Inventaire des groupes de lecture du BMS](image-principale.md#exposition-des-mesures-par-la-liaison-série) · [Capacité restante et vérification de bout en bout](../analyse-ble/capacite-restante.md)
 
-`0x5160` relaie aussi deux blocs de métadonnées reçus sur la voie batterie. Les copies dans `0x5862–0x586E` et `0x58AA–0x58B6` préservent 10 et 8 octets, exposés plus tard sous forme hexadécimale côté BLE. La composition de ces deux groupes en amont de la voie série reste à établir. [Relevé REA des blocs relayés](../analyse-ble/preuves-rea-metadonnees-batterie.json)
+`0x5160` relaie aussi deux blocs de métadonnées reçus sur la voie batterie. Les copies dans `0x5862–0x586E` et `0x58AA–0x58B6` préservent 10 et 8 octets, exposés plus tard sous forme hexadécimale côté BLE. Les sources des blocs ont été retrouvées dans deux descripteurs du BMS. [Relevé REA des blocs relayés](../analyse-ble/preuves-rea-metadonnees-batterie.json) · [Production côté BMS](capacite-publiee-bms.md#les-représentations-série-et-leur-rapport-avec-le-ble)
 
 Le C compilé a été comparé aux instructions d’origine sur 240 transitions d’émission, 320 états de l’estimation du niveau et 65 536 valeurs filtrées pour la conversion de vitesse. Pour les températures et le diagnostic, 512 jeux de causes sur quatre publications chacun ont donné 2 048 comparaisons concordantes. Les unités du compteur et l’effet de l’arbitrage des interruptions restent à observer sur le matériel.
