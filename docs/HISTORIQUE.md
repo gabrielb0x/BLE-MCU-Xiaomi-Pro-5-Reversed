@@ -2,6 +2,10 @@
 
 [Retour au README](../README.md)
 
+## Lot du 5 décembre 2026
+
+Le MCU moteur classe l’octet de récupération d’énergie transmis par le BLE. Le banc couvre les seuils de sélection et la réduction du palier fort lorsque la batterie est à plus de 90 %. [Paliers de récupération](../analyse-mcu/classes-recuperation.md)
+
 ## Lot du 4 décembre 2026
 
 La capacité restante a été suivie du calcul BMS à la propriété `batSoc` du BLE, en passant par le relais moteur. Le banc rejoue les morceaux de calcul et de copie des trois images. La jauge de pourcentage et le courant instantané gardent leurs propres champs. [Capacité restante](../analyse-ble/capacite-restante.md) · [Références et descripteurs du BMS](../analyse-mcu/capacite-publiee-bms.md)

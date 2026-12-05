@@ -64,6 +64,7 @@ La propriété `isTcs` déclenche un traitement mécanique identifié dans le MC
 
 ## Autres propriétés et tests de production
 
+- `energyRecovery` est un octet classé par le MCU dans trois paliers. Le niveau de batterie peut ramener le palier haut à la référence du palier moyen. [Seuils et comparaison Thumb](../analyse-mcu/classes-recuperation.md)
 - `0x00826BA4` traite également des changements nommés `isDownhill`, `isParking` et `lightMode`. Le stockage et l’aiguillage sont visibles dans ce rappel. Le lien entre ces autres propriétés et un comportement mécanique ou un menu régional reste à établir. Le phare automatique est explicitement documenté pour le 5 Pro. [Xiaomi France, Electric Scooter 5 Pro](https://www.mi.com/fr/product/xiaomi-electric-scooter-5-pro/)
 - L’AppPatch contient un traitement de **tests de production**, avec dispatch et diagnostics pour des organes tels que l’éclairage, l’avertisseur et les capteurs de frein. La recherche dans les chaînes imprimables de l’AppPatch et des deux plages lisibles du RomPatch ne retrouve pas de libellé explicite de mode développeur, d’ingénierie ou de débogage. Cette recherche borne les indices textuels disponibles. Le contexte d’accès sur le matériel reste à établir.
 - Les mentions **developer certificate** appartiennent à la validation d’authenticité des paquets OTA. Elles décrivent le signataire et s’inscrivent dans la chaîne de vérification avant installation. [Architecture BLE et vérification OTA](architecture-ble.md)

@@ -40,12 +40,12 @@ Ces binaires restent des entrées locales du banc. La licence MIT couvre les con
 <!-- progression-reverse:debut -->
 | Image | Entrées connues | Avec C | Relues | Comparées en émulation |
 | --- | ---: | ---: | ---: | ---: |
-| AppPatch | 969 | 405 (41,8 %) | 246 (25,4 %) | 151 (15,6 %) |
+| AppPatch | 969 | 405 (41,8 %) | 247 (25,5 %) | 151 (15,6 %) |
 | RomPatch 1 | 169 | 18 (10,7 %) | 18 (10,7 %) | 15 (8,9 %) |
 | RomPatch 2 | 134 | 34 (25,4 %) | 34 (25,4 %) | 33 (24,6 %) |
 | MCU BMS | 778 | 714 (91,8 %) | 189 (24,3 %) | 134 (17,2 %) |
-| MCU moteur | 152 | 139 (91,4 %) | 96 (63,2 %) | 91 (59,9 %) |
-| **Total** | 2202 | 1310 (59,5 %) | 583 (26,5 %) | 424 (19,3 %) |
+| MCU moteur | 152 | 139 (91,4 %) | 98 (64,5 %) | 91 (59,9 %) |
+| **Total** | 2202 | 1310 (59,5 %) | 586 (26,6 %) | 424 (19,3 %) |
 <!-- progression-reverse:fin -->
 
 **Avec C** inclut les exports bruts du décompilateur et les modèles réécrits. **Relues** compte les entrées revues avec une référence. **Comparées en émulation** compte les entrées dont au moins un comportement a été observé sur le Thumb d’origine. La ROM embarquée et une zone opaque du RomPatch limitent le périmètre mesurable. [Détail du suivi](suivi-reverse.tsv) · [Historique des lots](docs/HISTORIQUE.md)

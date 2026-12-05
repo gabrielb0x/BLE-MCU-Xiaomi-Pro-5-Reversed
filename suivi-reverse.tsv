@@ -108,3 +108,5 @@ AppPatch	entree_comparee	0x0081213C	analyse-ble/capacite-restante.md
 AppPatch	comparee	0x0081C256 0x0081B7C8 0x00827242 0x008268AC	analyse-ble/capacite-restante.md
 AppPatch	relue	0x00817824 0x0081CD0C	analyse-ble/capacite-restante.md
 MCU moteur	comparee	0x5160	analyse-ble/capacite-restante.md
+AppPatch	relue	0x0081A938 0x00826BA4 0x00811940	analyse-mcu/classes-recuperation.md
+MCU moteur	relue	0x5E9C 0x10B8	analyse-mcu/classes-recuperation.md
