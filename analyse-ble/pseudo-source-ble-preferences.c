@@ -1,4 +1,5 @@
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 
 /* Reconstruction des chemins de réglages de l'AppPatch 2.7.0_0015.
@@ -92,4 +93,31 @@ InstantaneEntretienPneusBle ble_lire_rappel_pneus(const EntretienPneusBle *etat,
         etat->periode_jours,
         (uint16_t)(etat->periode_jours - jours_ecoules),
     };
+}
+
+/* 0x0081280A appelle 0x00812750. Le jour 0 correspond au 1er janvier 2017.
+ * Un échec laisse la sortie intacte. */
+uint8_t ble_calculer_jour_rappel_pneus(uint16_t *sortie, uint16_t annee,
+                                      uint8_t mois, uint8_t jour)
+{
+    static const uint8_t jours_par_mois[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    if (sortie == NULL || annee < 2017 || annee > 2100 || mois < 1 || mois > 12) {
+        return 1;
+    }
+
+    const bool bissextile = annee % 4 == 0 && (annee % 100 != 0 || annee % 400 == 0);
+    const unsigned maximum = jours_par_mois[mois - 1] + (mois == 2 && bissextile);
+    if (jour < 1 || jour > maximum) {
+        return 1;
+    }
+
+    const unsigned precedente = annee - 1;
+    const unsigned jours_bissextiles = precedente / 4 - precedente / 100 + precedente / 400;
+    const unsigned jours_bissextiles_2016 = 2016 / 4 - 2016 / 100 + 2016 / 400;
+    unsigned total = (annee - 2017) * 365 + jours_bissextiles - jours_bissextiles_2016;
+    for (unsigned m = 1; m < mois; ++m) {
+        total += jours_par_mois[m - 1] + (m == 2 && bissextile);
+    }
+    *sortie = (uint16_t)(total + jour - 1);
+    return 0;
 }

@@ -137,3 +137,5 @@ MCU BMS	relue	0x08008080 0x08013BAC 0x08014530 0x080148E4	analyse-mcu/capacite-p
 MCU BMS	relue	0x0800B490 0x0800B57C	analyse-mcu/capacite-publiee-bms.md
 MCU moteur	relue	0x5160	analyse-ble/donnees-lecture-5pro.md
 AppPatch	relue	0x0081BA80 0x0081BF86 0x00827242	analyse-ble/donnees-lecture-5pro.md
+AppPatch	comparee	0x00812750 0x0081280A	analyse-ble/preferences-locales.md
+AppPatch	relue	0x0081264E 0x008128C0 0x008136E8 0x008140F4 0x008161CE 0x00816260 0x008162D4 0x00816BA2 0x00817E18 0x00817EA0 0x00817EC0 0x00818E44 0x00818E88 0x00818F10 0x0081A016 0x00826E76 0x00827778	analyse-ble/preferences-locales.md
