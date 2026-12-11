@@ -28,10 +28,52 @@ La décompression Thumb à `0x0800352A` restaure deux tables de descripteurs de 
 | --- | --- | --- | --- |
 | `0x94` | `0x200003C4` | `0x20000FD3`, 20 octets | Contient la référence et le restant à `+8` et `+12`, sur 32 bits little-endian. |
 | `0x45` | `0x2000083C` | `0x20001077`, 13 octets | Contient les cycles à `+0`, le restant divisé par dix à `+2` et la référence corrigée divisée par dix à `+4`. Trois demi-mots en ordre poids fort d’abord. |
-| `0x60` | `0x200008C8` | `0x20001084`, 10 octets | Le dernier demi-mot contient `plancher(u32[0x20000FD7] / 10)`, soit 1 000 pour la référence fixe observée. |
-| `0x61` | `0x200008DC` | `0x200000F0`, 8 octets | Le dernier demi-mot contient la valeur de `0x20000F85`, plafonnée à 650 000, puis divisée par dix. Son unité reste à attribuer. |
+| `0x60` | `0x200008C8` | `0x20001084`, 10 octets | Deux cumuls de décharge, un compteur d’événements, un octet dérivé et le demi-mot de capacité de référence. |
+| `0x61` | `0x200008DC` | `0x200000F0`, 8 octets | Les six premiers octets décomposent une durée pondérée sous condition thermique. Le dernier demi-mot donne une durée de charge sous condition thermique, en secondes nominales, plafonnée à 65 000. |
 
 `0x0801537C` compose les trois derniers groupes. Le moteur lit le second demi-mot de `0x45` et le transmet au BLE. La multiplication par dix du BLE reconstitue la valeur dans la limite de la troncature du BMS. Le premier octet de niveau du bloc périodique reste la source de `electricity`, tandis que `batCurrent` mesure un courant instantané et `remainMileage` une distance estimée. Les deux derniers groupes appartiennent au chemin des métadonnées hexadécimales. [Télémétrie du MCU moteur](telemetrie-moteur.md) · [Télémétrie sortante du BLE](../analyse-ble/telemetrie-sortante.md)
+
+## Durée de charge sous condition thermique
+
+Le mot `0x20000F85` compte les passages de `0x08007FD4` pendant lesquels le BMS reconnaît un état de charge, classe le courant comme positif et relève une température dans l’une des deux plages ci-dessous. Le seuil de la classe positive est 100 dans l’échelle de courant employée par `0x08007A38`. La première plage porte sur le maximum et la seconde sur le minimum du résumé thermique publié à `0x20000FC7`.
+
+| Mesure signée | Valeurs admises, bornes incluses |
+| --- | --- |
+| Maximum | 45 à 99 |
+| Minimum | −29 à 1 |
+
+Une seule des deux plages suffit si l’état de charge et la classe de courant sont remplis. Le compteur peut donc rester stable pendant une charge. Lors d’un appel admissible, le code avance aussi un compteur secondaire. Après un dépassement strict de 600, il conserve le reste modulo 600 et marque les données à sauvegarder. Le démarrage recharge la valeur cumulée depuis un enregistrement accepté par `0x0800F00C`, dont la copie à `0x0800F1DA` alimente ce même mot.
+
+Le rappel `0x080149B4` se réarme tous les dix ticks de 1 ms et appelle `0x08014444` à la phase 3 sur dix. Ce dernier prépare les mesures dans `0x0801537C` avant de mettre à jour le compteur dans `0x08007FD4`. La période nominale d’un incrément est donc **100 ms**. Lors de la préparation du groupe `0x61`, `0x08015902–0x08015938` plafonne le mot à 650 000, le divise par dix avec troncature et écrit le résultat aux octets 6–7, poids fort d’abord. La valeur de lecture est bornée à **65 000 secondes** (18 h 03 min 20 s). Dans le BLE 5 Pro, elle se trouve dans les quatre derniers caractères de la propriété texte `4/8`, à lire en hexadécimal. [Cadence des tâches BMS](image-principale.md#démarrage-et-tâches) · [Relevés REA](preuves-rea-duree-conditionnee-bms.json)
+
+Les vérifications isolées en émulation ont confronté **4 032 combinaisons** de compteurs, de températures et d’états synthétiques aux écritures Thumb, y compris les seuils et les rebouclages. Une seconde vérification couvre **30 492 combinaisons**, avec des températures juste en dessous et au-dessus des seuils, le rebouclage 32 bits et le marqueur de sauvegarde. Les **32 projections** du groupe comparent aussi le plafonnement et la préservation des octets voisins. La durée dépend de la cadence nominale du rappel, dont la régularité sur carte reste à mesurer.
+
+## Durée pondérée et six premiers octets
+
+`0x08008080` entretient le mot `0x20000F8F`. Il relit le même résumé thermique que le compteur de charge, avec deux classes de courant différentes. `0x08017588` produit la classe 1 pour un courant négatif de magnitude au moins égale au seuil de 100 et la classe 2 lorsque la magnitude est inférieure à ce seuil. La valeur signée extrême est un cas particulier déjà vérifié dans le classificateur. [Classement du courant](revue-fonctions-principales.md#des-lectures-individuelles-au-contrôle-de-démarrage)
+
+| Classe | Maximum thermique admis | Minimum thermique admis |
+| --- | --- | --- |
+| Courant négatif | 65 à 99 | −29 à −20 |
+| Courant de faible magnitude | 60 à 99 | −29 à −20 |
+
+Une seule plage thermique doit correspondre. En état BMS 0, chaque passage admissible ajoute une unité. Le rappel `0x080148E4` se réarme à 100 ticks et appelle `0x08014530` une fois lors de sa rotation sur dix phases. C’est une cadence nominale de **1 s**. En état BMS 1, le code ajoute **720 unités** chaque sixième passage admissible, selon un compteur distinct. Le cumul peut donc avancer selon une pondération qui dépend de l’état du BMS. Le calcul borne le total à `0x0FFFFFFF` et le démarrage peut le recharger depuis l’enregistrement qui contient aussi le compteur de charge. [Relevé de la cadence et de la conversion](preuves-rea-duree-conditionnee-bms.json)
+
+`0x08013BAC` décompose le total en six octets non signés dans l’ordre **années de 360 jours, mois de 30 jours, jours, heures, minutes, secondes**. Les mois et jours utilisent des restes sur des durées fixes, sans calendrier. `0x080158DC–0x08015900` recopie les six octets au début de la métadonnée `0x61`. Ils occupent les douze premiers caractères de la réponse BLE `4/8`, à convertir par paires hexadécimales en valeurs binaires. L’émulation a vérifié la décomposition et les mises à jour du total pour **2 592 combinaisons** synthétiques, puis la conversion seule sur **4 117 valeurs**, avec comparaison des deux octets voisins.
+
+## Cumuls de décharge et les dix octets de métadonnées
+
+`0x08015810–0x080158DA` construit le groupe `0x60`, lu par la propriété BLE texte `4/7`. Les valeurs de plusieurs octets sont écrites poids fort d’abord.
+
+| Octets | Calcul avant copie |
+| --- | --- |
+| 0–2 | `0x0800B57C` cumule un produit de la somme des tensions de cellule par une magnitude de courant en décharge. Le producteur des métadonnées divise ce cumul par deux, arrondit vers le haut s’il est impair et conserve 24 bits. Le calcul est compatible avec un cumul d’énergie. |
+| 3–4 | `0x0800B490` cumule des mesures de magnitude de courant dans la même classe de décharge. Le producteur des métadonnées divise le cumul par 1 000, ajoute un si le reste atteint 500, puis conserve 16 bits. Le calcul est compatible avec un cumul de quantité de charge déchargée. |
+| 5–6 | Copie des 16 bits de `0x20000FAA`. Le firmware 5 Plus publie le champ homologue sous le nom `Bat_Over_Dis_Times`. |
+| 7 | Le BMS borne le mot `0x20000F81` entre 120 et 10 000, conserve l’octet bas et divise cet octet par 40. Le sens du mot d’origine reste à attribuer. |
+| 8–9 | Quotient entier par dix de la référence fixe en `0x20000FD7`, soit 1 000 pour la référence de 10 000 mAh. |
+
+Les deux premiers champs ont des équivalents dans la télémétrie du 5 Plus. L’analyse a établi leur calcul brut et leur largeur. Leur échelle physique complète reste ouverte. Deux comparaisons Thumb sur données synthétiques ont vérifié **504** et **4 228** projections, dont les seuils d’arrondi et de plafonnement, les troncatures et les octets voisins. [Raccord avec le BLE du 5 Plus](comparaison-serie-5.md#batterie-et-format-des-mesures) · [Désassemblage](preuves-rea-duree-conditionnee-bms.json)
 
 ## Comparaisons
 

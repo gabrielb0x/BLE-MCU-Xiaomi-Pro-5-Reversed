@@ -350,6 +350,31 @@ void ble_transcrire_gpio_afficheur(uint8_t octet, uint32_t registre, uint32_t tr
 typedef enum { ECRAN_COMMANDE, ECRAN_DONNEE, ECRAN_FIN } OperationEcran;
 typedef void (*SortieEcran)(OperationEcran operation, uint8_t valeur);
 
+/* 0x0081413C. L'adresse désigne la préparation de la vue dans l'AppPatch.
+ * Zéro signifie que le pilote présente les indicateurs déjà préparés. */
+uint32_t ble_preparation_vue_tableau_bord(uint8_t vue)
+{
+    static const uint32_t preparations[] = {
+        0, 0, 0x00813984, 0, 0x00813B14,
+        0x00813B48, 0x00813F72, 0x00813E3E, 0x00813C18,
+    };
+    return vue < sizeof preparations / sizeof preparations[0] ? preparations[vue] : 0;
+}
+
+/* 0x0081A78A–0x0081A814. Les segments ont déjà été regroupés.
+ * L'indicateur d'index 8 reçoit l'état du phare avant le rendu. */
+void ble_envoyer_segments_tableau_bord(const uint8_t groupes[7], uint8_t etat_phare,
+                                     SortieEcran emettre)
+{
+    emettre(ECRAN_COMMANDE, 0x40);
+    for (unsigned i = 0; i < 7; ++i) {
+        emettre(ECRAN_COMMANDE, (uint8_t)(0xC0 + 2 * i));
+        emettre(ECRAN_DONNEE, groupes[i]);
+    }
+    emettre(ECRAN_COMMANDE, etat_phare == 0 ? 0x8F : 0x89);
+    emettre(ECRAN_FIN, 0);
+}
+
 /* 0x0081A514. Sept paires d'octets consécutifs. */
 void ble_effacer_afficheur(SortieEcran emettre)
 {

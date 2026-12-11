@@ -3,6 +3,7 @@
 import argparse
 import ctypes as c
 from pathlib import Path
+from random import Random
 from struct import pack, unpack
 
 from unicorn import Uc, UC_ARCH_ARM, UC_HOOK_CODE, UC_HOOK_MEM_WRITE, UC_MODE_MCLASS, UC_MODE_THUMB
@@ -138,6 +139,68 @@ def verifier_jauge(thumb, modele):
     return cas
 
 
+def verifier_vues(thumb, modele):
+    vue = 0x00207E05
+    champs_communs = 0x008140F4
+    transfert = 0x0081A6B2
+    preparations = (0x00813984, 0x00813B14, 0x00813B48, 0x00813F72, 0x00813E3E, 0x00813C18)
+    appels = []
+    selectionner = modele.ble_preparation_vue_tableau_bord
+    selectionner.argtypes = (c.c_uint8,)
+    selectionner.restype = c.c_uint32
+
+    def relever_appel(cpu, adresse, taille, donnees):
+        appels.append(adresse)
+        cpu.reg_write(UC_ARM_REG_PC, cpu.reg_read(UC_ARM_REG_LR))
+
+    hooks = [thumb.cpu.hook_add(UC_HOOK_CODE, relever_appel, begin=a, end=a)
+             for a in (champs_communs, transfert, *preparations)]
+    try:
+        for index in range(256):
+            appels.clear()
+            thumb.cpu.mem_write(vue, bytes([index]))
+            thumb.executer(0x0081413C)
+            preparation = selectionner(index)
+            attendu = [champs_communs, preparation, transfert] if preparation else [champs_communs, transfert]
+            assert appels == attendu, (index, appels, attendu)
+    finally:
+        for hook in hooks:
+            thumb.cpu.hook_del(hook)
+    return 256
+
+
+def verifier_rendu_courant(thumb, modele):
+    indicateurs = 0x002088B0
+    groupes = (c.c_uint8 * 7)()
+    regrouper = modele.ble_regrouper_segments_tableau_bord
+    regrouper.argtypes = (c.c_void_p, c.POINTER(c.c_uint8))
+    regrouper.restype = None
+    emettre = modele.ble_envoyer_segments_tableau_bord
+    emettre.argtypes = (c.POINTER(c.c_uint8), c.c_uint8, SORTIE_ECRAN)
+    emettre.restype = None
+    nombres = Random(0x1413C)
+    hooks = [thumb.cpu.hook_add(UC_HOOK_CODE, thumb.relever_octet, begin=a, end=a)
+             for a in (SERIE_ECRAN, COMMANDE_ECRAN)]
+
+    try:
+        for masque_phare in range(256):
+            segments = [nombres.randrange(256) for _ in range(21)]
+            segments[8] = masque_phare
+            tampon = b"".join(pack("<6BH", valeur, 1, 0, 0, 0, 0, 0) for valeur in segments)
+            thumb.cpu.mem_write(indicateurs, tampon)
+            thumb.executer(0x0081A6B2)
+
+            regrouper(c.create_string_buffer(tampon), groupes)
+            attendu = []
+            sortie = SORTIE_ECRAN(lambda op, valeur: attendu.append((op, valeur)))
+            emettre(groupes, masque_phare, sortie)
+            assert thumb.operations == attendu and thumb.niveaux_pad == [1], masque_phare
+    finally:
+        for hook in hooks:
+            thumb.cpu.hook_del(hook)
+    return 256
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("modele", type=Path, help="Bibliothèque partagée de pseudo-source-ble-telemetrie.c")
@@ -147,6 +210,8 @@ def main():
     print("Traces GPIO de 26 écritures concordantes", verifier_gpio(thumb, modele))
     print("Longueurs des cinq séquences concordantes", verifier_motifs(thumb, modele))
     print("États et transitions de jauge concordants", verifier_jauge(thumb, modele))
+    print("Sélections de vue concordantes", verifier_vues(thumb, modele))
+    print("Séquences de rendu courant concordantes", verifier_rendu_courant(thumb, modele))
 
 
 if __name__ == "__main__":

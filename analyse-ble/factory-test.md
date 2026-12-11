@@ -33,6 +33,26 @@ Pour l’échéance, le code compare l’écart absolu non signé au délai avec
 
 Sur **236 exécutions Thumb**, ces appels ont présenté les mêmes valeurs avec quatre initialisations RAM et 59 combinaisons de retours simulés du stockage. Le traitement final est appelé même lorsque les 17 opérations signalent un échec. Le journaliseur, le stockage ROM et ce traitement final sont simulés. L’écriture physique et la persistance après redémarrage restent indéterminées. [Relevés REA et comparaison de la remise à zéro](preuves-rea-factory-test.json)
 
+## Lectures de contrôle de production
+
+L’AppPatch comporte aussi des routines de contrôle de production nommées `LINETEST` dans les journaux. Trois lecteurs ont été vérifiés indépendamment des rappels de transition de la tâche `FactoryTest`. [Désassemblage REA 7.0.0](preuves-rea-lectures-controle-production.json)
+
+| Entrée | Valeur préparée |
+| --- | --- |
+| `0x008145A4` | Le lecteur nommé `LINETEST_HW_VERSION_GET` reformate en quatre chiffres la constante `0015` intégrée à l’AppPatch. |
+| `0x00814624` | Le lecteur nommé `LINETEST_KEY_STATE_GET` teste trois niveaux d’entrée via `0x00814F80` et ramène leur combinaison à une valeur sur un octet selon leur priorité. |
+| `0x00814688` | `LINETEST_TURN_STATE_GET` prépare deux octets, poids fort d’abord, à partir de la mesure filtrée en `0x002085C0`. L’acquisition locale la rattache à l’index ADC 1. |
+| `0x0081484A` | `LINETEST_BRAKE_STATE_GET` prépare le demi-mot filtré voisin en `0x002085C2` dans le même ordre. L’acquisition le rattache à l’index ADC 0. Le diagnostic local de frein relit la même case RAM. |
+| `0x00814882` | Le lecteur nommé `LINETEST_MILEAGE_GET` demande la relecture du cumul d’archive, additionne `100000 × centaines_de_km + 1000 × km + 100 × dixièmes_de_km`, puis prépare les 16 bits bas, poids fort d’abord. Ce format repart à zéro modulo 65 536 mètres. |
+
+En RAM simulée, le code Thumb a préparé les quatre caractères attendus de la version, les huit combinaisons de niveaux d’entrée et 80 cumuls de distance. Le formateur a reçu la valeur décimale du littéral via un substitut, et le stockage, le journal et l’émission ont été interceptés. Ces essais établissent la préparation des réponses. L’accès à ces lectures dans une session BLE ordinaire reste à établir. [Cumul des archives](archives-trajets.md#formats-et-appels-de-stockage)
+
+Les deux lectures analogiques lisent les sorties des filtres. En amont, `0x008154AC` convertit les échantillons et `0x00815582` alimente les filtres locaux. Le format de production conserve les 16 bits de ces résultats sans rééchantillonnage et sans conversion en pourcentage. Le Thumb et le formateur C compilé concordent sur les **65 536 valeurs de chaque lecteur**, avec journal et émission interceptés. La comparaison vérifie aussi que les deux demi-mots en RAM restent intacts. [Origine des échantillons](etalon-analogique.md#origine-et-préparation-des-mesures) · [Publication des deux filtres](filtrage-analogique.md#deux-filtres-et-une-fenêtre-de-huit-échantillons) · [Pseudo-C de la sérialisation](pseudo-source-ble-factory.c)
+
+### Motifs fixes du tableau de bord
+
+Le journal `LINETEST_TUBE_CTL` appartient au contrôle des segments de l’afficheur. Les appels à `0x0081441C`, `0x00814428`, `0x0081442E` et `0x00814434` mènent à l’effacement ou à trois motifs de segments prédéfinis. Le quatrième motif fixe documenté dans le pilote, à `0x0081A552`, a un autre appelant. Le traitement du bouton à `0x00815DB0` le présente dans une branche de réveil, après avoir marqué la mise en marche. Cette fonction est appelée tous les dix passages de `0x0081724E`, dans le même rappel que l’acquisition analogique. Voir un motif bref au réveil correspond donc à un chemin d’affichage ordinaire observé dans le code. [Pilote et motifs fixes](telemetrie-sortante.md#pilote-gpio-motifs-fixes-et-animation-de-charge) · [Appels relevés par REA](preuves-rea-lectures-controle-production.json)
+
 ## Accès externe et portée des vérifications
 
 Le répartiteur et l’ordonnanceur lisent des états et des tâches internes. Ces preuves ne rattachent l’état demandé ni à une écriture GATT précise ni à une trame du câble officiel, dont le raccord au périphérique UART reste ouvert. La destination du journal ROM est distincte de cette question d’entrée.

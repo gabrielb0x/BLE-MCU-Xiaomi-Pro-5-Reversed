@@ -110,3 +110,30 @@ AppPatch	relue	0x00817824 0x0081CD0C	analyse-ble/capacite-restante.md
 MCU moteur	comparee	0x5160	analyse-ble/capacite-restante.md
 AppPatch	relue	0x0081A938 0x00826BA4 0x00811940	analyse-mcu/classes-recuperation.md
 MCU moteur	relue	0x5E9C 0x10B8	analyse-mcu/classes-recuperation.md
+AppPatch	comparee	0x0081413C	analyse-ble/selection-afficheur.md
+AppPatch	relue	0x0081264E 0x00812662 0x00813F72 0x008140F4 0x00814184 0x00816008 0x00816078 0x00816092 0x00817E80	analyse-ble/selection-afficheur.md
+AppPatch	entree	0x0081394E	analyse-ble/selection-afficheur.md
+AppPatch	comparee	0x0081AB44 0x00818364 0x0081875E	analyse-ble/preferences-locales.md
+AppPatch	relue	0x0081154E 0x00812874 0x00812988 0x00812A16 0x00818398 0x00818794 0x00818ECC 0x00819B2C 0x00826BA4 0x00827242	analyse-ble/preferences-locales.md
+MCU BMS	relue	0x0800352A 0x0800783C 0x0801537C	analyse-mcu/diagnostic-cellules-sondes.md
+MCU moteur	relue	0x5E9C 0x5160 0x7E64	analyse-mcu/diagnostic-cellules-sondes.md
+AppPatch	relue	0x00812476	analyse-mcu/diagnostic-cellules-sondes.md
+AppPatch	relue	0x0081280A 0x00812BC8 0x00812C1A 0x0081AB44 0x0081B7C8 0x0081B8C8 0x0081BAC4 0x0081BF86 0x0081C084 0x0081C256 0x0081CD0C 0x0081DCD0 0x008268AC 0x00826BA4 0x00827242	analyse-ble/donnees-lecture-5pro.md
+MCU BMS	entree	0x08007774	analyse-ble/donnees-lecture-5pro.md
+MCU BMS	relue	0x08008838 0x080090D8 0x08012E8C 0x080130B0 0x0801537C	analyse-ble/donnees-lecture-5pro.md
+MCU moteur	relue	0x5160	analyse-ble/donnees-lecture-5pro.md
+AppPatch	relue	0x00812476 0x00812988 0x008140F4 0x0081413C 0x00817898 0x0081A6B2 0x0081B7C8 0x0081B8C8 0x0081BAC4 0x0081BF86 0x0081C084 0x0081CD0C 0x008268AC 0x00827242	analyse-ble/comparaison-serie-5.md
+MCU BMS	comparee	0x080090D8 0x08013034 0x0801537C	analyse-mcu/comparaison-serie-5.md
+MCU BMS	relue	0x0800352A 0x0800783C 0x080130B0	analyse-mcu/comparaison-serie-5.md
+MCU moteur	comparee	0x0DB8 0x458C 0x4704	analyse-mcu/comparaison-serie-5.md
+MCU moteur	relue	0x4018 0x5160 0x7978	analyse-mcu/comparaison-serie-5.md
+AppPatch	relue	0x008145A4 0x00814624 0x00814882 0x00814F80 0x00819AAA	analyse-ble/factory-test.md
+AppPatch	comparee	0x00814688 0x0081484A	analyse-ble/factory-test.md
+AppPatch	relue	0x00814404 0x00815DB0 0x0081724E 0x00815582	analyse-ble/factory-test.md
+RomPatch 1	relue	0x000013FE	analyse-ble/rompatch-listes-compteurs.md
+RomPatch 2	relue	0x0021932C	analyse-ble/rompatch-listes-compteurs.md
+MCU BMS	relue	0x08005600 0x08007A38 0x08007FD4 0x0800F00C 0x08014444 0x080149B4 0x0801537C 0x08017588	analyse-mcu/capacite-publiee-bms.md
+MCU BMS	relue	0x08008080 0x08013BAC 0x08014530 0x080148E4	analyse-mcu/capacite-publiee-bms.md
+MCU BMS	relue	0x0800B490 0x0800B57C	analyse-mcu/capacite-publiee-bms.md
+MCU moteur	relue	0x5160	analyse-ble/donnees-lecture-5pro.md
+AppPatch	relue	0x0081BA80 0x0081BF86 0x00827242	analyse-ble/donnees-lecture-5pro.md

@@ -16,6 +16,12 @@ Dans les deux chemins, chaque libération de maillon réduit de un le champ des 
 
 `0x002194E2` prend une lecture de compteur avant un appel, puis relit le bit d’observation. Si ce bit est encore actif, il reprend le compteur et calcule une durée à partir de la différence modulo `2²⁶`. Le produit par 1 000 000 est calculé sur 64 bits. Après la division entière par le facteur relu en mémoire, le mot bas du quotient est augmenté de un et stocké. Les essais couvrent un bit inactif, sa désactivation pendant l’appel et deux lectures actives, avec des rebouclages. Le banc simule la routine encadrée et le diviseur externe. L’activation pendant l’appel et l’unité du compteur matériel restent à établir.
 
+### Raccord des rappels entre les deux blocs
+
+Deux écritures du premier RomPatch, à `0x00001446` et `0x0000144C` dans la routine `0x000013FE`, installent les pointeurs Thumb vers `0x0021932C` et `0x002194E2`. Dans le premier rappel, un résultat positif du test des trois demi-octets conduit à `0x00219094`, puis le rappel remplace un champ de deux bits dans le demi-mot de contexte fourni par l’appelant. Le diagnostic a donc un consommateur dans le correctif radio en plus du journal.
+
+Le deuxième rappel stocke sa durée à `0x00206854`. La recherche du mot littéral little-endian, alignée sur deux octets, trouve une seule occurrence dans les blocs lisibles du RomPatch et aucune dans l’AppPatch décompressé. Le stockage de durée est la seule des sept références à ce littéral qui accède au mot à cet emplacement. Les six autres ajustent la base pour accéder à des champs de file, de masque ou de contexte voisins. Le périmètre couvre les références littérales et les instructions de ces chemins. Les lecteurs indirects éventuels et la lecture de cette durée depuis une interface ordinaire restent à établir. [Relevé REA des rappels et du stockage de durée](preuves-rea-rompatch-diagnostic-interne.json)
+
 | Entrée | Cas concordants |
 | --- | ---: |
 | `0x0021B1A6`, `0x0021B214` | 1 792 chacune |

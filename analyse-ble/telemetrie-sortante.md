@@ -33,7 +33,7 @@ Le décompte part des tables Thumb `TBB` des getters. Les 50 branches comprennen
 
 | Getters | Branches de lecture seule | Contenu |
 | --- | ---: | --- |
-| `0x0081BAC4` | 4 | `mileageUint`, `tyreKeepDate`, `curCompTime` et état de liaison. |
+| `0x0081BAC4` | 4 | `mileageUint`, `tyreKeepDate`, `curCompTime` et une branche liée à l’appariage. |
 | `0x0081BF86` | 7 | `batProConStorage`, texte d’identité de la batterie journalisé `batSerNumberList`, texte de version `bmsFirmVerList`, second texte d’identification du véhicule, version BLE composée, deux vues hexadécimales de métadonnées de 10 et 8 octets. Le nom de journal `batSerNumberList` est réutilisé. |
 | `0x0081C084` | 5 | `driveRecordList1` à `driveRecordList5`, deux entrées par page. |
 
@@ -44,7 +44,7 @@ Le décompte part des tables Thumb `TBB` des getters. Les 50 branches comprennen
 | Entier non signé 8 bits | `driveMode`, `electricity`, `fault`, `energyRecovery`, `driveState`, `LightMode`, `batState`, `mileageUint`, `chargeState`, `chargeTimes`, `batSOH` |
 | Entier signé 8 bits | `batTemp`, `bodyTemp` |
 | Booléen | `isBodyLock`, `isCruise`, `isTailLight`, `isAsr`, `isSwitchMile`, `isOpenLux`, `isTcs`, `isDownhill`, `isParking`, `isFindCar`, `isSysOn`, `lockMove` |
-| Texte | `tyreKeepDate`, `curCompTime`, état de liaison, sept réponses de métadonnées et cinq pages d’historique |
+| Texte | `tyreKeepDate`, `curCompTime`, une réponse liée à l’appariage, sept réponses de métadonnées et cinq pages d’historique |
 
 Les cinq lecteurs du cache et huit constructeurs d’objets ont été comparés au Thumb sur les branches de télémétrie. Les essais suivent le type, les octets de représentation et les effets en RAM. Ils couvrent les valeurs scalaires, les pages de trajet, deux dates et les représentations textuelles des métadonnées. [Lecture et structure des objets du cache](lecture-cache.md)
 
@@ -62,7 +62,7 @@ Le champ `fault` combine dans `0x00814FE8` les états locaux du BLE et les état
 
 ### Les deux blocs de métadonnées batterie
 
-Le MCU moteur relaie les deux blocs reçus côté batterie dans `0x5160`. Les copies observées préservent les octets. Côté BLE, les branches à `0x00811EA4` et `0x00811E6C` mettent à jour les blocs de 10 et 8 octets. `0x00827242` en recopie les 18 octets contigus dans l’instantané. Les deux lectures de `0x0081BF86` fournissent des chaînes de 20 et 16 caractères hexadécimaux minuscules, terminées par un NUL. Le formateur est partagé à `0x0081BA80`. Il laisse la destination intacte pour une longueur nulle. Le dernier demi-mot du bloc de 10 octets vient d’une référence fixe du BMS divisée par dix. Celui du bloc de 8 octets vient d’un autre champ dont l’unité reste ouverte. [Relevés REA du relais et du formateur](preuves-rea-metadonnees-batterie.json) · [Origine des blocs dans le BMS](../analyse-mcu/capacite-publiee-bms.md#les-représentations-série-et-leur-rapport-avec-le-ble)
+Le MCU moteur relaie les deux blocs reçus côté batterie dans `0x5160`. Les copies observées préservent les octets. Côté BLE, les branches à `0x00811EA4` et `0x00811E6C` mettent à jour les blocs de 10 et 8 octets. `0x00827242` en recopie les 18 octets contigus dans l’instantané. Les deux lectures de `0x0081BF86` fournissent des chaînes de 20 et 16 caractères hexadécimaux minuscules, terminées par un NUL. Le formateur est partagé à `0x0081BA80`. Il laisse la destination intacte pour une longueur nulle. Le dernier demi-mot du bloc de 10 octets vient d’une référence fixe du BMS divisée par dix. Le bloc de 8 octets contient deux compteurs thermiques, dont la durée de charge sous condition thermique dans son dernier demi-mot. [Relevés REA du relais et du formateur](preuves-rea-metadonnees-batterie.json) · [Détail du décodage de 4/8](donnees-lecture-5pro.md#décoder-les-compteurs-thermiques-de-48)
 
 ## Origine et conversion des mesures
 

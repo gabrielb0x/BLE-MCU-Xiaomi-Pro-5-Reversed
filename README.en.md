@@ -6,6 +6,8 @@
 
 This project follows how the scooter measures, calculates, and publishes its data. It includes component reports, readable C pseudocode, REA evidence, and verification scripts that compare the models with the original ARM Thumb instructions.
 
+[5 Pro BLE read catalog (French)](analyse-ble/donnees-lecture-5pro.md) · [5, 5 Pro, 5 Max, and 5 Plus firmware comparison (French)](docs/COMPARAISON-SERIE-5.md)
+
 | Component | Analysis coverage |
 | --- | --- |
 | **BLE AppPatch and RomPatch** | Telemetry, display, trip statistics, analog signal processing, and internal routines. [Architecture](analyse-ble/architecture-ble.md) · [Telemetry](analyse-ble/telemetrie-sortante.md) |
@@ -40,12 +42,12 @@ These binaries are local inputs. The MIT license covers original project contrib
 <!-- progression-reverse:debut -->
 | Image | Known entries | With C | Reviewed | Compared in emulation |
 | --- | ---: | ---: | ---: | ---: |
-| AppPatch | 969 | 405 (41.8%) | 247 (25.5%) | 151 (15.6%) |
-| RomPatch 1 | 169 | 18 (10.7%) | 18 (10.7%) | 15 (8.9%) |
-| RomPatch 2 | 134 | 34 (25.4%) | 34 (25.4%) | 33 (24.6%) |
-| BMS MCU | 778 | 714 (91.8%) | 189 (24.3%) | 134 (17.2%) |
+| AppPatch | 970 | 409 (42.2%) | 282 (29.1%) | 157 (16.2%) |
+| RomPatch 1 | 169 | 18 (10.7%) | 19 (11.2%) | 15 (8.9%) |
+| RomPatch 2 | 134 | 34 (25.4%) | 35 (26.1%) | 33 (24.6%) |
+| BMS MCU | 779 | 714 (91.7%) | 201 (25.8%) | 134 (17.2%) |
 | Motor MCU | 152 | 139 (91.4%) | 98 (64.5%) | 91 (59.9%) |
-| **Total** | 2202 | 1310 (59.5%) | 586 (26.6%) | 424 (19.3%) |
+| **Total** | 2204 | 1314 (59.6%) | 635 (28.8%) | 430 (19.5%) |
 <!-- progression-reverse:fin -->
 
 **With C** includes raw decompiler output and rewritten models. **Reviewed** counts entries with a supporting reference. **Compared in emulation** counts entries for which at least one behavior was checked against original Thumb code. The chip ROM and an opaque RomPatch region limit measurable coverage. [Address register](suivi-reverse.tsv) · [Research history](docs/HISTORIQUE.md)

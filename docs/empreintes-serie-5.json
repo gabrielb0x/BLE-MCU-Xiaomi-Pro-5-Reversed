@@ -1,0 +1,257 @@
+{
+  "0005": {
+    "ble": {
+      "fichier": "xiaomi.scooter.0005-ble-2.7.0_0015.bin",
+      "fichier_sha256": "42ecac0d7e9685f3fb18e006aadef1e92d3f9a7ddd1f42bf50ede3c787765ddd",
+      "rompatch": {
+        "debut": 0,
+        "fin": 40960,
+        "octets": 40960,
+        "sha256": "e25284f904f5a620caf77065d1a33464ed7d5ca05ed535dae0ce22b6de670bf5"
+      },
+      "app_compresse": {
+        "debut": 40960,
+        "fin": 152056,
+        "octets": 111096,
+        "sha256": "5cb79c38a9f250e4b0724a227a21fd65d6a6a8b4a9a3c6ee783d7c4563e7a3b0"
+      },
+      "app_decompresse": {
+        "debut": 0,
+        "fin": 181068,
+        "octets": 181068,
+        "sha256": "ab451e15db0b2284cea352ec63d6b14a05fab37e3751634c2162a8ff2e3af00f"
+      },
+      "blocs_lzma": 12,
+      "remplissage_final": 2
+    },
+    "mcu": {
+      "fichier": "xiaomi.scooter.0005-mcu-0015.bin",
+      "fichier_sha256": "58cacc6170cad20718894a439df77e0d54f9262410eecec436fb15ef1ed7673b",
+      "bms": {
+        "debut": 4096,
+        "fin": 104448,
+        "octets": 100352,
+        "sha256": "20e93739448e9db26db04a0141239de9b81a686538a470d067b659ec21659371"
+      },
+      "bloc_bms": {
+        "debut": 2048,
+        "fin": 104448,
+        "octets": 102400,
+        "sha256": "7bd1ad2873600b5ac449c021b232a7b5520a8af61acbeacd03eac844b89effe1"
+      },
+      "moteur": {
+        "debut": 104472,
+        "fin": 139792,
+        "octets": 35320,
+        "sha256": "f44409bb6e326a770c9173baba66c437000e62e1dff159b8d23e76cba039d08a"
+      },
+      "vecteurs_bms": [
+        "0x20004e40",
+        "0x0800315d",
+        "0x0800e0b1",
+        "0x0800b131"
+      ],
+      "vecteurs_moteur": [
+        "0x20000fc0",
+        "0x00002985",
+        "0x00002993",
+        "0x00002995"
+      ],
+      "bloc_bms_crc": "07BC",
+      "bms_crc": "B9FE",
+      "bloc_moteur_crc": "2996",
+      "remplissage_final": 1520
+    }
+  },
+  "5pro": {
+    "ble": {
+      "fichier": "xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
+      "fichier_sha256": "061d34cac06fb31d93ff8f47650cd09d61fa46e7a883b35c23f35cabff1e6df7",
+      "rompatch": {
+        "debut": 0,
+        "fin": 40960,
+        "octets": 40960,
+        "sha256": "e25284f904f5a620caf77065d1a33464ed7d5ca05ed535dae0ce22b6de670bf5"
+      },
+      "app_compresse": {
+        "debut": 40960,
+        "fin": 152552,
+        "octets": 111592,
+        "sha256": "7ca34041b40c36fa51cb2a256c1e87f077d8ab65b172f043c00c175059d35a54"
+      },
+      "app_decompresse": {
+        "debut": 0,
+        "fin": 181612,
+        "octets": 181612,
+        "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
+      },
+      "blocs_lzma": 12,
+      "remplissage_final": 3
+    },
+    "mcu": {
+      "fichier": "xiaomi.scooter.5pro-mcu-0007.bin",
+      "fichier_sha256": "ddcd65400c4fbdb45cb4cdbec2e812026d7bc6cb755fd9dd0180800caed5f9b8",
+      "bms": {
+        "debut": 4096,
+        "fin": 104448,
+        "octets": 100352,
+        "sha256": "20e93739448e9db26db04a0141239de9b81a686538a470d067b659ec21659371"
+      },
+      "bloc_bms": {
+        "debut": 2048,
+        "fin": 104448,
+        "octets": 102400,
+        "sha256": "7bd1ad2873600b5ac449c021b232a7b5520a8af61acbeacd03eac844b89effe1"
+      },
+      "moteur": {
+        "debut": 104576,
+        "fin": 149264,
+        "octets": 44688,
+        "sha256": "e655f3d61d4995b34294b87ca54d0b2b03ec523018d41e9be80e6bdc8527f4b6"
+      },
+      "vecteurs_bms": [
+        "0x20004e40",
+        "0x0800315d",
+        "0x0800e0b1",
+        "0x0800b131"
+      ],
+      "vecteurs_moteur": [
+        "0x20001ba8",
+        "0x000000d5",
+        "0x000045dd",
+        "0x000000db"
+      ],
+      "bloc_bms_crc": "07BC",
+      "bms_crc": "B9FE",
+      "bloc_moteur_crc": "7487",
+      "remplissage_final": 240,
+      "moteur_crc": "3426"
+    }
+  },
+  "5max": {
+    "ble": {
+      "fichier": "xiaomi.scooter.5max-ble-2.7.0_0015.bin",
+      "fichier_sha256": "7eb57371231216e2b73f28295c7400c43332f1063d6eff6e2bcab0d1871f7a2c",
+      "rompatch": {
+        "debut": 0,
+        "fin": 40960,
+        "octets": 40960,
+        "sha256": "e25284f904f5a620caf77065d1a33464ed7d5ca05ed535dae0ce22b6de670bf5"
+      },
+      "app_compresse": {
+        "debut": 40960,
+        "fin": 152476,
+        "octets": 111516,
+        "sha256": "cac1d90ca49eb9e89407fb3d4f2e2b2cac61846deed72bc73de4840876578ec2"
+      },
+      "app_decompresse": {
+        "debut": 0,
+        "fin": 181540,
+        "octets": 181540,
+        "sha256": "fe27bf036cac65edc9ed9581ee6a3d1752d4af30de94381900422e8e290519af"
+      },
+      "blocs_lzma": 12,
+      "remplissage_final": 2
+    },
+    "mcu": {
+      "fichier": "xiaomi.scooter.5max-mcu-0016.bin",
+      "fichier_sha256": "015718dd81261662c322a4ea183f98486ab4062bfb367ce0c7208fa1ba153aeb",
+      "bms": {
+        "debut": 4096,
+        "fin": 104448,
+        "octets": 100352,
+        "sha256": "20e93739448e9db26db04a0141239de9b81a686538a470d067b659ec21659371"
+      },
+      "bloc_bms": {
+        "debut": 2048,
+        "fin": 104448,
+        "octets": 102400,
+        "sha256": "7bd1ad2873600b5ac449c021b232a7b5520a8af61acbeacd03eac844b89effe1"
+      },
+      "moteur": {
+        "debut": 104472,
+        "fin": 145436,
+        "octets": 40964,
+        "sha256": "1e55b5f0354eb477bbcc568ef6723811d58eb4379e6192a330ec5c6233a985be"
+      },
+      "vecteurs_bms": [
+        "0x20004e40",
+        "0x0800315d",
+        "0x0800e0b1",
+        "0x0800b131"
+      ],
+      "vecteurs_moteur": [
+        "0x20001050",
+        "0x00002985",
+        "0x00002993",
+        "0x00002995"
+      ],
+      "bloc_bms_crc": "07BC",
+      "bms_crc": "B9FE",
+      "bloc_moteur_crc": "C01F",
+      "remplissage_final": 2020
+    }
+  },
+  "5plus": {
+    "ble": {
+      "fichier": "xiaomi.scooter.5plus-ble-2.7.0_0039.bin",
+      "fichier_sha256": "cc4d91b650b9a1f62f7d576daaa8bd48ef63b358c8e6f75190b7d14fdf36f401",
+      "rompatch": {
+        "debut": 0,
+        "fin": 40960,
+        "octets": 40960,
+        "sha256": "e25284f904f5a620caf77065d1a33464ed7d5ca05ed535dae0ce22b6de670bf5"
+      },
+      "app_compresse": {
+        "debut": 40960,
+        "fin": 149656,
+        "octets": 108696,
+        "sha256": "20242ee8d44849708f51349c83c243652125b1d5180fcd97b5eb036a2007fdcd"
+      },
+      "app_decompresse": {
+        "debut": 0,
+        "fin": 171464,
+        "octets": 171464,
+        "sha256": "b11f7c21b4f25586e8698096563f5d3d0bf9b940dbf0eb9d6c91d6b27d7d6b8e"
+      },
+      "blocs_lzma": 11,
+      "remplissage_final": 2
+    },
+    "mcu": {
+      "fichier": "xiaomi.scooter.5plus-mcu-0035.bin",
+      "fichier_sha256": "bdcec9c57c53279a19c28e437003e06e11f441170a349f94f7fdb140edd33cf4",
+      "bms": {
+        "debut": 36096,
+        "fin": 124032,
+        "octets": 87936,
+        "sha256": "68a2bdbecf9806b6cb90aedec1aa2894b9ebd27938db6e6e304639ba5b182cb5"
+      },
+      "moteur": {
+        "debut": 256,
+        "fin": 36096,
+        "octets": 35840,
+        "sha256": "27cdf76cdcbb11ce1b0b65105c38b3aa17b237699e0968919c5d2411bf0da048"
+      },
+      "vecteurs_bms": [
+        "0x20003b78",
+        "0x0800315d",
+        "0x0800d58d",
+        "0x0800a021"
+      ],
+      "vecteurs_moteur": [
+        "0x20002280",
+        "0x000000d5",
+        "0x0000438d",
+        "0x000000db"
+      ],
+      "bloc_moteur_crc": "D51A",
+      "bms_crc": "4D44",
+      "pied": {
+        "debut": 124032,
+        "fin": 125371,
+        "octets": 1339,
+        "sha256": "01b65403e6bd0cee46ebbae2d5797eeced3fee79ae6adb5dd10a24668091bc36"
+      }
+    }
+  }
+}

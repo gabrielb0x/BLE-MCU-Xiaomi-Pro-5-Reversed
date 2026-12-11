@@ -37,3 +37,11 @@ int ble_journaliser_traitement_factory(const volatile EtatsSysTaskBle *etats, Jo
     return journaliser_etats(etats, journal,
                              "[I] : SysTask_RT_FactoryTest,NewSysState:%d ,CurSysState:%d \n");
 }
+
+/* 0x00814688 et 0x0081484A. Le choix de la mesure dans le filtre et la
+ * remise au transport appartiennent aux deux appelants. */
+void ble_formater_lecture_controle_analogique(uint16_t mesure, uint8_t sortie[2])
+{
+    sortie[0] = (uint8_t)(mesure >> 8);
+    sortie[1] = (uint8_t)mesure;
+}

@@ -1,0 +1,48 @@
+{
+  "image": "BLE 2.7.0_0015 (5 Pro)",
+  "outil": "REA 7.0.0, Rizin ARM Thumb",
+  "releves": [
+    {
+      "sujet": "Installation des deux rappels",
+      "vue": "RomPatch 1, fichier [0, 0x2FC8)",
+      "sha256": "3d110a35f71c92c2cc6c1127ce68bd8bb28e34c7528df67a9710b8043c75d20c",
+      "base": "0x00000000",
+      "evidence_id": "ev_8e5154f25e3d964a1d3683d87e7335c7eb507477a2d7d4bf96960c93271fbef5",
+      "instructions": "            0x00001442      ldr   r2, [0x0000168c]                     ; [0x168c:4]=0x201cd0\r\n            0x00001444      ldr   r1, [0x00001688]                     ; [0x1688:4]=0x21932d\r\n            0x00001446      str   r1, [r2]\r\n            0x00001448      ldr   r2, [0x00001694]                     ; [0x1694:4]=0x200ad8\r\n            0x0000144a      ldr   r1, [0x00001690]                     ; [0x1690:4]=0x2194e3\r\n            0x0000144c      str   r1, [r2]"
+    },
+    {
+      "sujet": "Branche du rappel de diagnostic",
+      "vue": "RomPatch 2, fichier [0x5DC8, 0x9FF4)",
+      "sha256": "589b43252b55de6bce855b9ba5dcf71e066e6461cf2e5fbb58aee3c91c631f7c",
+      "base": "0x00217DCC",
+      "evidence_id": "ev_f5cec5f86530434100aa3bdb3c68f4aa5f01cd4cbee38130afd2867869cc47bb",
+      "instructions": "            0x0021932c      push  {r3, r4, r5, r6, r7, lr}\r\n            0x0021932e      mov   r4, r0\r\n            0x00219330      ldrb  r0, [r0]\r\n            0x00219332      ldr   r7, [0x00219460]                     ; [0x219460:4]=0x202044\r\n            0x00219334      ubfx  r0, r0, 1, 2\r\n            0x00219338      ldr   r6, [0x0021945c]                     ; [0x21945c:4]=0x201a94\r\n            0x0021933a      cmp   r0, 3                                ; 3\r\n        ,=< 0x0021933c      bne   0x219354\r\n        |   0x0021933e      bl    0x219062\r\n       ,==< 0x00219342      cbz   r0, 0x219354\r\n       ||   0x00219344      bl    0x219094\r\n       ||   0x00219348      ldrh  r0, [r4]\r\n       ||   0x0021934a      bic   r0, r0, 6\r\n       ||   0x0021934e      adds  r0, r0, 4\r\n       ||   0x00219350      strh  r0, [r4]\r\n      ,===< 0x00219352      b     0x21937e\r\n            0x00219062      ldr   r0, [0x00219450]                     ; [0x219450:4]=0x40051000\r\n            0x00219064      push  {r4, lr}\r\n            0x00219066      ldrh.w r3, [r0, 0x24a]\r\n            0x0021906a      movs  r4, 0\r\n            0x0021906c      mov   r1, r4\r\n        .-> 0x0021906e      and   r0, r3, 0xf\r\n        :   0x00219072      cmp   r0, 8                                ; 8\r\n       ,==< 0x00219074      beq   0x219084\r\n       |:   0x00219076      adds  r1, r1, 1\r\n       |:   0x00219078      lsrs  r3, r3, 4\r\n       |:   0x0021907a      uxtb  r1, r1\r\n       |:   0x0021907c      cmp   r1, 3                                ; 3\r\n       |`=< 0x0021907e      blo   0x21906e\r\n       |.-> 0x00219080      mov   r0, r4\r\n       |:   0x00219082      pop   {r4, pc}\r\n       `--> 0x00219084      movs  r4, 1\r\n        :   0x00219086      mov   r2, r4\r\n        :   0x00219088      movw  r1, 0x436\r\n        :   0x0021908c      ldr   r0, [0x00219454]                     ; [0x219454:4]=0x21600002\r\n        :   0x0021908e      bl    0x7b96\r\n        `=< 0x00219092      b     0x219080"
+    },
+    {
+      "sujet": "Mesure de durée et emplacement de sortie",
+      "vue": "RomPatch 2, fichier [0x5DC8, 0x9FF4)",
+      "sha256": "589b43252b55de6bce855b9ba5dcf71e066e6461cf2e5fbb58aee3c91c631f7c",
+      "base": "0x00217DCC",
+      "evidence_id": "ev_1fd0fa3cfd73a8dbd65e73a5f82d7878fcb7d63c371d952b4451266efc0a3bd3",
+      "instructions": "            0x002194e2      push  {r4, r5, r6, lr}\r\n            0x002194e4      ldr   r5, [0x00219878]                     ; [0x219878:4]=0x201a94\r\n            0x002194e6      ldr   r6, [0x0021987c]                     ; [0x21987c:4]=0x40058000\r\n            0x002194e8      ldrb  r0, [r5, 4]\r\n            0x002194ea      lsls  r0, r0, 0x1a\r\n        ,=< 0x002194ec      bpl   0x2194f6\r\n        |   0x002194ee      ldr.w r0, [r6, 0x17c]\r\n        |   0x002194f2      bic   r4, r0, 0xfc000000\r\n        `-> 0x002194f6      bl    0x401f6\r\n            0x002194fa      ldrb  r0, [r5, 4]\r\n            0x002194fc      lsls  r0, r0, 0x1a\r\n        ,=< 0x002194fe      bpl   0x219520\r\n        |   0x00219500      ldr.w r0, [r6, 0x17c]\r\n        |   0x00219504      ldr   r1, [0x00219880]                     ; [0x219880:4]=0xf4240\r\n        |   0x00219506      subs  r0, r0, r4\r\n        |   0x00219508      bic   r0, r0, 0xfc000000\r\n        |   0x0021950c      umull r0, r1, r0, r1\r\n        |   0x00219510      ldr   r2, [0x00219884]                     ; [0x219884:4]=0x2000f4\r\n        |   0x00219512      movs  r3, 0\r\n        |   0x00219514      ldr   r2, [r2]\r\n        |   0x00219516      bl    0x20622c\r\n        |   0x0021951a      ldr   r1, [0x00219888]                     ; [0x219888:4]=0x206854\r\n        |   0x0021951c      adds  r0, r0, 1\r\n        |   0x0021951e      str   r0, [r1]\r\n        `-> 0x00219520      pop   {r4, r5, r6, pc}"
+    },
+    {
+      "sujet": "Références voisines employées comme base de structure",
+      "vue": "RomPatch 2, fichier [0x5DC8, 0x9FF4)",
+      "sha256": "589b43252b55de6bce855b9ba5dcf71e066e6461cf2e5fbb58aee3c91c631f7c",
+      "base": "0x00217DCC",
+      "evidence_id": "ev_919a935c0778444c7ffcf95a7fb9aeff25dd2d8a1d58e24d426173b3bd9849a0",
+      "instructions": "            0x00219578      ldr   r1, [0x00219888]                     ; [0x219888:4]=0x206854\r\n            0x0021957a      adds  r1, 0x10\r\n            0x0021957c      sub.w r0, r1, 8\r\n            0x00219580      str   r1, [r0]\r\n            0x00219582      movs  r1, 0xb\r\n            0x00219584      strb  r1, [r0, 4]\r\n            0x00219586      movs  r1, 0\r\n            0x00219646      ldr   r2, [0x00219888]                     ; [0x219888:4]=0x206854\r\n            0x00219648      subs  r0, 8\r\n            0x0021964a      uxtb  r0, r0\r\n            0x0021964c      adds  r2, 0x94\r\n            0x0021964e      movs  r1, 0\r\n            0x00219650      str.w r1, [r2, r0, lsl 2]\r\n            0x00219654      invalid\r\n            0x002196d2      ldr   r0, [0x00219888]                     ; [0x219888:4]=0x206854\r\n            0x002196d4      subs  r0, 0x1c\r\n            0x002196d6      ldrh  r2, [r0, 6]\r\n            0x002196d8      bics  r2, r1\r\n            0x002196da      strh  r2, [r0, 6]\r\n            0x002196dc      movs  r0, 0\r\n            0x00219744      ldr   r1, [0x00219888]                     ; [0x219888:4]=0x206854\r\n            0x00219746      bic   r0, r0, 0x8000\r\n            0x0021974a      adds  r1, 0x94\r\n            0x0021974c      bfi   r0, r5, 0x10, 0x10\r\n            0x00219750      ldr.w r2, [r1, r4, lsl 2]\r\n            0x00219754      orr   r2, r2, 0x10000\r\n            0x00219758      str.w r2, [r1, r4, lsl 2]\r\n            0x002197ba      ldr   r3, [0x00219888]                     ; [0x219888:4]=0x206854\r\n            0x002197bc      bic   r2, r0, 0x2000\r\n            0x002197c0      adds  r3, 0x94\r\n            0x002197c2      ldr.w r1, [r3, r5, lsl 2]\r\n            0x002197c6      lsls  r0, r1, 0xe\r\n            0x00219800      ldr   r0, [0x00219888]                     ; [0x219888:4]=0x206854\r\n            0x00219802      subs  r0, 0x11\r\n            0x00219804      ldrb  r0, [r0, r5]"
+    }
+  ],
+  "comparaison_litterale": {
+    "valeur": "0x00206854 en little-endian",
+    "alignement_octets": 2,
+    "apppatch_sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+    "apppatch_occurrences": 0,
+    "rompatch_1_occurrences": 0,
+    "rompatch_2_occurrences": [
+      "0x00219888"
+    ]
+  }
+}
