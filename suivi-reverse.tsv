@@ -144,3 +144,7 @@ MCU moteur	comparee	0x37F8 0x4624	docs/profil-vitesse-us.md
 MCU moteur	relue	0x5E9C 0x8188	docs/profil-vitesse-us.md
 AppPatch	entree	0x00811F12	docs/profil-vitesse-us.md
 AppPatch	relue	0x0081191E 0x00811940 0x00812476 0x00816DC0 0x0081737C 0x0081751C 0x0081752A 0x00818100 0x00818128 0x00819492	docs/profil-vitesse-us.md
+MCU moteur	relue	0x2FB8 0x5E9C 0x8188	docs/identite-vehicule-5-pro.md
+MCU moteur	comparee	0x4624	docs/identite-vehicule-5-pro.md
+AppPatch	entree	0x008174AE	docs/identite-vehicule-5-pro.md
+AppPatch	relue	0x0081154E 0x00814540 0x008149E8 0x0081737C 0x0081751C 0x0081752A 0x00817E18 0x008180B8 0x008180DC 0x00818128 0x008182F8 0x00818342 0x008199F0	docs/identite-vehicule-5-pro.md

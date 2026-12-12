@@ -1,5 +1,7 @@
 # Sélection du profil de vitesse US de la Xiaomi 5 Pro
 
+Le [cycle d’initialisation de l’identité](identite-vehicule-5-pro.md) détaille les cas de premier démarrage, les indices de fabrication et les contrôles de validité.
+
 Dans l’image moteur du paquet MCU `0007`, la Xiaomi Electric Scooter 5 Pro charge le profil **20 km/h en Standard (D) et 32,1 km/h en Sport (S)** au démarrage si les cinq premiers octets de l’identité relue par le moteur correspondent au code produit **`60564`**. Ce code figure sur l’étiquette Xiaomi de la référence US `BHR9620US`, modèle `DDHBC50ZM`. La fiche constructeur de la 5 Pro US donne 12,4 mph en Standard et 19,9 mph en Sport. [Relevés du firmware](preuves-profil-vitesse-us.json) · [Étiquette Xiaomi déposée pour le dossier FCC](https://device.report/m/a96a183794f3202f26eded62ed464854b23f6aefd99346f38535b9cae456532f) · [Spécifications Xiaomi 5 Pro US](https://www.mi.com/mx/product/xiaomi-electric-scooter-5-pro/specs/)
 
 ## Choix au démarrage et consigne en conduite

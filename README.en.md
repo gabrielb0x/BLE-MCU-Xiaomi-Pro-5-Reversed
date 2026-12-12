@@ -42,12 +42,12 @@ These binaries are local inputs. The MIT license covers original project contrib
 <!-- progression-reverse:debut -->
 | Image | Known entries | With C | Reviewed | Compared in emulation |
 | --- | ---: | ---: | ---: | ---: |
-| AppPatch | 971 | 411 (42.3%) | 302 (31.1%) | 159 (16.4%) |
+| AppPatch | 972 | 411 (42.3%) | 309 (31.8%) | 159 (16.4%) |
 | RomPatch 1 | 169 | 18 (10.7%) | 19 (11.2%) | 15 (8.9%) |
 | RomPatch 2 | 134 | 34 (25.4%) | 35 (26.1%) | 33 (24.6%) |
 | BMS MCU | 779 | 714 (91.7%) | 201 (25.8%) | 134 (17.2%) |
 | Motor MCU | 153 | 139 (90.8%) | 100 (65.4%) | 91 (59.5%) |
-| **Total** | 2206 | 1316 (59.7%) | 657 (29.8%) | 432 (19.6%) |
+| **Total** | 2207 | 1316 (59.6%) | 664 (30.1%) | 432 (19.6%) |
 <!-- progression-reverse:fin -->
 
 **With C** includes raw decompiler output and rewritten models. **Reviewed** counts entries with a supporting reference. **Compared in emulation** counts entries for which at least one behavior was checked against original Thumb code. The chip ROM and an opaque RomPatch region limit measurable coverage. [Address register](suivi-reverse.tsv) · [Research history](docs/HISTORIQUE.md)

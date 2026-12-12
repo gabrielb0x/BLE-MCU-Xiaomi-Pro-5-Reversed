@@ -1,0 +1,468 @@
+{
+  "portee": "Xiaomi Electric Scooter 5 Pro. Chargement de l’identité et limites des contrôles observés dans les images d’origine.",
+  "mcu_moteur": {
+    "image": "MCU moteur du paquet 0007, Xiaomi Electric Scooter 5 Pro",
+    "source": "xiaomi.scooter.5pro-mcu-0007.bin",
+    "plage_offset_exclu": [
+      "0x19880",
+      "0x24710"
+    ],
+    "image_sha256": "e655f3d61d4995b34294b87ca54d0b2b03ec523018d41e9be80e6bdc8527f4b6",
+    "base": "0x0",
+    "architecture": "ARM Thumb Cortex-M",
+    "rea_version": "7.1.0",
+    "rizin_version": "0.9.1",
+    "releves": [
+      {
+        "sujet": "conditions_de_lecture_du_bloc_au_demarrage",
+        "evidence_id": "ev_91592f6c0d7d0f5dc17434975ebdab36b57e928eda01b7eefe13e67de8dc6e8b",
+        "commande_rizin": "pD 0x20 @ 0x3000; pD 0x1C @ 0x305A; pD 0x22 @ 0x3076; pD 0x62 @ 0x30E2",
+        "instructions": [
+          "        .-> 0x00003000      ldr   r0, [0x000033c4]                     ; [0x33c4:4]=[flash interne]",
+          "        :   0x00003002      lsls  r1, r6, 2",
+          "        :   0x00003004      adds  r0, r1, r0",
+          "        :   0x00003006      ldrb  r0, [r0]",
+          "        :   0x00003008      ldr   r1, [0x000033c8]                     ; [0x33c8:4]=0x20000844",
+          "        :   0x0000300a      cmp   r0, 0xff",
+          "        :   0x0000300c      strb  r0, [r1, r6]",
+          "       ,==< 0x0000300e      bne   0x3014",
+          "       |:   0x00003010      adds  r7, r7, 1",
+          "       |:   0x00003012      uxtb  r7, r7",
+          "       `--> 0x00003014      adds  r6, r6, 1",
+          "        :   0x00003016      uxtb  r6, r6",
+          "        :   0x00003018      cmp   r6, 7",
+          "        `=< 0x0000301a      blo   0x3000",
+          "            0x0000301c      cmp   r7, 7",
+          "        ,=< 0x0000301e      blo   0x305a",
+          "            0x0000305a      ldr   r6, [0x000033c8]                     ; [0x33c8:4]=0x20000844",
+          "            0x0000305c      movs  r0, 0",
+          "        .-> 0x0000305e      ldr   r1, [0x000033c4]                     ; [0x33c4:4]=[flash interne]",
+          "        :   0x00003060      lsls  r2, r0, 2",
+          "        :   0x00003062      adds  r2, r2, r1",
+          "        :   0x00003064      ldrb  r2, [r2, 0x1c]",
+          "        :   0x00003066      adds  r3, r6, r0",
+          "        :   0x00003068      strb  r2, [r3, 7]",
+          "        :   0x0000306a      cmp   r2, 0xff",
+          "       ,==< 0x0000306c      beq   0x3098",
+          "       |:   0x0000306e      adds  r0, r0, 1",
+          "       |:   0x00003070      uxtb  r0, r0",
+          "       |:   0x00003072      cmp   r0, 0x12",
+          "       |`=< 0x00003074      blo   0x305e",
+          "            0x00003076      movs  r0, 0",
+          "            0x00003078      ldr   r3, [0x000033cc]                     ; [0x33cc:4]=0x20000337",
+          "            0x0000307a      mov   r1, r0",
+          "            0x0000307c      ldr   r2, [0x000033c4]                     ; [0x33c4:4]=[flash interne]",
+          "            0x0000307e      lsls  r7, r1, 2",
+          "            0x00003080      adds  r2, r7, r2",
+          "            0x00003082      ldr   r2, [r2, 0x64]",
+          "            0x00003084      adds  r7, r6, r1",
+          "            0x00003086      uxtb  r2, r2",
+          "            0x00003088      strb  r2, [r7, 0x19]",
+          "            0x0000308a      cmp   r2, 0xff",
+          "        ,=< 0x0000308c      beq   0x30e2",
+          "        |   0x0000308e      cmp   r2, 0x30                             ; '0'",
+          "       ,==< 0x00003090      beq   0x30fa",
+          "       ||   0x00003092      cmp   r2, 0x2f                             ; '/'",
+          "      ,===< 0x00003094      beq   0x30fa",
+          "     ,====< 0x00003096      b     0x30fe",
+          "        :   0x000030e2      movs  r0, 0",
+          "        :   0x000030e4      add   r7, sp, 0x14",
+          "       .--> 0x000030e6      ldrb  r1, [r7, r0]",
+          "       ::   0x000030e8      adds  r2, r6, r0",
+          "       ::   0x000030ea      adds  r0, r0, 1",
+          "       ::   0x000030ec      uxtb  r0, r0",
+          "       ::   0x000030ee      strb  r1, [r2, 0x19]",
+          "       ::   0x000030f0      cmp   r0, 0x14",
+          "       `==< 0x000030f2      blo   0x30e6",
+          "        :   0x000030f4      movs  r0, 1",
+          "        :   0x000030f6      strb  r0, [r3]",
+          "       ,==< 0x000030f8      b     0x3114",
+          "       |:   0x000030fa      adds  r0, r0, 1",
+          "       |:   0x000030fc      uxtb  r0, r0",
+          "       |:   0x000030fe      cmp   r0, 0x14",
+          "      ,===< 0x00003100      bne   0x3106",
+          "      ||:   0x00003102      movs  r2, 1",
+          "      ||:   0x00003104      strb  r2, [r3]",
+          "      `---> 0x00003106      adds  r1, r1, 1",
+          "       |:   0x00003108      uxtb  r1, r1",
+          "       |:   0x0000310a      cmp   r1, 0x14",
+          "       |`=< 0x0000310c      blo   0x307c",
+          "       |    0x0000310e      ldrb  r0, [r3]",
+          "       |    0x00003110      cmp   r0, 1",
+          "       |,=< 0x00003112      bne   0x311a",
+          "       `--> 0x00003114      ldr   r1, [0x000033d0]                     ; [0x33d0:4]=0x2000032d",
+          "        |   0x00003116      movs  r0, 1",
+          "        |   0x00003118      strb  r0, [r1]",
+          "        `-> 0x0000311a      ldr   r7, [0x000033c4]                     ; [0x33c4:4]=[flash interne]",
+          "            0x0000311c      ldr   r1, [0x000033d4]                     ; [0x33d4:4]=0x20000241",
+          "            0x0000311e      adds  r7, 0x80",
+          "            0x00003120      ldrh  r0, [r7, 0x34]",
+          "            0x00003122      strb  r0, [r1]",
+          "            0x00003124      ldr   r1, [0x000033d8]                     ; [0x33d8:4]=0x20000242",
+          "            0x00003126      strb  r0, [r1]",
+          "            0x00003128      movs  r0, 0",
+          "            0x0000312a      add   r1, sp, 4",
+          "        .-> 0x0000312c      adds  r2, r6, r0",
+          "        :   0x0000312e      ldrb  r2, [r2, 0x19]",
+          "        :   0x00003130      strb  r2, [r1, r0]",
+          "        :   0x00003132      adds  r0, r0, 1",
+          "        :   0x00003134      uxtb  r0, r0",
+          "        :   0x00003136      cmp   r0, 5",
+          "        `=< 0x00003138      blo   0x312c",
+          "            0x0000313a      ldr   r2, [0x000033dc]                     ; [0x33dc:4]=0x20000326",
+          "            0x0000313c      ldr   r1, [0x000033e0]                     ; [0x33e0:4]=0x20000324",
+          "            0x0000313e      add   r0, sp, 4",
+          "            0x00003140      bl    0x4624"
+        ]
+      },
+      {
+        "sujet": "comparaison_exacte_et_repli_du_selecteur",
+        "evidence_id": "ev_bdcc595d39c009d074f543cdadef613c164cb18c2d0a7493cbf7bc02f85bade4",
+        "commande_rizin": "pD 0x6A @ 0x4624; pD 0x18 @ 0x468E",
+        "instructions": [
+          "            0x00004624      push  {r0, r1, r2, r4, r5, r6, r7, lr}",
+          "            0x00004626      sub   sp, 0x28",
+          "            0x00004628      movs  r2, 0x24                             ; '$'",
+          "            0x0000462a      ldr   r1, [0x000046e0]                     ; [0x46e0:4]=0xa8e4",
+          "            0x0000462c      mov   r0, sp",
+          "            0x0000462e      bl    0x1e8",
+          "            0x00004632      movs  r7, 0",
+          "            0x00004634      ldr   r0, [0x000046e4]                     ; [0x46e4:4]=0x200003c8",
+          "            0x00004636      movs  r1, 1",
+          "            0x00004638      strb  r7, [r0, 4]",
+          "        .-> 0x0000463a      strb  r7, [r0, 3]",
+          "        :   0x0000463c      ldrb  r2, [r0, 4]",
+          "        :   0x0000463e      mov   r3, sp",
+          "        :   0x00004640      lsls  r4, r2, 2",
+          "        :   0x00004642      adds  r4, r2, r4",
+          "        :   0x00004644      adds  r4, r4, r3",
+          "       .--> 0x00004646      ldrb  r3, [r0, 3]",
+          "       ::   0x00004648      ldr   r5, [sp, 0x28]",
+          "       ::   0x0000464a      ldrb  r6, [r4, r3]",
+          "       ::   0x0000464c      ldrb  r5, [r5, r3]",
+          "       ::   0x0000464e      cmp   r5, r6",
+          "      ,===< 0x00004650      bne   0x465c",
+          "      |::   0x00004652      adds  r3, r3, 1",
+          "      |::   0x00004654      uxtb  r3, r3",
+          "      |::   0x00004656      strb  r3, [r0, 3]",
+          "      |::   0x00004658      cmp   r3, 5",
+          "      |`==< 0x0000465a      blo   0x4646",
+          "      `---> 0x0000465c      uxtb  r3, r3",
+          "        :   0x0000465e      cmp   r3, 5",
+          "       ,==< 0x00004660      beq   0x468e",
+          "       |:   0x00004662      adds  r2, r2, 1",
+          "       |:   0x00004664      uxtb  r2, r2",
+          "       |:   0x00004666      strb  r2, [r0, 4]",
+          "       |:   0x00004668      cmp   r2, 7",
+          "       |`=< 0x0000466a      blo   0x463a",
+          "       |    0x0000466c      ldrb  r2, [r0, 2]",
+          "       |    0x0000466e      cmp   r2, 0xff",
+          "       |,=< 0x00004670      bne   0x468a",
+          "       ||   0x00004672      strb  r7, [r0, 2]",
+          "       ||   0x00004674      ldr   r0, [0x000046e8]                     ; [0x46e8:4]=0x2000032d",
+          "       ||   0x00004676      strb  r1, [r0]",
+          "       ||   0x00004678      ldr   r0, [0x000046ec]                     ; [0x46ec:4]=0x2000080c",
+          "       ||   0x0000467a      ldrh  r1, [r0, 2]",
+          "       ||   0x0000467c      ldr   r0, [sp, 0x2c]",
+          "       ||   0x0000467e      strh  r1, [r0]",
+          "       ||   0x00004680      ldr   r0, [0x000046ec]                     ; [0x46ec:4]=0x2000080c",
+          "       ||   0x00004682      adds  r0, 0xe",
+          "       ||   0x00004684      ldrh  r1, [r0, 2]",
+          "       ||   0x00004686      ldr   r0, [sp, 0x30]",
+          "       ||   0x00004688      strh  r1, [r0]",
+          "       |`-> 0x0000468a      add   sp, 0x34",
+          "       |    0x0000468c      pop   {r4, r5, r6, r7, pc}",
+          "            0x0000468e      uxtb  r3, r2",
+          "            0x00004690      ldr   r4, [0x000046ec]                     ; [0x46ec:4]=0x2000080c",
+          "            0x00004692      strb  r3, [r0, 2]",
+          "            0x00004694      lsls  r2, r2, 1",
+          "            0x00004696      ldrh  r5, [r4, r2]",
+          "            0x00004698      ldr   r4, [sp, 0x2c]",
+          "            0x0000469a      strh  r5, [r4]",
+          "            0x0000469c      ldr   r4, [0x000046ec]                     ; [0x46ec:4]=0x2000080c",
+          "            0x0000469e      adds  r4, 0xe",
+          "            0x000046a0      ldrh  r4, [r4, r2]",
+          "            0x000046a2      ldr   r2, [sp, 0x30]",
+          "            0x000046a4      cmp   r3, 0"
+        ]
+      }
+    ],
+    "portee": "Extraits statiques de la lecture et du classement au démarrage. Adresse absolue du bloc de paramètres omise.",
+    "emulation": {
+      "outil": "Unicorn 2.1.4",
+      "portee": "MCU d’origine, données initiales décompactées, flash simulée. Arrêt après le sélecteur. Interception des appels matériels de persistance sur page effacée.",
+      "cas": [
+        {
+          "enregistrement": "Page complète effacée",
+          "effet": "Identité intégrée et paire brute 417/522."
+        },
+        {
+          "enregistrement": "Identité non effacée et préfixe inconnu",
+          "effet": "Identité conservée et paire brute 417/522."
+        },
+        {
+          "enregistrement": "Préfixe connu, suffixe non imprimable et bits supérieurs des mots non nuls",
+          "effet": "Préfixe reconnu et paire de sa ligne."
+        },
+        {
+          "enregistrement": "Préfixe connu et dernier octet effacé",
+          "effet": "Identité intégrée et paire brute 417/522."
+        },
+        {
+          "enregistrement": "Vingt caractères de remplissage",
+          "effet": "Identité conservée, état de remplissage marqué et paire brute 417/522."
+        }
+      ]
+    }
+  },
+  "reception_et_persistance_mcu": [
+    {
+      "etape": "Intégrité de transport",
+      "references": [
+        "ev_1ea172c291de8a8188c42146576f06b09968cb37758be20ae066b62f85a42ba2",
+        "ev_88cf65801d84e3ff6f370c304c06ce36964a83ceeca181d8e7a8b62514c41bd5"
+      ],
+      "constat": "Le répartiteur MCU de la voie côté afficheur prend le marqueur d’acceptation produit par le contrôle de somme additive et de son complément. Ce contrôle porte sur l’intégrité du transport."
+    },
+    {
+      "etape": "Traitement de l’identité en RAM",
+      "references": [
+        "ev_9a8b2769dce2a11a18041fed43df034cacd6def4bcd55215c424c66aef2d8b53",
+        "ev_6a2c638427cc0549d23e3505f7e01c0f43fd1d78d2669c36453e239f8a5d5ebc"
+      ],
+      "constat": "Une branche distincte traite le champ de 20 octets sous le contrôle de l’état de l’identité et d’un indicateur local persistant. La comparaison avec la copie en RAM signale une modification à enregistrer. L’appartenance à une variante est évaluée séparément au prochain démarrage."
+    },
+    {
+      "etape": "Enregistrement différé",
+      "references": [
+        "ev_87a2a851449d09060767028f2f7a0bebdbcb22f42540f49a3d4da9a791b546d1",
+        "ev_f538d857a65fd288269e0a2887ce33887d6351233a70f8e33b7f143227813820"
+      ],
+      "constat": "La boucle d’application persiste le bloc de paramètres comprenant les 20 octets lorsque les sorties moteur sont désactivées. Le pilote Flash rapporte un état par opération. La boucle de ce bloc poursuit les écritures sans branche sur le retour de chaque mot."
+    }
+  ],
+  "apppatch": {
+    "source": "xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
+    "image_sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+    "base": "0x0080e000",
+    "rea_version": "7.1.0",
+    "rizin_version": "0.9.1",
+    "releves": [
+      {
+        "sujet": "espaces_remis_a_zero_et_classement_au_demarrage",
+        "evidence_id": "ev_59401199db6d957d3b6bb1c40928785fed91b2c84484af4b5b8e3aa336db34f6",
+        "instructions": [
+          "        :   0x0081751c      ldr   r0, [0x00817674]                     ; [0x817674:4]=0x2086e0",
+          "        :   0x00817520      movs  r1, 0",
+          "        :   0x00817522      str   r1, [r0, 1]!",
+          "        :   0x00817526      str   r1, [r0, 4]",
+          "        `=< 0x00817528      b     0x8174ae",
+          "            0x008174ae      push.w {r2, r3, r4, r5, r6, r7, r8, lr}",
+          "            0x008174b2      movs  r0, 0",
+          "            0x008174b4      str   r0, [sp]",
+          "            0x008174ba      str   r0, [sp, 4]",
+          "            0x008174c8      bl    0x818128",
+          "            0x008174cc      ldr   r5, [0x00817674]                     ; [0x817674:4]=0x2086e0",
+          "        :   0x008174d4      ldrb  r1, [r6, r4]",
+          "        :   0x008174d6      strb  r1, [r5, r4]",
+          "        :   0x008174e0      cmp   r4, 5                                ; 5",
+          "        `=< 0x008174e2      blo   0x8174d2",
+          "            0x008174e6      bl    0x81737c",
+          "            0x00817514      subs  r1, r1, 1",
+          "            0x00817516      strb  r0, [r1]",
+          "       :    0x008174a2      movs  r0, 3",
+          "       :    0x008174a4      strb  r0, [r4, 5]",
+          "       :    0x008174a6      movs  r1, 0xff",
+          "       :    0x008174a8      strh.w r1, [sb]"
+        ]
+      },
+      {
+        "sujet": "statut_de_retour_de_l_api_rom",
+        "evidence_id": "ev_59401199db6d957d3b6bb1c40928785fed91b2c84484af4b5b8e3aa336db34f6",
+        "instructions": [
+          "            0x00818134      bl    0xb906",
+          "        ,=< 0x00818138      cbz   r0, 0x81813e",
+          "        |   0x0081813a      movs  r4, 1",
+          "       |`-> 0x0081813e      movs  r4, 0",
+          "        |   0x00818142      adr   r0, 0x32c                            ; \"[I] : An error occurred while reading Carsn info.\"",
+          "       |`-> 0x00818146      adr   r0, 0x35c                            ; \"[I] : sucess reading Carsn info.\"",
+          "       `--> 0x00818148      bl    0x81e0b4",
+          "            0x0081814c      mov   r0, r4",
+          "            0x0081814e      pop   {r4, pc}"
+        ]
+      },
+      {
+        "sujet": "validation_de_la_somme_avant_distribution",
+        "evidence_id": "ev_3254a740a1d2536ed27b75122ed7bdadbc6ef9e700a961511acb8265c4910ea5",
+        "instructions": [
+          "  :::::::   0x00812512      bl    0x8135ac",
+          "  :::::::   0x0081251e      cmp   r2, r0",
+          "  ========< 0x00812520      bne   0x8124bc",
+          "    `=====< 0x008125c8      b     0x811f12"
+        ]
+      },
+      {
+        "sujet": "actualisation_differee_depuis_l_identite_recue",
+        "evidence_id": "ev_826cd23144145701a56309b4ca99922b0f0ee1f8c3d2bda36c925d06af1c2191",
+        "instructions": [
+          "       ||   0x00817552      ldrb  r0, [r5, 6]",
+          "      ,===< 0x00817556      beq   0x8175ca",
+          "      |||   0x00817558      sub.w r8, r5, 1",
+          "      |||   0x0081755c      ldrb.w r0, [r8]",
+          "      |||   0x00817560      cmp   r0, 0",
+          "     ,====< 0x00817562      beq   0x8175ca",
+          "   |`-----> 0x008175d0      ldr   r0, [0x00817674]                     ; [0x817674:4]=0x2086e0",
+          "   |        0x008175d2      bl    0x81737c",
+          "   |        0x008175f2      bl    0x818100",
+          "   |        0x008175f6      ldrb  r1, [r5, 5]",
+          "    ````--> 0x00817620      strb.w r7, [r8]",
+          "        `=< 0x00817624      b     0x8175ca"
+        ]
+      },
+      {
+        "sujet": "garde_de_la_relecture_exceptionnelle",
+        "evidence_id": "ev_826cd23144145701a56309b4ca99922b0f0ee1f8c3d2bda36c925d06af1c2191",
+        "instructions": [
+          "            0x00817548      ldrb  r1, [r5, 5]",
+          "   ||||``-> 0x00817572      mov   r8, r5",
+          "   ||||     0x00817574      cmp   r1, 0",
+          "   |||| ,=< 0x00817576      bne   0x8175ca",
+          "   |||| |   0x0081757c      bl    0x818128",
+          "   |||| |   0x0081759a      bl    0x81737c"
+        ]
+      },
+      {
+        "sujet": "enregistrements_distincts_pour_activation_et_identite",
+        "evidence_id": "ev_21d05623b542c240fa8c7109b7e98c4428f10afc6d95d0a7ab8cc79c67a40b80",
+        "instructions": [
+          "0x00818302      ldr   r0, [0x008184cc]                     ; [0x8184cc:4]=0x20826c ; \"l\\x82 \"",
+          "0x00818304      movs  r2, 0xc",
+          "0x00818324      sélectionne l’enregistrement de stockage",
+          "0x00818328      mov   r0, sp",
+          "0x0081832a      bl    0xb918",
+          "0x00818338      adr   r0, 0x364                            ; \"[I] : An error occurred while saving activation state info.\"",
+          "0x0081833a      bl    0x81e0b4",
+          "0x00818342      push  {r4, lr}",
+          "0x00818344      mov   r0, r1",
+          "0x00818346      movs  r2, 0xc",
+          "0x00818348      sélectionne l’enregistrement de stockage",
+          "0x0081834c      bl    0xb906",
+          "0x00818128      mov   r3, r1",
+          "0x0081812a      push  {r4, lr}",
+          "0x0081812c      mov   r2, r0",
+          "0x0081812e      sélectionne l’enregistrement de stockage",
+          "0x00818132      mov   r0, r3",
+          "0x00818134      bl    0xb906",
+          "0x00818142      adr   r0, 0x32c                            ; \"[I] : An error occurred while reading Carsn info.\"",
+          "0x00818144      b     0x818148",
+          "0x00818146      adr   r0, 0x35c                            ; \"[I] : sucess reading Carsn info.\"",
+          "0x00818148      bl    0x81e0b4"
+        ]
+      },
+      {
+        "sujet": "restauration_de_l_etat_d_activation_en_production",
+        "evidence_id": "ev_142e6c37a03d92cbd76cfa1df947ccea9b23afe76b4ae0db68589c108827356f",
+        "instructions": [
+          "0x0081445e      push  {r4, lr}",
+          "0x00814460      adr   r0, 0x2e4                            ; \"[I] :  LINETEST_FACTORY_RESET_CTL \\n\"",
+          "0x00814462      bl    0x81e0b4",
+          "0x00814466      pop.w {r4, lr}",
+          "0x0081446a      b.w   0x8199f0",
+          "0x00819a32      adds  r6, 0x48",
+          "0x00819a34      add   r3, sp, 0x14",
+          "0x00819a36      ldm.w r6, {r0, r1, r2}",
+          "0x00819a3a      stm.w r3, {r0, r1, r2}",
+          "0x00819a3e      movs  r0, 1",
+          "0x00819a40      strh  r0, [r4, 0x22]",
+          "0x00819a42      strh  r5, [r4, 0x24]",
+          "0x00819a44      strh  r5, [r4, 0x26]",
+          "0x00819a46      strh  r5, [r4, 0x28]",
+          "0x00819a48      strh  r5, [r4, 0x2a]",
+          "0x00819a4a      movs  r2, 0xc",
+          "0x00819a4c      sélectionne l’enregistrement de stockage",
+          "0x00819a50      add   r0, sp, 0x14",
+          "0x00819a52      bl    0xb918"
+        ]
+      },
+      {
+        "sujet": "numero_de_serie_local_du_controle_de_production",
+        "evidence_id": "ev_d223cf5b1eda5721ac2d3e3d69939557cb3454d8d36d057aab95eba446c7bc79",
+        "references_complementaires": [
+          "ev_651afceb62d5becaa894a2d30e6f256cbea9a059c4753f7162acefb8fb0db432",
+          "ev_5d5d9fe4bdff57715f815350525268c2e2b0666f61eac107ac73985b64a18728",
+          "ev_360ad63930bda40b03279f4093f2490c528e6db6fe65f06a753fa8d398363ceb"
+        ],
+        "instructions": [
+          "0x00814556      adr   r0, 0x260                            ; \"[I] :  LINETEST_SN_WRITE \\n\"",
+          "0x00814560      bl    0x8180b8",
+          "|   0x0081456a      bl    0x8180b8",
+          "0x008149f6      adr   r0, 0x330                            ; \"[I] :  LINETEST_SN_GET \\n\"",
+          "0x00814a00      bl    0x8180dc",
+          "|   0x00814a0a      bl    0x8180dc",
+          "|   0x008180d2      adr   r0, 0x2e8                            ; \"[I] : An error occurred while saving sn info.\"",
+          "|   0x008180f6      adr   r0, 0x2f4                            ; \"[I] : An error occurred while reading sn info.\"",
+          "|   0x00818142      adr   r0, 0x32c                            ; \"[I] : An error occurred while reading Carsn info.\"",
+          "|`-> 0x00818146      adr   r0, 0x35c                            ; \"[I] : sucess reading Carsn info.\""
+        ],
+        "constat": "Les deux traitements de production utilisent les wrappers de stockage local sn et le formateur de réponse. Les routines examinées ne relient pas cette opération au champ Carsn ni à la branche de mise à jour de l’identité du MCU."
+      }
+    ],
+    "comparaison_restauration_existante": "../analyse-ble/preuves-rea-factory-test.json",
+    "execution_isolee": {
+      "image_sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+      "unicorn_version": "2.1.4",
+      "entree": "0x0081751C",
+      "perimetre": "AppPatch Thumb en RAM simulee, lecture ROM et journaux substitues",
+      "scenarios": [
+        {
+          "cas": "erreur_sans_sortie",
+          "statut_rom": 1,
+          "categorie": 3,
+          "seuil": 255
+        },
+        {
+          "cas": "autre_statut_erreur_sans_sortie",
+          "statut_rom": 255,
+          "categorie": 3,
+          "seuil": 255
+        },
+        {
+          "cas": "lecture_nulle",
+          "statut_rom": 0,
+          "categorie": 3,
+          "seuil": 255
+        },
+        {
+          "cas": "octets_effaces_signales_comme_lus",
+          "statut_rom": 0,
+          "categorie": 3,
+          "seuil": 255
+        },
+        {
+          "cas": "octets_effaces_signales_comme_erreur",
+          "statut_rom": 1,
+          "categorie": 3,
+          "seuil": 255
+        },
+        {
+          "cas": "lecture_partielle_sans_prefixe_reconnu",
+          "statut_rom": 1,
+          "categorie": 3,
+          "seuil": 255
+        },
+        {
+          "cas": "lecture_complete_sans_prefixe_reconnu",
+          "statut_rom": 0,
+          "categorie": 3,
+          "seuil": 255
+        }
+      ]
+    }
+  },
+  "sources_xiaomi": {
+    "activation": "https://www.mi.com/fr/support/faq/details/KA-732084/",
+    "faq_modele": "https://www.mi.com/fr/support/faq/details/KA-721400/",
+    "declaration_europeenne_p30": "https://device.report/m/a34ce2d8f66a9b78517b12f6c985da28d92421e7384dc1e63bd4853dcb015650.pdf#page=30",
+    "etiquette_us": "https://device.report/m/a96a183794f3202f26eded62ed464854b23f6aefd99346f38535b9cae456532f"
+  }
+}
