@@ -139,3 +139,8 @@ MCU moteur	relue	0x5160	analyse-ble/donnees-lecture-5pro.md
 AppPatch	relue	0x0081BA80 0x0081BF86 0x00827242	analyse-ble/donnees-lecture-5pro.md
 AppPatch	comparee	0x00812750 0x0081280A	analyse-ble/preferences-locales.md
 AppPatch	relue	0x0081264E 0x008128C0 0x008136E8 0x008140F4 0x008161CE 0x00816260 0x008162D4 0x00816BA2 0x00817E18 0x00817EA0 0x00817EC0 0x00818E44 0x00818E88 0x00818F10 0x0081A016 0x00826E76 0x00827778	analyse-ble/preferences-locales.md
+MCU moteur	entree	0x2FB8	docs/profil-vitesse-us.md
+MCU moteur	comparee	0x37F8 0x4624	docs/profil-vitesse-us.md
+MCU moteur	relue	0x5E9C 0x8188	docs/profil-vitesse-us.md
+AppPatch	entree	0x00811F12	docs/profil-vitesse-us.md
+AppPatch	relue	0x0081191E 0x00811940 0x00812476 0x00816DC0 0x0081737C 0x0081751C 0x0081752A 0x00818100 0x00818128 0x00819492	docs/profil-vitesse-us.md
