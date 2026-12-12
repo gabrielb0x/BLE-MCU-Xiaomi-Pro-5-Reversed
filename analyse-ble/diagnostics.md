@@ -1,5 +1,7 @@
 # Du statut moteur au défaut affiché et publié
 
+Les gardes du bouton, la perte de commande de conduite et la surveillance locale du frein sont détaillées dans [Arrêt et surveillance des commandes](arret-et-defauts.md).
+
 Dans le BLE `2.7.0_0015`, `fault` désigne le défaut retenu par `0x00814FE8`. Cette routine combine les diagnostics locaux du BLE, l’octet de statut moteur et des indicateurs reçus avec les mesures batterie. Le rappel `0x00817E52` exécute le calcul avant l’actualisation du tableau de bord. [Relevés REA de la chaîne de défaut](preuves-rea-diagnostics.json)
 
 ## Trajet de la valeur
