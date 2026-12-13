@@ -1,0 +1,86 @@
+{
+  "portee": "Configuration des GPIO et de l’UART1 dans l’image BLE de la 5 Pro.",
+  "source": {
+    "fichier": "xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
+    "image": "AppPatch décompressé",
+    "base": "0x0080E000",
+    "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae"
+  },
+  "rea_version": "7.1.0",
+  "rizin_version": "0.9.1",
+  "evidence_id": "ev_19caafc03fec7d41531452e61fdab092e5d1dc4fcca9b7714c48aec91cb67174",
+  "observations": [
+    {
+      "description": "Choix des fonctions UART1_TX (29) et UART1_RX (30) sur les positions 1 et 0.",
+      "instructions": [
+        "0x008210c0  push  {r4, r5, lr}",
+        "0x008210c2  ldr   r1, [0x008212d8]                     ; [0x8212d8:4]=0x20001000",
+        "0x008210c4  sub   sp, 0x24",
+        "0x008210c6  movs  r2, 1",
+        "0x008210c8  asrs  r0, r1, 0x11",
+        "0x008210ca  bl    0x80ee14",
+        "0x008210ce  movs  r1, 0x1d",
+        "0x008210d0  movs  r0, 1",
+        "0x008210d2  bl    0x11374",
+        "0x008210d6  movs  r1, 0x1e",
+        "0x008210d8  movs  r0, 0",
+        "0x008210da  bl    0x11374"
+      ]
+    },
+    {
+      "description": "Paramètres de débit 0x5AD, 165, 7 et pointeur UART1.",
+      "instructions": [
+        "0x00821102  add   r0, sp, 8",
+        "0x00821104  bl    0x80eb56",
+        "0x00821108  movs  r0, 0xa5",
+        "0x0082110a  strh.w r0, [sp, 0xa]",
+        "0x0082110e  movs  r0, 7",
+        "0x00821110  strh.w r0, [sp, 0xc]",
+        "0x00821114  movw  r0, 0x5ad",
+        "0x00821118  strh.w r4, [sp, 0x10]",
+        "0x0082111c  strh.w r0, [sp, 8]",
+        "0x00821120  strh.w r4, [sp, 0x12]",
+        "0x00821124  movs  r0, 8",
+        "0x00821126  ldr   r4, [0x00821170]                     ; [0x821170:4]=0x40011000",
+        "0x00821128  strh.w r0, [sp, 0x16]",
+        "0x0082112c  strh.w r5, [sp, 0xe]",
+        "0x00821130  strh.w r5, [sp, 0x1a]",
+        "0x00821134  add   r1, sp, 8",
+        "0x00821136  mov   r0, r4",
+        "0x00821138  bl    0x80ea64"
+      ]
+    },
+    {
+      "description": "Désinitialisation du même UART1 et changement de fonction des GPIO.",
+      "instructions": [
+        "0x0082105e  push  {r2, r3, r4, r5, r6, lr}",
+        "0x00821060  ldr   r4, [0x00821170]                     ; [0x821170:4]=0x40011000",
+        "0x00821062  movs  r2, 0",
+        "0x00821064  movs  r1, 0x85",
+        "0x00821066  mov   r0, r4",
+        "0x00821068  bl    0x80eba4",
+        "0x0082106c  mov   r0, r4",
+        "0x0082106e  bl    0x80eb26",
+        "0x00821072  ldr   r1, [0x008212d8]                     ; [0x8212d8:4]=0x20001000",
+        "0x00821074  movs  r2, 0",
+        "0x00821076  asrs  r0, r1, 0x11",
+        "0x00821078  bl    0x80ee14",
+        "0x0082107c  movs  r5, 1",
+        "0x0082107e  movs  r4, 0",
+        "0x00821080  mov   r3, r5",
+        "0x00821082  mov   r2, r5",
+        "0x00821084  mov   r1, r4",
+        "0x00821086  mov   r0, r5",
+        "0x00821088  strd  r4, r5, [sp]",
+        "0x0082108c  bl    0x113dc",
+        "0x00821090  movs  r3, 1",
+        "0x00821092  movs  r1, 0",
+        "0x00821094  mov   r2, r3",
+        "0x00821096  mov   r0, r1",
+        "0x00821098  strd  r4, r5, [sp]",
+        "0x0082109c  bl    0x113dc"
+      ]
+    }
+  ],
+  "limites": "Les appels ROM et les tables Realtek éclairent le choix des pads. Le réseau entre pads et connecteur, son éventuel changement de niveau et son amplitude ne figurent pas dans le firmware."
+}
