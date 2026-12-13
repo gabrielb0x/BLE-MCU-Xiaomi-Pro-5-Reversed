@@ -6,7 +6,7 @@
 
 Le dépôt explique comment la trottinette mesure, calcule et transmet ses données. Il rassemble des rapports par composant, du pseudo-C lisible, des relevés REA et des vérificateurs qui comparent les modèles aux instructions ARM Thumb d’origine.
 
-[Catalogue des lectures BLE sur la 5 Pro](analyse-ble/donnees-lecture-5pro.md) · [Sélection du profil de vitesse US](docs/profil-vitesse-us.md) · [Comparaison de la 5, de la 5 Pro, de la 5 Max et de la 5 Plus](docs/COMPARAISON-SERIE-5.md)
+[Inventaire matériel de la 5 Pro](docs/REVERSE-MATERIEL-5-PRO.md) · [Catalogue des lectures BLE sur la 5 Pro](analyse-ble/donnees-lecture-5pro.md) · [Sélection du profil de vitesse US](docs/profil-vitesse-us.md) · [Comparaison de la 5, de la 5 Pro, de la 5 Max et de la 5 Plus](docs/COMPARAISON-SERIE-5.md)
 
 | Composant | Ce que couvre l’analyse |
 | --- | --- |
@@ -45,9 +45,9 @@ Ces binaires restent des entrées locales du banc. La licence MIT couvre les con
 | AppPatch | 972 | 414 (42,6 %) | 311 (32,0 %) | 163 (16,8 %) |
 | RomPatch 1 | 169 | 18 (10,7 %) | 19 (11,2 %) | 15 (8,9 %) |
 | RomPatch 2 | 134 | 34 (25,4 %) | 35 (26,1 %) | 33 (24,6 %) |
-| MCU BMS | 779 | 714 (91,7 %) | 201 (25,8 %) | 134 (17,2 %) |
-| MCU moteur | 153 | 139 (90,8 %) | 100 (65,4 %) | 91 (59,5 %) |
-| **Total** | 2207 | 1319 (59,8 %) | 666 (30,2 %) | 436 (19,8 %) |
+| MCU BMS | 779 | 714 (91,7 %) | 203 (26,1 %) | 134 (17,2 %) |
+| MCU moteur | 153 | 139 (90,8 %) | 102 (66,7 %) | 91 (59,5 %) |
+| **Total** | 2207 | 1319 (59,8 %) | 670 (30,4 %) | 436 (19,8 %) |
 <!-- progression-reverse:fin -->
 
 **Avec C** inclut les exports bruts du décompilateur et les modèles réécrits. **Relues** compte les entrées revues avec une référence. **Comparées en émulation** compte les entrées dont au moins un comportement a été observé sur le Thumb d’origine. La ROM embarquée et une zone opaque du RomPatch limitent le périmètre mesurable. [Détail du suivi](suivi-reverse.tsv) · [Historique des lots](docs/HISTORIQUE.md)

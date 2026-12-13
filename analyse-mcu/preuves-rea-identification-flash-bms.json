@@ -1,0 +1,59 @@
+{
+  "portee": "Identification statique de la compatibilité JEDEC de la flash externe du BMS d’origine de la Xiaomi Electric Scooter 5 Pro.",
+  "source": {
+    "fichier": "xiaomi.scooter.5pro-mcu-0007.bin",
+    "image": "DEPRD5C",
+    "plage_fichier": "[0x00000, 0x19800)",
+    "image_sha256": "f60ef240f120317a2b9c02515ed3393a395e378ca039a7d86c0715a9533a46e3",
+    "base": "0x08002000",
+    "architecture": "ARM Thumb Cortex-M"
+  },
+  "rea_version": "7.1.0",
+  "rizin_version": "0.9.1",
+  "evidence_id": "ev_eee8affa5d3f23dbd140a0d29270e94130a90d93d2618878ad3ee2b1f0092aca",
+  "commande_rizin": "pD 0x20 @ 0x0800a2c4; pxw 0x08 @ 0x0800a2e8; pD 0x10 @ 0x0800a41e",
+  "instructions": [
+    "            0x0800a2c4      bl    0x800a3e4",
+    "            0x0800a2c8      mov   r4, r0",
+    "            0x0800a2ca      ldr   r0, [0x0800a2e8]                     ; [0x800a2e8:4]=0xc84014",
+    "            0x0800a2cc      cmp   r4, r0",
+    "        ,=< 0x0800a2ce      beq   0x800a2e2",
+    "        |   0x0800a2d0      subs  r0, r0, 1",
+    "        |   0x0800a2d2      cmp   r4, r0",
+    "       ,==< 0x0800a2d4      beq   0x800a2e2",
+    "       ||   0x0800a2d6      ldr   r0, [0x0800a2ec]                     ; [0x800a2ec:4]=0xa14014",
+    "       ||   0x0800a2d8      cmp   r4, r0",
+    "      ,===< 0x0800a2da      beq   0x800a2e2",
+    "      |||   0x0800a2dc      movs  r0, 1",
+    "      |||   0x0800a2de      ldr   r1, [0x0800a2e4]                     ; [0x800a2e4:4]=0x20000c8d",
+    "      |||   0x0800a2e0      strb  r0, [r1]",
+    "      ```-> 0x0800a2e2      pop   {r4, pc}",
+    "0x0800a2e8  0x00c84014 0x00a14014                        .@...@..",
+    "            0x0800a41e      lsls  r0, r5, 0x10",
+    "            0x0800a420      orr.w r0, r0, r6, lsl 8",
+    "            0x0800a424      orr.w r4, r0, r7",
+    "            0x0800a428      mov   r0, r4",
+    "            0x0800a42a      pop.w {r4, r5, r6, r7, r8, pc}"
+  ],
+  "correspondances": [
+    {
+      "id_jedec": "C8 40 14",
+      "exemple": "GigaDevice GD25Q80C",
+      "capacite_octets": 1048576,
+      "fiche": "https://www.tme.eu/Document/bbb079340ad3295a2e89ae85d688906e/gd25q80c.pdf#page=15"
+    },
+    {
+      "id_jedec": "C8 40 13",
+      "exemple": "GigaDevice GD25Q40C",
+      "capacite_octets": 524288,
+      "fiche": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7559/gd25q40c.pdf#page=15"
+    },
+    {
+      "id_jedec": "A1 40 14",
+      "exemple": "Fudan FM25Q08A",
+      "capacite_octets": 1048576,
+      "fiche": "https://eng.fmsh.com/nvm/FM25Q08A_ds_eng.pdf#page=17"
+    }
+  ],
+  "limites": "Les comparaisons établissent les valeurs acceptées par le firmware. La puce effectivement montée et sa révision restent à vérifier."
+}
