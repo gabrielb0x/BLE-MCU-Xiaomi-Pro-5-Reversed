@@ -1,0 +1,110 @@
+{
+  "portee": "Configuration et usage des deux sorties sur la banque GPIOD du contrôleur moteur.",
+  "source": {
+    "fichier": "xiaomi.scooter.5pro-mcu-0007.bin",
+    "image": "SZMC-ES-ZM-0283M",
+    "base": "0x00000000",
+    "sha256": "e655f3d61d4995b34294b87ca54d0b2b03ec523018d41e9be80e6bdc8527f4b6"
+  },
+  "rea_version": "7.1.0",
+  "rizin_version": "0.9.1",
+  "evidence_id": "ev_be4f78e425950b772cc761a243500cefece89b57209a003b2debefa3c4f83a5f",
+  "observations": [
+    {
+      "description": "0x26C8 configure PD0 et PD1 en sorties push-pull sur la banque 0x48000C00.",
+      "evidence_id": "ev_be4f78e425950b772cc761a243500cefece89b57209a003b2debefa3c4f83a5f",
+      "instructions": [
+        "0x000026dc  movs  r0, 1",
+        "0x000026de  mov   r1, sp",
+        "0x000026e0  strb  r0, [r1]",
+        "0x000026e2  movs  r0, 0",
+        "0x000026e4  strb  r0, [r1, 1]",
+        "0x000026e6  strb  r0, [r1, 2]",
+        "0x000026e8  strb  r0, [r1, 3]",
+        "0x000026ea  strb  r0, [r1, 4]",
+        "0x000026ec  strb  r0, [r1, 5]",
+        "0x000026ee  ldr   r4, [0x0000271c]                     ; [0x271c:4]=0x48000c00",
+        "0x000026f0  strb  r0, [r1, 6]",
+        "0x000026f2  ldr   r0, [r4, 4]",
+        "0x000026f4  movs  r5, 2",
+        "0x000026f6  bics  r0, r5",
+        "0x000026f8  str   r0, [r4, 4]",
+        "0x000026fa  mov   r2, sp",
+        "0x000026fc  mov   r1, r5",
+        "0x000026fe  mov   r0, r4",
+        "0x00002700  bl    0x8780",
+        "0x00002704  ldr   r0, [r4, 4]",
+        "0x00002706  bics  r0, r5",
+        "0x00002708  str   r0, [r4, 4]",
+        "0x0000270a  mov   r2, sp",
+        "0x0000270c  movs  r1, 1",
+        "0x0000270e  mov   r0, r4",
+        "0x00002710  bl    0x8780"
+      ]
+    },
+    {
+      "description": "Au démarrage puis dans SysTick, le registre GPIO_OD est modifié sur son bit PD0. SysTick consulte un indicateur RAM et une échéance.",
+      "evidence_id": "ev_c6be08c7c2421d7c1e1f0f582cd0ab89de4de002c774da9ba0f2ab3b8aad8567",
+      "instructions": [
+        "0x00004886  ldr   r2, [0x00004918]                     ; [0x4918:4]=0x2000022d",
+        "0x00004888  subs  r3, 0xa",
+        "0x0000488a  ldr   r0, [0x0000491c]                     ; [0x491c:4]=0x48000c00",
+        "0x0000488c  cmp   r1, r3",
+        "0x0000488e  blo   0x489a",
+        "0x00004890  strb  r4, [r2]",
+        "0x00004892  b     0x48a8",
+        "0x0000489a  ldrb  r1, [r2]",
+        "0x0000489c  cmp   r1, 0",
+        "0x0000489e  beq   0x48a8",
+        "0x000048a0  ldr   r1, [r0, 4]",
+        "0x000048a2  orrs  r1, r5",
+        "0x000048a4  str   r1, [r0, 4]",
+        "0x000048a6  pop   {r4, r5, r6, pc}",
+        "0x000048a8  ldr   r1, [r0, 4]",
+        "0x000048aa  lsrs  r1, r1, 1",
+        "0x000048ac  lsls  r1, r1, 1",
+        "0x000048ae  b     0x48a4",
+        "0x00009c2e  ldr   r0, [0x00009ca4]                     ; [0x9ca4:4]=0x48000c00",
+        "0x00009c30  ldr   r2, [r0, 4]",
+        "0x00009c32  movs  r1, 1",
+        "0x00009c34  orrs  r2, r1",
+        "0x00009c36  str   r2, [r0, 4]"
+      ]
+    },
+    {
+      "description": "Le traitement de PD1 sélectionne le bit 1. Une autre routine efface ce bit dans le registre de sortie.",
+      "evidence_id": "ev_be4f78e425950b772cc761a243500cefece89b57209a003b2debefa3c4f83a5f",
+      "instructions": [
+        "0x000027d8  ldr   r0, [0x00002820]                     ; [0x2820:4]=0x48000c00",
+        "0x000027da  ldr   r1, [r0, 4]",
+        "0x000027dc  movs  r3, 2",
+        "0x000027de  bics  r1, r3",
+        "0x000027e0  str   r1, [r0, 4]",
+        "0x00003b86  ldr   r1, [0x00003da8]                     ; [0x3da8:4]=0x48000c00",
+        "0x00003b88  movs  r3, 2",
+        "0x00003b8a  movs  r7, 0"
+      ]
+    },
+    {
+      "description": "Le gestionnaire d’acquisition appelle 0x3B50, où des branches posent ou effacent le bit de sortie PD1.",
+      "evidence_id": "ev_0ef4397af33575fa289e735d98177c37497b783658ba948248e4b27a5cd4da8c",
+      "instructions": [
+        "0x00000c94  bl    0x3b50",
+        "0x00000c98  bl    0x5d80",
+        "0x00003d46  ldr   r4, [r1, 4]",
+        "0x00003d48  orrs  r4, r3",
+        "0x00003d4a  str   r4, [r1, 4]",
+        "0x00003d66  ldr   r4, [r1, 4]",
+        "0x00003d68  bics  r4, r3",
+        "0x00003d6a  str   r4, [r1, 4]"
+      ]
+    }
+  ],
+  "limites": "Les extraits situent deux sorties programmées. Leur raccordement sur le PCB et au faisceau reste à confirmer.",
+  "rapprochement": {
+    "observation": "Le contrôleur met en cache des états UART utilisés pour PD0 et PD1. Le code BLE associe leur origine à l’état de marche et à la demande de feu arrière.",
+    "releve_reception_moteur": "ev_2bc268fab2e7553b4e89a0fbaf17235afa53449a75cea24de90c84a4d7ffebd3",
+    "releve_emission_afficheur": "ev_33e71b5f887bc112c6dfc391f6a8e0e2d63f229d413649e51334d81c9eb2bfd0",
+    "reference_arret": "analyse-ble/arret-et-defauts.md"
+  }
+}

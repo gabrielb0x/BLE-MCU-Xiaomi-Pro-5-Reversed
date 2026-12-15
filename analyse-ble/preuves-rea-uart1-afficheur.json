@@ -168,6 +168,74 @@
         "0x0082101c  pop.w {r4, lr}",
         "0x00821020  b     0x820ed4"
       ]
+    },
+    {
+      "description": "Le démarrage appelle le multiplexage et la direction GPIO. L’initialisation place ensuite le bit de sortie associé à P4_3.",
+      "evidence_id": "ev_59499311b312cefbf96ea28ec3374ec63e78cc1fe3120c99e525f8cd6f4a125b",
+      "instructions": [
+        "0x0080fdbc  bl    0x8153f8",
+        "0x0080fdc0  bl    0x815b28",
+        "0x0080fe78  push  {r4, lr}",
+        "0x0080fe7a  bl    0x80fe62",
+        "0x0080fe7e  bl    0x80fda4",
+        "0x0080fe82  bl    0x81543a",
+        "0x0080fe86  bl    0x8172c2",
+        "0x0080fe8a  bl    0x815c14",
+        "0x00815b76  movs  r1, 0x5a                             ; 'Z'",
+        "0x00815b78  movs  r0, 0x23                             ; '#'",
+        "0x00815b7a  bl    0x11374",
+        "0x00815c6e  movs  r0, 0x23                             ; '#'",
+        "0x00815c70  bl    0x80ed9e",
+        "0x00815c74  orrs  r5, r0",
+        "0x00815c76  movs  r0, 1",
+        "0x00815c78  strb.w r0, [sp, 4]",
+        "0x00815c7c  str   r5, [sp]",
+        "0x00815c7e  strb.w r4, [sp, 5]",
+        "0x00815c82  mov   r0, sp",
+        "0x00815c84  bl    0x80ec9c",
+        "0x00815cba  movs  r0, 0x23                             ; '#'",
+        "0x00815cbc  bl    0x80ed9e",
+        "0x00815cc0  bl    0x816ae6"
+      ]
+    },
+    {
+      "description": "L’arrêt différé appelle une routine qui efface le bit de sortie de P4_3 sous condition.",
+      "evidence_id": "ev_59499311b312cefbf96ea28ec3374ec63e78cc1fe3120c99e525f8cd6f4a125b",
+      "instructions": [
+        "0x00815d46  ldr   r0, [0x00815f10]                     ; [0x815f10:4]=0x20826c",
+        "0x00815d48  ldrb.w r0, [r0, 0x48]",
+        "0x00815d4c  cbnz  r0, 0x815d5e",
+        "0x00815d4e  adr   r0, 0x1c4                            ; \"[I] : 11111 power\"",
+        "0x00815d50  bl    0x81e0b4",
+        "0x00815d54  movs  r0, 0x23                             ; '#'",
+        "0x00815d56  bl    0x80ed9e",
+        "0x00815d5a  bl    0x816af0",
+        "0x00816634  movs  r5, 0",
+        "0x00816636  strb  r5, [r4, 0x12]",
+        "0x00816638  bl    0x815d3e",
+        "0x00817eb6  bl    0x812a16",
+        "0x00817eba  bl    0x8165fc",
+        "0x00817ebe  pop   {r4, pc}"
+      ]
+    },
+    {
+      "description": "Les appels sélectionnés règlent la direction via DATADIR ou modifient DATAOUT du bloc GPIO.",
+      "evidence_id": "ev_78b4b340faf29fc50a6ce2eee2fc6291f78767d280b66dcfcb3d7e674efe1635",
+      "instructions": [
+        "0x0080ed0a  orrs  r3, r2",
+        "0x0080ed0c  str   r3, [r1, 4]",
+        "0x0080ed0e  ldrb  r2, [r0, 9]",
+        "0x00816ae6  ldr   r1, [0x00816b0c]                     ; [0x816b0c:4]=0x40001000",
+        "0x00816ae8  ldr   r2, [r1]",
+        "0x00816aea  orrs  r2, r0",
+        "0x00816aec  str   r2, [r1]",
+        "0x00816aee  bx    lr",
+        "0x00816af0  ldr   r1, [0x00816b0c]                     ; [0x816b0c:4]=0x40001000",
+        "0x00816af2  ldr   r2, [r1]",
+        "0x00816af4  bics  r2, r0",
+        "0x00816af6  str   r2, [r1]",
+        "0x00816af8  bx    lr"
+      ]
     }
   ],
   "limites": "Les appels ROM et les tables Realtek éclairent le choix des pads. Le réseau entre pads et connecteur, son éventuel changement de niveau et son amplitude ne figurent pas dans le firmware."
