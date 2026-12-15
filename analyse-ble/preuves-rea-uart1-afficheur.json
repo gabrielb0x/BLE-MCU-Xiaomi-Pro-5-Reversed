@@ -1,5 +1,5 @@
 {
-  "portee": "Configuration des GPIO et de l’UART1 dans l’image BLE de la 5 Pro.",
+  "portee": "Configuration GPIO de l’UART1, cadrage série et GPIO de coordination de la 5 Pro.",
   "source": {
     "fichier": "xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
     "image": "AppPatch décompressé",
@@ -79,6 +79,94 @@
         "0x00821096  mov   r0, r1",
         "0x00821098  strd  r4, r5, [sp]",
         "0x0082109c  bl    0x113dc"
+      ]
+    },
+    {
+      "description": "Appel depuis l’initialisation courante vers 0x0082114A.",
+      "evidence_id": "ev_635fa6f9c292e68879a6de6d783f91740c7d29298674e8f908035f6f929929b4",
+      "instructions": [
+        "0x00810d50  bl    0x82114a",
+        "0x00810d54  bl    0x823e80",
+        "0x00810d58  ldr   r0, [0x00810ea0]                     ; [0x810ea0:4]=0x2081d0"
+      ]
+    },
+    {
+      "description": "Valeurs de cadrage 8N1 et contrôle automatique de flux désactivé dans les registres de ligne et de modem.",
+      "evidence_id": "ev_e1398092da1485a3be561c734085fca2d24dc6b019fdd6cf581cace7d089c03d",
+      "instructions": [
+        "0x0080eaba  ldrh  r2, [r1, 8]",
+        "0x0080eabc  ldrh  r3, [r1, 0xa]",
+        "0x0080eabe  orrs  r2, r3",
+        "0x0080eac0  ldrh  r3, [r1, 6]",
+        "0x0080eac2  orrs  r2, r3",
+        "0x0080eac4  str   r2, [r0, 0xc]",
+        "0x0080ead4  ldr   r2, [r0, 0x10]",
+        "0x0080ead6  bic   r2, r2, 0x22",
+        "0x0080eada  str   r2, [r0, 0x10]",
+        "0x0080eadc  ldr   r2, [r0, 0x10]",
+        "0x0080eade  ldrh  r3, [r1, 0xc]",
+        "0x0080eae0  orrs  r2, r3",
+        "0x0080eae2  str   r2, [r0, 0x10]",
+        "0x0080eb64  movs  r1, 0",
+        "0x0080eb66  strh  r1, [r0, 8]",
+        "0x0080eb68  strh  r1, [r0, 0xa]",
+        "0x0080eb6a  movs  r2, 1",
+        "0x0080eb6c  strh  r2, [r0, 6]",
+        "0x0080eb6e  strh  r1, [r0, 0x10]",
+        "0x0080eb70  strh  r1, [r0, 0xc]"
+      ]
+    },
+    {
+      "description": "Configuration de P4_3 en GPIO et lecture de son état dans le traitement du réveil.",
+      "evidence_id": "ev_e1398092da1485a3be561c734085fca2d24dc6b019fdd6cf581cace7d089c03d",
+      "instructions": [
+        "0x00820e90  mov   r3, r4",
+        "0x00820e92  mov   r2, r4",
+        "0x00820e94  mov   r1, r4",
+        "0x00820e96  movs  r0, 0x23                             ; '#'",
+        "0x00820e98  bl    0x113dc",
+        "0x00820e9c  movs  r1, 0x5a                             ; 'Z'",
+        "0x00820e9e  movs  r0, 0x23                             ; '#'",
+        "0x00820ea0  bl    0x11374",
+        "0x00820ea4  add   r0, sp, 8",
+        "0x00820ea6  bl    0x80ed5a",
+        "0x00820eaa  movs  r0, 0x23                             ; '#'",
+        "0x00820eac  bl    0x80ed9e",
+        "0x00820ee2  movs  r0, 0x23                             ; '#'",
+        "0x00820ee4  bl    0x80ed9e",
+        "0x00820ee8  ldr   r1, [0x008211c0]                     ; [0x8211c0:4]=0x40001000",
+        "0x00820eea  ldr   r1, [r1, 0x50]",
+        "0x00820eec  ldr   r4, [0x008211c4]                     ; [0x8211c4:4]=0x208fe4",
+        "0x00820eee  tst   r1, r0",
+        "0x00820ef0  beq   0x820f1a",
+        "0x00820ef2  adr   r0, 0x2d4                            ; \"[I] : slave trans complete\\n\"",
+        "0x00820ef4  bl    0x81e0b4",
+        "0x00820f1a  adr   r0, 0x2c8                            ; \"[I] : wakeup by slave\\n\"",
+        "0x00820f1c  bl    0x81e0b4",
+        "0x00820f20  movs  r0, 0x23                             ; '#'",
+        "0x00820f22  bl    0x11530"
+      ]
+    },
+    {
+      "description": "Vérification de l’état de réveil par le gestionnaire qui mène à 0x00820ED4.",
+      "evidence_id": "ev_a0e7ba8bef75ec2c1e15c8d80824d528b4d3216be0031e283eb71579fe6ab472",
+      "instructions": [
+        "0x00820ff6  push  {r4, lr}",
+        "0x00820ff8  movs  r0, 0x23                             ; '#'",
+        "0x00820ffa  bl    0x11576",
+        "0x00820ffe  cbz   r0, 0x821012",
+        "0x00821000  ldr   r0, [0x008211c4]                     ; [0x8211c4:4]=0x208fe4",
+        "0x00821002  ldrb  r1, [r0]",
+        "0x00821004  cbz   r1, 0x82101c",
+        "0x00821006  ldrb  r1, [r0]",
+        "0x00821008  pop.w {r4, lr}",
+        "0x0082100c  adr   r0, 0x258                            ; \"[E] : invalid role %d\\n\"",
+        "0x0082100e  b.w   0x81e0b4",
+        "0x00821012  pop.w {r4, lr}",
+        "0x00821016  adr   r0, 0x268                            ; \"[W] : not for us\\n\"",
+        "0x00821018  b.w   0x81e0b4",
+        "0x0082101c  pop.w {r4, lr}",
+        "0x00821020  b     0x820ed4"
       ]
     }
   ],
