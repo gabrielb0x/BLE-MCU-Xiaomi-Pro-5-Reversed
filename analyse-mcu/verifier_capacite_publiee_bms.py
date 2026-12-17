@@ -6,7 +6,7 @@ from hashlib import sha256
 from itertools import product
 from pathlib import Path
 from random import Random
-from struct import pack, pack_into, unpack
+from struct import pack, pack_into, unpack, unpack_from
 import sys
 
 from unicorn import UC_HOOK_CODE
@@ -110,6 +110,68 @@ def verifier_projection(thumb, modele):
     return len(cas)
 
 
+def verifier_indice(thumb, modele, image):
+    fn = modele.bms_indice_capacite
+    fn.argtypes = [c.c_uint16, c.c_uint16, c.c_uint8, c.POINTER(c.c_uint16), c.POINTER(c.c_uint16)]
+    fn.restype = c.c_uint8
+    axe = unpack_from("<10I", image, 0x08019F84 - BASE)
+    ordonnees = unpack_from("<10H", image, 0x0801A4D8 - BASE)
+    assert axe == (0, 50, 200, 700, 1400, 2000, 2500, 4000, 5000, 6000)
+    assert ordonnees == (0, 10, 50, 100, 200, 300, 400, 500, 600, 700)
+    appels = (
+        (0x0800ADA8, 0x0800ADE4), (0x0800AE9C, 0x0800AEB0),
+        (0x08012E68, 0x08012E74), (0x08012EB8, 0x08012ED0),
+        (0x08012F54, 0x08012F60), (0x08013004, 0x08013010),
+        (0x08013034, 0x08013058), (0x080130A4, 0x080130CC),
+        (0x080181EA, 0x08018222), (0x08018266, 0x08018288),
+        (0x0801838A, 0x080183B4), (0x080184EC, 0x080184F4),
+        (0x08018B22, 0x08018BD4), (0x08019150, 0x08019170),
+        (0x080192B8, 0x08019306),
+    )
+
+    def perte_en_q16(delta):
+        for i, borne in enumerate(axe[1:]):
+            if delta < borne:
+                fraction = ((delta - axe[i]) << 16) // (borne - axe[i])
+                return ordonnees[i] + ((fraction * (ordonnees[i + 1] - ordonnees[i])) >> 16)
+        return ordonnees[-1]
+
+    coefficients = (0, 1, 299, 300, 301, 399, 400, 619, 620, 699, 700, 701, 919,
+                    920, 921, 999, 1000, 1001, 1299, 1300, 1301, 65534, 65535)
+    poids_limites = (0, 1, 5, 9, 10, 11, 255)
+    cycles_limites = sorted({n + d for n in axe for d in (-1, 0, 1) if n + d >= 0}
+                           | {65535, MASQUE32})
+    cas = [(k, w, cycles, 0, False) for k, w, cycles in product(coefficients, poids_limites, cycles_limites)]
+    hasard = Random(0x080090D8)
+    cas += [(hasard.getrandbits(16), hasard.getrandbits(8), hasard.getrandbits(32),
+             hasard.choice((0, hasard.getrandbits(32))), bool(hasard.getrandbits(1))) for _ in range(4096)]
+
+    for k, poids, cycles, baseline, baisse in cas:
+        perte = perte_en_q16(max(0, cycles - baseline))
+        penalise = (k - perte) & 0xFFFF
+        baisse = baisse and penalise < 0xFFFF
+        poids_final = max(0, poids - baisse)
+        thumb.cpu.mem_write(RAM + 0x1311, bytes((1, 4, 20, 1, 1, 1, 1)))
+        thumb.cpu.mem_write(RAM + 0x1354, pack("<HB", k, poids))
+        thumb.cpu.mem_write(RAM + 0x12B5, bytes((poids, 0, 0)))
+        thumb.cpu.mem_write(RAM + 0x128B, pack("<I", baseline))
+        thumb.cpu.mem_write(RAM + 0x1304, pack("<H", penalise + baisse))
+        thumb.cpu.mem_write(RAM + 0x13B3, pack("<I", cycles))
+        for adresse, n in ((CHARGE + 1, 1), (RAM + 0x13C1, 4)):
+            thumb.cpu.mem_write(adresse, b"\xFF" * n)
+        thumb.executer(0x080090D8, 0x08009488, appels=appels)
+
+        brute = c.c_uint16()
+        corrigee = c.c_uint16()
+        publie = fn(k, perte, poids_final, c.byref(brute), c.byref(corrigee))
+        assert thumb.cpu.mem_read(CHARGE + 1, 1) == bytes((publie,))
+        assert thumb.cpu.mem_read(RAM + 0x13C1, 4) == pack("<HH", brute.value, corrigee.value)
+        assert thumb.cpu.mem_read(RAM + 0x1304, 2) == pack("<H", penalise)
+        assert lire_mot(thumb, RAM + 0x128B) == min(baseline, cycles)
+        assert thumb.cpu.mem_read(RAM + 0x12B5, 1) == bytes((poids_final,))
+    return len(cas)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("bibliotheque", type=Path, help="Bibliothèque du pseudo-C BMS")
@@ -120,10 +182,12 @@ def main():
     descripteurs = verifier_descripteurs(thumb)
     reference = verifier_reference(thumb, modele)
     projection = verifier_projection(thumb, modele)
+    indice = verifier_indice(thumb, modele, image)
     print(f"{descripteurs} descripteurs confirmés")
     print(f"{reference} références et estimations comparées")
     print(f"{projection} projections comparées")
-    print(f"{reference + projection} comparaisons exactes")
+    print(f"{indice} indices et états de cycles comparés")
+    print(f"{reference + projection + indice} comparaisons exactes")
 
 
 if __name__ == "__main__":

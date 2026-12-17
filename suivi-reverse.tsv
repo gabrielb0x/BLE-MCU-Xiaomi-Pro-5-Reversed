@@ -163,3 +163,11 @@ MCU moteur	relue	0x2830 0x9CC4	analyse-mcu/pilote-acquisition-moteur.md
 MCU moteur	relue	0x0A9C 0x292C	analyse-mcu/telemetrie-moteur.md
 AppPatch	relue	0x0080EC9C 0x0080FDA4 0x0080FE78 0x0081154E 0x00811940 0x00815B28 0x00815C14 0x00815D3E 0x00816180 0x008165FC 0x00816AE6 0x00816AF0 0x00817EA0	docs/REVERSE-MATERIEL-5-PRO.md
 MCU moteur	relue	0x0A9C 0x26C8 0x27C0 0x3B50 0x4758 0x5E9C 0x8780 0x9C00	docs/REVERSE-MATERIEL-5-PRO.md
+RomPatch 1	comparee	0x00000438 0x00001D34 0x00001D9A	analyse-ble/rompatch-selecteur-de-niveau.md
+RomPatch 1	relue	0x00002A14	analyse-ble/rompatch-selecteur-de-niveau.md
+RomPatch 2	comparee	0x0021BCAE 0x0021BD1A 0x0021BD44	analyse-ble/rompatch-registres-masques.md
+MCU BMS	comparee	0x080090D8 0x0800AE9C 0x080130A4 0x080130B0 0x0801537C	analyse-mcu/sante-batterie-bms.md
+MCU BMS	relue	0x08012F54 0x080145C8 0x080148E4 0x080184EC 0x0801851C	analyse-mcu/sante-batterie-bms.md
+MCU moteur	comparee	0x5160	analyse-mcu/sante-batterie-bms.md
+MCU moteur	relue	0x5E9C	analyse-mcu/sante-batterie-bms.md
+AppPatch	comparee	0x0081213C 0x0081BAC4 0x0081C256 0x008268AC 0x00827242 0x0082FEA8	analyse-mcu/sante-batterie-bms.md

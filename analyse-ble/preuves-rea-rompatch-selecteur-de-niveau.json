@@ -1,0 +1,95 @@
+{
+  "releves": [
+    {
+      "evidence_id": "ev_7f068e91e3cb85e79221352ac004c832949698c360cd4ebd1f697df843986098",
+      "evidence_format": 2,
+      "subject": {
+        "identity": {
+          "kind": "file",
+          "sha256": "061d34cac06fb31d93ff8f47650cd09d61fa46e7a883b35c23f35cabff1e6df7",
+          "selection": null,
+          "format": "unknown",
+          "architecture": null
+        },
+        "name": "xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
+        "local_path": "xiaomi.scooter.5pro-ble-2.7.0_0015.bin"
+      },
+      "provider": {
+        "id": "rizin",
+        "name": "Rizin",
+        "version": "0.9.1"
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.reverse-engineering.command-observation",
+      "operation": "execute_rizin_command",
+      "parameters": {
+        "path": "xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
+        "command": "pD 146 @ 0x438; pxw 4 @ 0x4d4; pD 28 @ 0x1d34; pD 64 @ 0x1d9a; pxw 64 @ 0x1ddc; pD 10 @ 0x2a14; pD 10 @ 0x2d20",
+        "asm_arch": "arm",
+        "asm_bits": 16,
+        "asm_cpu": "cortexm",
+        "base_address": "0x0",
+        "command_timeout_ms": 12000,
+        "max_output_bytes": 14000,
+        "provider_executable": "rizin.exe",
+        "provider_executable_path": "rizin.exe",
+        "provider_executable_sha256": "4e23543e17d41242152cd38f8bbeafd161ce50af970848794de407f86cc5cca7",
+        "provider_version_banner": "rizin 0.9.1 @ windows-x86-64",
+        "provider_version_banner_truncated": false,
+        "provider_identity": "banner",
+        "command_arguments": [
+          "-N",
+          "-q",
+          "-e",
+          "scr.color=0",
+          "-a",
+          "arm",
+          "-b",
+          "16",
+          "-e",
+          "asm.cpu=cortexm",
+          "-n",
+          "-m",
+          "0x0",
+          "-c",
+          "pD 146 @ 0x438; pxw 4 @ 0x4d4; pD 28 @ 0x1d34; pD 64 @ 0x1d9a; pxw 64 @ 0x1ddc; pD 10 @ 0x2a14; pD 10 @ 0x2d20",
+          "xiaomi.scooter.5pro-ble-2.7.0_0015.bin"
+        ]
+      },
+      "raw_result": null,
+      "normalized_result": {
+        "stdout": "            0x00000438      push  {r3, r4, r5, r6, r7, lr}\r\n            0x0000043a      movs  r0, 0\r\n            0x0000043c      mov   r5, r0\r\n            0x0000043e      str   r0, [sp]\r\n            0x00000440      mov   r0, sp\r\n            0x00000442      bl    0x2a14\r\n            0x00000446      ldr   r0, [sp]\r\n            0x00000448      ldr.w ip, [0x000004d4]                     ; [0x4d4:4]=0x200164\r\n            0x0000044c      ldrb  r4, [r0, 8]\r\n            0x0000044e      ldr   r2, [r0, 4]\r\n            0x00000450      ldr.w r1, [ip, 0x288]\r\n        ,=< 0x00000454      cbz   r1, 0x45c\r\n        |   0x00000456      ldr.w r3, [ip, 0x28c]\r\n       ,==< 0x0000045a      cbnz  r3, 0x460\r\n       |`-> 0x0000045c      ldrd  r1, r3, [ip, 0x280]\r\n       `--> 0x00000460      add   r1, r3\r\n            0x00000462      sub.w r1, r1, 0x800000\r\n            0x00000466      cmp   r4, 0xff\r\n        ,=< 0x00000468      beq   0x4c8\r\n        |   0x0000046a      ldrb  r0, [r0]\r\n        |   0x0000046c      cmp   r0, 0xff\r\n       ,==< 0x0000046e      beq   0x47c\r\n       ||   0x00000470      cmp   r0, 0x7f\r\n      ,===< 0x00000472      beq   0x482\r\n      |||   0x00000474      cmp   r1, r2\r\n     ,====< 0x00000476      bne   0x492\r\n   ..-----> 0x00000478      mov   r5, r4\r\n  ,=======< 0x0000047a      b     0x4bc\r\n  |::||`--> 0x0000047c      cmp   r1, r2\r\n  |`======< 0x0000047e      beq   0x478\r\n  | :||,==< 0x00000480      b     0x4bc\r\n  | :|`---> 0x00000482      cmp   r1, r2\r\n  | `=====< 0x00000484      beq   0x478\r\n  |  | ||   0x00000486      cmp.w r1, r2, lsr 1\r\n  |  |,===< 0x0000048a      blo   0x4bc\r\n  |  ||||   0x0000048c      subs  r4, r4, 1\r\n  |  ||||   0x0000048e      uxtb  r5, r4\r\n  | ,=====< 0x00000490      b     0x4bc\r\n  | |`----> 0x00000492      movs  r0, 1\r\n  | | |||   0x00000494      subs  r6, r4, 1\r\n  | | |||   0x00000496      lsl.w r3, r0, r6\r\n  | |,====< 0x0000049a      b     0x4b8\r\n  |.------> 0x0000049c      udiv  r7, r2, r3\r\n  |:|||||   0x000004a0      subs  r6, r0, 1\r\n  |:|||||   0x000004a2      lsls  r7, r6\r\n  |:|||||   0x000004a4      udiv  r6, r2, r3\r\n  |:|||||   0x000004a8      lsls  r6, r0\r\n  |:|||||   0x000004aa      cmp   r1, r7\r\n  ========< 0x000004ac      blo   0x4b6\r\n  |:|||||   0x000004ae      cmp   r1, r6\r\n  ========< 0x000004b0      bhs   0x4b6\r\n  |:|||||   0x000004b2      uxtb  r5, r0\r\n  ========< 0x000004b4      b     0x4bc\r\n  --------> 0x000004b6      adds  r0, r0, 1\r\n  |:|`----> 0x000004b8      cmp   r0, r4\r\n  |`======< 0x000004ba      blt   0x49c\r\n  `-`-``--> 0x000004bc      ldrb.w r0, [ip, 0x1e9]\r\n        |   0x000004c0      bfi   r0, r5, 4, 4\r\n        |   0x000004c4      strb.w r0, [ip, 0x1e9]\r\n        `-> 0x000004c8      pop   {r3, r4, r5, r6, r7, pc}\r\n0x000004d4  0x00200164                                   d. .\r\n            0x00001d34      push  {r4, lr}\r\n            0x00001d36      bl    0x2d20\r\n            0x00001d3a      cmp   r0, 4\r\n        ,=< 0x00001d3c      blo   0x1d4c\r\n        |   0x00001d3e      ldr   r0, [0x00001ddc]                     ; [0x1ddc:4]=0x200164\r\n        |   0x00001d40      ldrb.w r0, [r0, 0x1e9]\r\n        |   0x00001d44      lsls  r0, r0, 0x1c\r\n       ,==< 0x00001d46      bpl   0x1d4c\r\n       ||   0x00001d48      bl    0x438\r\n       ``-> 0x00001d4c      movs  r0, 0\r\n            0x00001d4e      pop   {r4, pc}\r\n            0x00001d9a      ldr   r1, [0x00001df0]                     ; [0x1df0:4]=0x20131c\r\n            0x00001d9c      ldr   r0, [0x00001dec]                     ; [0x1dec:4]=0x203bfd\r\n            0x00001d9e      str   r0, [r1]\r\n            0x00001da0      ldr   r1, [0x00001df8]                     ; [0x1df8:4]=0x201330\r\n            0x00001da2      ldr   r0, [0x00001df4]                     ; [0x1df4:4]=0x2186f3\r\n            0x00001da4      str   r0, [r1]\r\n            0x00001da6      adr.w r0, -0x73                            ; 0x100001d35\r\n            0x00001daa      ldr   r1, [0x00001dfc]                     ; [0x1dfc:4]=0x201340\r\n            0x00001dac      str   r0, [r1]\r\n            0x00001dae      ldr   r1, [0x00001e04]                     ; [0x1e04:4]=0x201360\r\n            0x00001db0      ldr   r0, [0x00001e00]                     ; [0x1e00:4]=0x21b41d\r\n            0x00001db2      str   r0, [r1]\r\n            0x00001db4      ldr   r1, [0x00001e0c]                     ; [0x1e0c:4]=0x201320\r\n            0x00001db6      ldr   r0, [0x00001e08]                     ; [0x1e08:4]=0x21b485\r\n            0x00001db8      str   r0, [r1]\r\n            0x00001dba      ldr   r1, [0x00001e14]                     ; [0x1e14:4]=0x201324\r\n            0x00001dbc      ldr   r0, [0x00001e10]                     ; [0x1e10:4]=0x21b509\r\n            0x00001dbe      str   r0, [r1]\r\n            0x00001dc0      adr.w r0, -0x59                            ; 0x100001d6b\r\n            0x00001dc4      ldr   r1, [0x00001e18]                     ; [0x1e18:4]=0x201334\r\n            0x00001dc6      str   r0, [r1]\r\n            0x00001dc8      adr.w r0, -0x49                            ; 0x100001d83\r\n            0x00001dcc      ldr   r1, [0x00001e1c]                     ; [0x1e1c:4]=0x201338\r\n            0x00001dce      str   r0, [r1]\r\n            0x00001dd0      adr.w r0, -0x83                            ; 0x100001d51\r\n            0x00001dd4      ldr   r1, [0x00001de0]                     ; [0x1de0:4]=0x2011f4\r\n            0x00001dd6      str   r0, [r1]\r\n            0x00001dd8      bx    lr\r\n0x00001ddc  0x00200164 0x002011f4 0x00200cb0 0x00206900  d. ... ... ..i .\r\n0x00001dec  0x00203bfd 0x0020131c 0x002186f3 0x00201330  .; ... ...!.0. .\r\n0x00001dfc  0x00201340 0x0021b41d 0x00201360 0x0021b485  @. ...!.`. ...!.\r\n0x00001e0c  0x00201320 0x0021b509 0x00201324 0x00201334   . ...!.$. .4. .\r\n            0x00002a14      movw  ip, 0xa9a9\r\n            0x00002a18      movt  ip, 0\r\n            0x00002a1c      bx    ip\r\n            0x00002d20      movw  ip, 0xbf3b\r\n            0x00002d24      movt  ip, 0\r\n            0x00002d28      bx    ip\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "signal": null,
+        "output_budget_bytes": 14000,
+        "output_budget_source": "request",
+        "output_truncated": false,
+        "completion_status": "complete",
+        "artifact_sha256_after": "061d34cac06fb31d93ff8f47650cd09d61fa46e7a883b35c23f35cabff1e6df7",
+        "artifact_changed": false
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The executable version comes from its -v banner; supported formats remain unknown.",
+        "The executable's SHA-256, and any -v banner, were read before the command launched, so they do not prove the bytes or the version that ran.",
+        "Rizin commands and retained plugins may read files or access network resources outside the selected artifact; those external inputs are not bound to Evidence.",
+        "completion_status covers process completion and Rizin shell refusals only. A statement that ran can still fail while Rizin returns exit_code 0, so inspect stderr before treating an empty response as absence.",
+        "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+        "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+        "A non-zero process exit is preserved as an observed command result.",
+        "When both are available, pre-run and post-run digests detect artifact changes across the provider call but cannot prove the exact bytes consumed during the call."
+      ],
+      "relationship_coverage": null,
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "xiaomi.scooter.5pro-ble-2.7.0_0015.bin"
+        }
+      ],
+      "evidence_links": []
+    }
+  ]
+}

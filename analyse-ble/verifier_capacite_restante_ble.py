@@ -1,4 +1,4 @@
-"""Suivre la capacité en RAM, du décodage BLE à l'objet batSoc."""
+"""Suivre la capacité et la santé batterie jusqu'aux objets BLE."""
 
 import argparse
 import ctypes as c
@@ -31,7 +31,7 @@ def verifier(thumb, dll, bms, moteur):
     decoder.argtypes = (c.c_uint8, c.c_uint8)
     decoder.restype = c.c_uint16
     rng = Random(0x00812152)
-    bornes = (0x00812176, 0x00827636, 0x00826AD4)
+    bornes = (0x00812176, 0x00827636, 0x00826AD4, 0x008274D0, 0x00826A1E)
 
     def arreter(cpu, pc, taille, donnees):
         cpu.emu_stop()
@@ -87,7 +87,7 @@ def verifier(thumb, dll, bms, moteur):
 
 def verifier_relais(bms, moteur, thumb, bloc_ble, bornes_ble, rng):
     plages = ((bms, 0x080156DA, 0x08015726), (moteur, 0x5688, 0x56D6),
-              (moteur, 0x75AE, 0x75F0))
+              (moteur, 0x75AE, 0x75F0), (bms, 0x08015744, 0x0801574A))
     crochets = []
 
     def arreter(cpu, pc, taille, donnees):
@@ -105,7 +105,7 @@ def verifier_relais(bms, moteur, thumb, bloc_ble, bornes_ble, rng):
     cas = [0, 1, 49, 50, 51, 53, 5450, 5451, 9950, 9951, 9999, 10000]
     cas.extend(rng.randrange(10001) for _ in range(1024))
     try:
-        for estimation in cas:
+        for passage, estimation in enumerate(cas):
             diagnostics = rng.randrange(65536)
             reference = rng.choice((0, 99, 100, 9772, 10000, rng.randrange(10001)))
             bms.cpu.mem_write(0x20000FD5, pack("<HII", diagnostics, 0, reference))
@@ -114,8 +114,12 @@ def verifier_relais(bms, moteur, thumb, bloc_ble, bornes_ble, rng):
             assert bms.cpu.mem_read(0x20000FDF, 4) == pack("<I", restant)
             bms.cpu.mem_write(0x20001077, rng.randbytes(13))
             bloc(*plages[0], UC_ARM_REG_R1, 0)
+            indice = bytes((passage % 256,))
+            bms.cpu.mem_write(0x20000FD4, indice)
+            bloc(*plages[3], UC_ARM_REG_R1, 0x20001077)
             donnees = bytes(bms.cpu.mem_read(0x20001077, 13))
             assert donnees[:6] == pack(">HHH", diagnostics, (restant // 10) & 0xFFFF, reference // 10)
+            assert donnees[12:] == indice
 
             source_moteur = 0x20004000
             sortie_moteur = 0x20005000
@@ -132,6 +136,16 @@ def verifier_relais(bms, moteur, thumb, bloc_ble, bornes_ble, rng):
             thumb.run(0x0081C256, DEMANDE)
             valeur = (10 * (restant // 10)) & 0xFFFF
             assert thumb.cpu.mem_read(OBJET, 9) == pack("<H", valeur) + bytes(6) + b"\x82"
+
+            instantane = bytes(thumb.cpu.mem_read(INSTANTANE, 0x50))
+            cache = bytes(thumb.cpu.mem_read(CACHE, 0x50))
+            bloc_ble(0x008274C8, bornes_ble[3], ((UC_ARM_REG_R6, BATTERIE), (UC_ARM_REG_R4, INSTANTANE)))
+            bloc_ble(0x00826A16, bornes_ble[4], ((UC_ARM_REG_R4, INSTANTANE), (UC_ARM_REG_R0, CACHE)))
+            assert thumb.cpu.mem_read(INSTANTANE, 0x50) == instantane[:0x43] + indice + instantane[0x44:]
+            assert thumb.cpu.mem_read(CACHE, 0x50) == cache[:0x37] + indice + cache[0x38:]
+            thumb.cpu.mem_write(DEMANDE, pack("<HHII", 3, 12, 0, 0))
+            thumb.run(0x0081C256, DEMANDE)
+            assert thumb.cpu.mem_read(OBJET, 9) == indice + bytes(7) + b"\x80"
     finally:
         for unite, crochet in crochets:
             unite.cpu.hook_del(crochet)

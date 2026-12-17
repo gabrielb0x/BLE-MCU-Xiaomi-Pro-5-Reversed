@@ -27,7 +27,7 @@ La décompression Thumb à `0x0800352A` restaure deux tables de descripteurs de 
 | Groupe interne | Descripteur RAM | Source et taille | Rapport avec la capacité |
 | --- | --- | --- | --- |
 | `0x94` | `0x200003C4` | `0x20000FD3`, 20 octets | Contient la référence et le restant à `+8` et `+12`, sur 32 bits little-endian. |
-| `0x45` | `0x2000083C` | `0x20001077`, 13 octets | Contient les cycles à `+0`, le restant divisé par dix à `+2` et la référence corrigée divisée par dix à `+4`. Trois demi-mots en ordre poids fort d’abord. |
+| `0x45` | `0x2000083C` | `0x20001077`, 13 octets | Contient les cycles à `+0`, le restant divisé par dix à `+2` et la référence corrigée divisée par dix à `+4`. Trois demi-mots en ordre poids fort d’abord. Le dernier octet à `+12` contient [l’estimation de santé `batSOH`](sante-batterie-bms.md). |
 | `0x60` | `0x200008C8` | `0x20001084`, 10 octets | Deux cumuls de décharge, un compteur d’événements, un octet dérivé et le demi-mot de capacité de référence. |
 | `0x61` | `0x200008DC` | `0x200000F0`, 8 octets | Les six premiers octets décomposent une durée pondérée sous condition thermique. Le dernier demi-mot donne une durée de charge sous condition thermique, en secondes nominales, plafonnée à 65 000. |
 
@@ -77,7 +77,7 @@ Les deux premiers champs ont des équivalents dans la télémétrie du 5 Plus. L
 
 ## Comparaisons
 
-Le banc confirme quatre descripteurs d’origine et compare 69 732 cas C/Thumb. Les 65 536 coefficients 16 bits couvrent la multiplication, l’arrondi, la mise à jour des deux capacités et le miroir de la référence. Les 4 196 projections de la plage `0x080156DA–0x08015726` vérifient les six octets produits et la préservation des sept octets suivants. Les entrées sont synthétiques. [Vérificateur](verifier_capacite_publiee_bms.py)
+Le banc confirme quatre descripteurs d’origine et compare 78 819 cas C/Thumb. Les 65 536 coefficients 16 bits couvrent la multiplication, l’arrondi, la mise à jour des deux capacités et le miroir de la référence. Les 4 196 projections de la plage `0x080156DA–0x08015726` vérifient les six octets produits et la préservation des sept octets suivants. Les 9 087 cas restants comparent l’indice de santé et les transitions du compteur de référence. Les entrées sont synthétiques. [Vérificateur](verifier_capacite_publiee_bms.py)
 
 ```powershell
 zig cc -std=c11 -O2 -Wall -Wextra -Werror -shared '-Wl,--export-all-symbols' analyse-mcu/capacite_publiee_bms.c -o "$env:TEMP/pro5-bms-capacite-publiee.dll"

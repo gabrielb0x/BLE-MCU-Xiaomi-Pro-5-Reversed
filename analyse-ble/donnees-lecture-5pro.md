@@ -26,7 +26,7 @@ Le rapport sur changement à `0x0081CD0C` couvre les services 1 et 2 en entier e
 | **1/6 · Puissance** | Produit de la tension et de la magnitude du courant, en centièmes de watt. Pour retrouver le sens du flux, consulter aussi `batCurrent`. |
 | **3/2 et 3/3 · Températures** | Deux valeurs signées distinctes. La première provient du bloc batterie, la seconde du premier octet thermique du groupe moteur. |
 | **3/11 · Cycles** | Le BMS cumule la variation absolue de l’estimation de charge. Un total de 200 points de pourcentage représente un cycle équivalent charge plus décharge. Son mot série est sur 16 bits. Le BLE n’en publie que l’octet bas, donc un retour de 255 à 0 est possible. |
-| **3/12 · Santé estimée** | Pourcentage estimé par le BMS. Le producteur analysé mélange deux coefficients bornés avec des coefficients de pondération complémentaires, puis ramène le résultat entre 30 et 100. |
+| **3/12 · Santé estimée** | Indice entier entre 30 et 100. Le BMS combine un coefficient de capacité et une décote issue des cycles équivalents, selon un poids qui évolue au fil des calculs. [Formule et transport de `batSOH`](../analyse-mcu/sante-batterie-bms.md) |
 | **4/7 et 4/8 · Métadonnées brutes** | Chaînes de 20 et 16 caractères hexadécimaux minuscules, dans l’ordre des octets reçus. Le dernier demi-mot de 4/7 (octets 8–9, poids fort d’abord) vaut la référence fixe de 10 000 mAh divisée par dix. La lecture 4/8 contient deux compteurs liés aux températures de la batterie. |
 
 ### Décoder les compteurs thermiques de 4/8
