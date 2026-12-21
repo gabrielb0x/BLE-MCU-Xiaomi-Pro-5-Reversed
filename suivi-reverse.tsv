@@ -179,3 +179,13 @@ MCU BMS	comparee	0x08006D48 0x0801537C 0x0800352A 0x0800783C	analyse-mcu/courant
 MCU BMS	relue	0x080042F4 0x08014444 0x080149B4 0x0800ABEC	analyse-mcu/courant-publie-bms.md
 MCU BMS	comparee	0x080132BC 0x080194FC 0x0801537C	analyse-mcu/variation-tension-bms.md
 MCU BMS	relue	0x08012A20 0x08005168 0x080130FC 0x0800EE68 0x08014530 0x08007134 0x080129C4	analyse-mcu/variation-tension-bms.md
+RomPatch 1	comparee	0x000004CA	analyse-ble/intervalles-rompatch.md
+RomPatch 2	comparee	0x00218980 0x00218462	analyse-ble/intervalles-rompatch.md
+RomPatch 2	relue	0x00218A16	analyse-ble/intervalles-rompatch.md
+AppPatch	comparee	0x0081427E 0x008136F8 0x008140F4 0x0080ED9E 0x0081A6B2	analyse-ble/indicateurs-gpio.md
+AppPatch	entree_comparee	0x00812320	analyse-ble/mesures-electriques.md
+AppPatch	comparee	0x00827242 0x008268AC 0x0081C256 0x0081B7C8	analyse-ble/mesures-electriques.md
+MCU BMS	comparee	0x08007134 0x080129C4 0x08006D48 0x0801537C	analyse-ble/mesures-electriques.md
+MCU moteur	comparee	0x5160 0x7978	analyse-ble/mesures-electriques.md
+MCU BMS	comparee	0x0800B57C 0x0800B490 0x0801537C	analyse-mcu/consommation-cumulee-bms.md
+MCU BMS	relue	0x08014530 0x080148E4	analyse-mcu/consommation-cumulee-bms.md

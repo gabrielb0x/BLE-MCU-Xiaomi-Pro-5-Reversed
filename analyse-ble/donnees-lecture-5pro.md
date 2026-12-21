@@ -22,8 +22,8 @@ Le rapport sur changement à `0x0081CD0C` couvre les services 1 et 2 en entier e
 | --- | --- |
 | **1/2 · Niveau** | Pourcentage de charge. |
 | **1/3 · Capacité restante** | Estimation en mAh, par pas de 10. C’est une mesure distincte du pourcentage et du courant. Le code de trajet réutilise la même grandeur pour son calcul de consommation par distance. |
-| **1/4 et 1/5 · Tension et courant** | Les valeurs construites à partir du cache correspondent à des centièmes de volt et d’ampère. Le signe du courant est repris d’un drapeau séparé. Le courant provient d’une [moyenne glissante sur dix échantillons du BMS](../analyse-mcu/courant-publie-bms.md). |
-| **1/6 · Puissance** | Produit de la tension et de la magnitude du courant, en centièmes de watt. Pour retrouver le sens du flux, consulter aussi `batCurrent`. |
+| **1/4 et 1/5 · Tension et courant** | Les valeurs construites à partir du cache correspondent à des centièmes de volt et d’ampère. Le signe BLE est positif en décharge, négatif en charge. Le courant provient d’une [moyenne glissante sur dix échantillons du BMS](../analyse-mcu/courant-publie-bms.md). |
+| **1/6 · Puissance** | Produit de la tension et de la magnitude du courant, en centièmes de watt. Pour retrouver le sens du flux, consulter aussi `batCurrent`. [Calcul et quantification](mesures-electriques.md) |
 | **3/2 et 3/3 · Températures** | Deux valeurs signées distinctes. La première provient du bloc batterie, la seconde du premier octet thermique du groupe moteur. |
 | **3/11 · Cycles** | Le BMS cumule la variation absolue de l’estimation de charge. Un total de 200 points de pourcentage représente un cycle équivalent charge plus décharge. Son mot série est sur 16 bits. Le BLE n’en publie que l’octet bas, donc un retour de 255 à 0 est possible. |
 | **3/12 · Santé estimée** | Indice entier entre 30 et 100. Le BMS combine un coefficient de capacité et une décote issue des cycles équivalents, selon un poids qui évolue au fil des calculs. [Formule et transport de `batSOH`](../analyse-mcu/sante-batterie-bms.md) |
@@ -46,13 +46,13 @@ La propriété **4/7** suit le même principe. Décoder les 20 caractères hexad
 
 | Octets | Valeur transmise |
 | --- | --- |
-| 0 à 2 | Les 24 bits bas d’un cumul BMS de décharge, divisé par deux et arrondi vers le haut pour les valeurs impaires. |
-| 3 à 4 | Les 16 bits bas d’un second cumul de décharge, divisé par 1 000 et arrondi à l’entier le plus proche, la moitié vers le haut. |
+| 0 à 2 | Les 24 bits bas de l’énergie cumulée en décharge, en Wh selon la cadence nominale. L’arrondi utilise le total interne en demi-Wh. |
+| 3 à 4 | Les 16 bits bas de la quantité cumulée en décharge, en Ah selon la cadence nominale, arrondie à l’entier le plus proche, la moitié vers le haut. |
 | 5 à 6 | Un demi-mot recopié depuis un compteur BMS, homologue au compteur de décharges excessives de la 5 Plus. |
 | 7 | L’octet bas d’un indice de baisse de tension des cellules, borné entre 120 et 10 000, puis divisé par 40. Le résultat peut redescendre quand l’octet bas reboucle. [Origine de l’indice](../analyse-mcu/variation-tension-bms.md) |
 | 8 à 9 | La référence de capacité fixe divisée par dix. Ce firmware prépare 1 000 pour une référence de 10 000 mAh. |
 
-La 5 Plus expose les deux premiers cumuls sous des noms distincts. Dans la 5 Pro, le premier additionne une grandeur liée au produit de la tension et du courant, le second une grandeur liée à la magnitude du courant. Leurs échelles physiques complètes et l’interprétation physique de l’indice de baisse de tension restent ouvertes. [Production des métadonnées dans le BMS](../analyse-mcu/capacite-publiee-bms.md#cumuls-de-décharge-et-les-dix-octets-de-métadonnées) · [Propriétés de la 5 Plus](comparaison-serie-5.md#5-plus-propriétés-supplémentaires-de-batterie)
+La 5 Plus expose les deux premiers cumuls sous des noms distincts. Dans la 5 Pro, les diviseurs d’intégration et la cadence prévue établissent les unités Wh et Ah de leur projection. La précision sur carte et l’interprétation physique de l’indice de baisse de tension restent ouvertes. [Calcul des deux cumuls](../analyse-mcu/consommation-cumulee-bms.md) · [Production des métadonnées dans le BMS](../analyse-mcu/capacite-publiee-bms.md#cumuls-de-décharge-et-les-dix-octets-de-métadonnées) · [Propriétés de la 5 Plus](comparaison-serie-5.md#5-plus-propriétés-supplémentaires-de-batterie)
 
 Le groupe **4/1 à 4/4** force un terminateur après respectivement 6, 18, 4 et 20 octets réservés. En **4/1**, le BMS décompose un demi-mot issu du bloc de paramètres persistants en trois champs de 7, 4 et 5 bits. Les 65 536 valeurs du demi-mot ont été vérifiées sur le rappel Thumb à `0x08007774`. Le BLE formate les trois champs avec `%02d%02d%02d`. Ce découpage est compatible avec une date empaquetée. L’événement auquel elle correspond et l’année de référence restent à identifier. Le code de version BLE en **4/5** vient d’une chaîne composée ailleurs dans l’AppPatch. Pour les mesures de détail comme la tension de chaque cellule, le moteur a un chemin intercartes. Le récepteur série ordinaire de ce BLE écarte les réponses de détail examinées. [Relevés batterie](preuves-rea-lectures-diagnostic-batterie.json) · [Raccord de la capacité](capacite-restante.md) · [Mesures intercartes](../analyse-mcu/diagnostic-cellules-sondes.md)
 

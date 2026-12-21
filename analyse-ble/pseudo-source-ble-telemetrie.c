@@ -40,7 +40,9 @@ uint16_t ble_decoder_capacite_restante(uint8_t octet_haut, uint8_t octet_bas)
 }
 
 /* 0x00827242, puis projection dans le cache à 0x008268AC.
- * Le MCU transmet la magnitude du courant et un indicateur de sens. */
+ * Le MCU transmet la magnitude du courant et un indicateur de sens.
+ * Le bit posé pour une moyenne négative du BMS donne un courant positif
+ * dans le BLE. Le signe est celui de la mesure BLE. */
 typedef struct {
     float tension_v;
     float courant_a;

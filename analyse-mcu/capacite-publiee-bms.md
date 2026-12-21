@@ -67,13 +67,13 @@ Une seule plage thermique doit correspondre. En état BMS 0, chaque passage admi
 
 | Octets | Calcul avant copie |
 | --- | --- |
-| 0–2 | `0x0800B57C` cumule un produit de la somme des tensions de cellule par une magnitude de courant en décharge. Le producteur des métadonnées divise ce cumul par deux, arrondit vers le haut s’il est impair et conserve 24 bits. Le calcul est compatible avec un cumul d’énergie. |
-| 3–4 | `0x0800B490` cumule des mesures de magnitude de courant dans la même classe de décharge. Le producteur des métadonnées divise le cumul par 1 000, ajoute un si le reste atteint 500, puis conserve 16 bits. Le calcul est compatible avec un cumul de quantité de charge déchargée. |
+| 0–2 | `0x0800B57C` cumule l’énergie en décharge en demi-Wh à cadence nominale. Le producteur des métadonnées divise ce cumul par deux, arrondit vers le haut s’il est impair et conserve 24 bits en Wh. |
+| 3–4 | `0x0800B490` cumule la quantité en décharge en mAh à cadence nominale. Le producteur des métadonnées divise le cumul par 1 000, ajoute un si le reste atteint 500, puis conserve 16 bits en Ah. |
 | 5–6 | Copie des 16 bits de `0x20000FAA`. Le firmware 5 Plus publie le champ homologue sous le nom `Bat_Over_Dis_Times`. |
 | 7 | Le BMS borne le mot `0x20000F81` entre 120 et 10 000, conserve l’octet bas et divise cet octet par 40. Le mot vient d’un [indice de baisse de la somme des tensions des cellules](variation-tension-bms.md). |
 | 8–9 | Quotient entier par dix de la référence fixe en `0x20000FD7`, soit 1 000 pour la référence de 10 000 mAh. |
 
-Les deux premiers champs ont des équivalents dans la télémétrie du 5 Plus. L’analyse a établi leur calcul brut et leur largeur. Leur échelle physique complète reste ouverte. Deux comparaisons Thumb sur données synthétiques ont vérifié **504** et **4 228** projections, dont les seuils d’arrondi et de plafonnement, les troncatures et les octets voisins. [Raccord avec le BLE du 5 Plus](comparaison-serie-5.md#batterie-et-format-des-mesures) · [Désassemblage](preuves-rea-duree-conditionnee-bms.json)
+Les deux premiers champs ont des équivalents dans la télémétrie du 5 Plus. Les unités Wh et Ah sont établies à partir des diviseurs et de la cadence nominale. Leur précision physique reste à mesurer sur batterie. Deux comparaisons Thumb sur données synthétiques ont vérifié **504** et **4 228** projections, dont les seuils d’arrondi et de plafonnement, les troncatures et les octets voisins. [Intégration des cumuls](consommation-cumulee-bms.md) · [Raccord avec le BLE du 5 Plus](comparaison-serie-5.md#batterie-et-format-des-mesures) · [Désassemblage](preuves-rea-duree-conditionnee-bms.json)
 
 ## Comparaisons
 
