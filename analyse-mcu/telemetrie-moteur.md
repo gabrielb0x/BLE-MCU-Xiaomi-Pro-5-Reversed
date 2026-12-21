@@ -75,7 +75,7 @@ Le parcours des six valeurs dans le cache du moteur et les tests de copie des m�
 | --- | --- |
 | Niveau batterie | `0x5160` borne la valeur reçue à 100. `0x7978` reprend ce niveau. Côté BLE, le chemin alimente `electricity` et la jauge. |
 | Tension | Demi-mot repris puis converti côté BLE avec un facteur 0,001. |
-| Courant | Demi-mot dont un bit indique le sens. Côté BLE, la magnitude est mise à l’échelle avec un facteur 0,01 et le signe est rétabli pour `batCurrent`. |
+| Courant | Demi-mot dont un bit indique le sens. Le BMS publie une [moyenne des dix dernières mesures](courant-publie-bms.md). Côté BLE, la magnitude est mise à l’échelle avec un facteur 0,01 et le signe est rétabli pour `batCurrent`. |
 | Puissance | Produit de la tension et de la magnitude du courant calculé côté BLE. |
 | Température batterie | Octet à indicateur de signe, repris dans `batTemp`. |
 | Autres états et mesures | Un octet d’état et un demi-mot auxiliaire complètent les champs précédents. Le BLE décompose aussi des groupes d’indicateurs, dont le sens exact de certains bits reste ouvert. |

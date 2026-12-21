@@ -24,7 +24,7 @@ Le calcul d’estimation utilise une capacité de référence et le code du traj
 | --- | --- |
 | `batSoc` | Capacité restante estimée, en mAh, publiée par pas de 10. |
 | `electricity` | Niveau affiché en pourcentage. |
-| `batCurrent` | Courant instantané signé. L’échelle du cache est le centième d’ampère. |
+| `batCurrent` | Courant signé, [moyenné sur dix échantillons dans le BMS](../analyse-mcu/courant-publie-bms.md). L’échelle du cache est le centième d’ampère. |
 | `remainMileage` | Autonomie estimée, calculée depuis le niveau de batterie. |
 
 ## Vérification hors matériel

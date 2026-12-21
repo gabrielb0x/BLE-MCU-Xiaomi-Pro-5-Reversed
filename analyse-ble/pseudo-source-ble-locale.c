@@ -36,3 +36,11 @@ uint32_t ble_descriptor_locale(const uint8_t *nom) /* 0x00834DCC */
 {
     return selectionner_descriptor(nom, UINT32_C(0x00839EF0));
 }
+
+/* Partie locale de l'initialisation 0x0080E4A0. Les deux autres
+   auxiliaires de démarrage sont indépendants de ces pointeurs. */
+void ble_initialiser_locale(uint32_t *classes, uint32_t *numerique)
+{
+    *classes = ble_descriptor_classes(NULL) + 1;
+    *numerique = ble_descriptor_locale(NULL);
+}

@@ -31,7 +31,7 @@ La décompression Thumb à `0x0800352A` restaure deux tables de descripteurs de 
 | `0x60` | `0x200008C8` | `0x20001084`, 10 octets | Deux cumuls de décharge, un compteur d’événements, un octet dérivé et le demi-mot de capacité de référence. |
 | `0x61` | `0x200008DC` | `0x200000F0`, 8 octets | Les six premiers octets décomposent une durée pondérée sous condition thermique. Le dernier demi-mot donne une durée de charge sous condition thermique, en secondes nominales, plafonnée à 65 000. |
 
-`0x0801537C` compose les trois derniers groupes. Le moteur lit le second demi-mot de `0x45` et le transmet au BLE. La multiplication par dix du BLE reconstitue la valeur dans la limite de la troncature du BMS. Le premier octet de niveau du bloc périodique reste la source de `electricity`, tandis que `batCurrent` mesure un courant instantané et `remainMileage` une distance estimée. Les deux derniers groupes appartiennent au chemin des métadonnées hexadécimales. [Télémétrie du MCU moteur](telemetrie-moteur.md) · [Télémétrie sortante du BLE](../analyse-ble/telemetrie-sortante.md)
+`0x0801537C` compose les trois derniers groupes. Le moteur lit le second demi-mot de `0x45` et le transmet au BLE. La multiplication par dix du BLE reconstitue la valeur dans la limite de la troncature du BMS. Le premier octet de niveau du bloc périodique reste la source de `electricity`, tandis que `batCurrent` provient d’une moyenne des dix dernières mesures de courant et `remainMileage` d’une distance estimée. Les deux derniers groupes appartiennent au chemin des métadonnées hexadécimales. [Courant publié](courant-publie-bms.md) · [Télémétrie du MCU moteur](telemetrie-moteur.md) · [Télémétrie sortante du BLE](../analyse-ble/telemetrie-sortante.md)
 
 ## Durée de charge sous condition thermique
 
@@ -70,7 +70,7 @@ Une seule plage thermique doit correspondre. En état BMS 0, chaque passage admi
 | 0–2 | `0x0800B57C` cumule un produit de la somme des tensions de cellule par une magnitude de courant en décharge. Le producteur des métadonnées divise ce cumul par deux, arrondit vers le haut s’il est impair et conserve 24 bits. Le calcul est compatible avec un cumul d’énergie. |
 | 3–4 | `0x0800B490` cumule des mesures de magnitude de courant dans la même classe de décharge. Le producteur des métadonnées divise le cumul par 1 000, ajoute un si le reste atteint 500, puis conserve 16 bits. Le calcul est compatible avec un cumul de quantité de charge déchargée. |
 | 5–6 | Copie des 16 bits de `0x20000FAA`. Le firmware 5 Plus publie le champ homologue sous le nom `Bat_Over_Dis_Times`. |
-| 7 | Le BMS borne le mot `0x20000F81` entre 120 et 10 000, conserve l’octet bas et divise cet octet par 40. Le sens du mot d’origine reste à attribuer. |
+| 7 | Le BMS borne le mot `0x20000F81` entre 120 et 10 000, conserve l’octet bas et divise cet octet par 40. Le mot vient d’un [indice de baisse de la somme des tensions des cellules](variation-tension-bms.md). |
 | 8–9 | Quotient entier par dix de la référence fixe en `0x20000FD7`, soit 1 000 pour la référence de 10 000 mAh. |
 
 Les deux premiers champs ont des équivalents dans la télémétrie du 5 Plus. L’analyse a établi leur calcul brut et leur largeur. Leur échelle physique complète reste ouverte. Deux comparaisons Thumb sur données synthétiques ont vérifié **504** et **4 228** projections, dont les seuils d’arrondi et de plafonnement, les troncatures et les octets voisins. [Raccord avec le BLE du 5 Plus](comparaison-serie-5.md#batterie-et-format-des-mesures) · [Désassemblage](preuves-rea-duree-conditionnee-bms.json)
