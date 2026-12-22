@@ -31,6 +31,25 @@ float ble_estimer_autonomie(uint8_t niveau_batterie)
     return ((float)niveau_batterie * 60.0f) / 100.0f + 0.5f;
 }
 
+/* 0x0082752C–0x0082754C. Deux multiplications binary64, puis binary32. */
+float ble_convertir_duree_trajet(float secondes)
+{
+    const double minutes = (double)secondes * 0.0167;
+    return (float)(minutes * 0.0167);
+}
+
+/* 0x00827512–0x0082752A. Distance interne en centièmes de km. */
+float ble_convertir_distance_trajet(float distance_centiemes)
+{
+    return (float)((double)distance_centiemes * 0.01);
+}
+
+/* Échelle commune du cache pour les mesures finies dans sa plage signée. */
+int32_t ble_cache_centiemes(float valeur)
+{
+    return (int32_t)(valeur * 100.0f);
+}
+
 /* 0x00812152–0x00812160. Le second demi-mot de la charge utile est
  * transmis par le BMS en dizaines d'unités. L'AppPatch rétablit l'échelle. */
 uint16_t ble_decoder_capacite_restante(uint8_t octet_haut, uint8_t octet_bas)
@@ -74,9 +93,9 @@ MesuresElectriquesBle ble_convertir_mesures_electriques(
 CacheElectriqueBle ble_alimenter_cache_electrique(MesuresElectriquesBle mesures)
 {
     const CacheElectriqueBle cache = {
-        .tension_en_centiemes = (int32_t)(mesures.tension_v * 100.0f),
-        .courant_en_centiemes = (int32_t)(mesures.courant_a * 100.0f),
-        .puissance_en_centiemes = (int32_t)(mesures.puissance_w * 100.0f),
+        .tension_en_centiemes = ble_cache_centiemes(mesures.tension_v),
+        .courant_en_centiemes = ble_cache_centiemes(mesures.courant_a),
+        .puissance_en_centiemes = ble_cache_centiemes(mesures.puissance_w),
     };
     return cache;
 }

@@ -27,7 +27,7 @@ La décompression Thumb à `0x0800352A` restaure deux tables de descripteurs de 
 | Groupe interne | Descripteur RAM | Source et taille | Rapport avec la capacité |
 | --- | --- | --- | --- |
 | `0x94` | `0x200003C4` | `0x20000FD3`, 20 octets | Contient la référence et le restant à `+8` et `+12`, sur 32 bits little-endian. |
-| `0x45` | `0x2000083C` | `0x20001077`, 13 octets | Contient les cycles à `+0`, le restant divisé par dix à `+2` et la référence corrigée divisée par dix à `+4`. Trois demi-mots en ordre poids fort d’abord. Le dernier octet à `+12` contient [l’estimation de santé `batSOH`](sante-batterie-bms.md). |
+| `0x45` | `0x2000083C` | `0x20001077`, 13 octets | Contient les cycles à `+0`, le restant divisé par dix à `+2` et la référence corrigée divisée par dix à `+4`. Les trois demi-mots suivants portent [deux durées horaires et la référence 54 600](age-batterie-bms.md). Les six demi-mots sont en ordre poids fort d’abord. Le dernier octet à `+12` contient [l’estimation de santé `batSOH`](sante-batterie-bms.md). |
 | `0x60` | `0x200008C8` | `0x20001084`, 10 octets | Deux cumuls de décharge, un compteur d’événements, un octet dérivé et le demi-mot de capacité de référence. |
 | `0x61` | `0x200008DC` | `0x200000F0`, 8 octets | Les six premiers octets décomposent une durée pondérée sous condition thermique. Le dernier demi-mot donne une durée de charge sous condition thermique, en secondes nominales, plafonnée à 65 000. |
 

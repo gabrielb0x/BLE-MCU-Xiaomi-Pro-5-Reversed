@@ -189,3 +189,11 @@ MCU BMS	comparee	0x08007134 0x080129C4 0x08006D48 0x0801537C	analyse-ble/mesures
 MCU moteur	comparee	0x5160 0x7978	analyse-ble/mesures-electriques.md
 MCU BMS	comparee	0x0800B57C 0x0800B490 0x0801537C	analyse-mcu/consommation-cumulee-bms.md
 MCU BMS	relue	0x08014530 0x080148E4	analyse-mcu/consommation-cumulee-bms.md
+AppPatch	comparee	0x00817898 0x008177B8 0x00817824 0x0081778A 0x00827242 0x008268AC 0x0081C256 0x0081B7C8 0x0081B8C8	analyse-ble/projection-trajet.md
+AppPatch	comparee	0x00834440 0x00834938 0x00834962 0x0082A6B8 0x00829770	analyse-ble/conversion-decimale.md
+MCU BMS	comparee	0x0800AA44 0x0800A938 0x0801537C	analyse-mcu/age-batterie-bms.md
+MCU BMS	relue	0x0800F670	analyse-mcu/age-batterie-bms.md
+MCU moteur	comparee	0x5160	analyse-mcu/age-batterie-bms.md
+AppPatch	comparee	0x0081213C	analyse-mcu/age-batterie-bms.md
+MCU BMS	comparee	0x0800E708	analyse-mcu/horloges-bms.md
+MCU BMS	relue	0x08005034 0x080050E0 0x08012CDC 0x0800E5B0 0x0800E4B4 0x0800E580 0x0800E598 0x08015148 0x0800B8C8 0x08005600	analyse-mcu/horloges-bms.md
