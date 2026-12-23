@@ -16,6 +16,13 @@ uint8_t ble_somme_telemetrie(const uint8_t *octets, uint16_t longueur)
     return somme;
 }
 
+/* 0x00827590–0x008275A8. État de mouvement publié dans l'instantané.
+ * La mesure instantanée est exprimée en dixièmes de km/h. */
+uint8_t ble_etat_mouvement(uint16_t vitesse_instantanee)
+{
+    return vitesse_instantanee > 3u ? 2u : 0u;
+}
+
 /* 0x00812458–0x00812474. L'unité du cache est le dixième de km/h. */
 uint16_t ble_corriger_vitesse_remontee(uint16_t mesure, uint16_t seuil_variante)
 {

@@ -1,0 +1,50 @@
+{
+  "origine": "xiaomi.scooter.5pro-mcu-0007.bin",
+  "image_bms": {
+    "base": "0x08002000",
+    "taille": "0x19800",
+    "sha256": "f60ef240f120317a2b9c02515ed3393a395e378ca039a7d86c0715a9533a46e3"
+  },
+  "releves": [
+    {
+      "evidence_id": "ev_56897a61e7acedd4a8cfefa3020dcc0de2696ab3656a1e3661c0a9de853836d0",
+      "sujet": "xiaomi.scooter.5pro-mcu-0007.bin",
+      "sha256": "ddcd65400c4fbdb45cb4cdbec2e812026d7bc6cb755fd9dd0180800caed5f9b8",
+      "fournisseur": {
+        "id": "rizin",
+        "name": "Rizin",
+        "version": "0.9.1"
+      },
+      "base_address": "0x08002000",
+      "commande": "pD 0xE @ 0x0800B16A",
+      "sortie": [
+        "            0x0800b16a      ldr   r0, [0x0800b3e4]                     ; [0x800b3e4:4]=0x20000f95",
+        "            0x0800b16c      ldrh.w r0, [r0, 0x15]",
+        "            0x0800b170      adds  r0, r0, 1",
+        "            0x0800b172      ldr   r1, [0x0800b3e4]                     ; [0x800b3e4:4]=0x20000f95",
+        "            0x0800b174      strh.w r0, [r1, 0x15]"
+      ]
+    },
+    {
+      "evidence_id": "ev_aab2ffcabc831395b8850490ff7a4f1f783e5bb13a282eec165add573376c56b",
+      "sujet": "xiaomi.scooter.5pro-mcu-0007.bin",
+      "sha256": "ddcd65400c4fbdb45cb4cdbec2e812026d7bc6cb755fd9dd0180800caed5f9b8",
+      "fournisseur": {
+        "id": "rizin",
+        "name": "Rizin",
+        "version": "0.9.1"
+      },
+      "base_address": "0x08002000",
+      "commande": "pD 0x10 @ 0x08015878",
+      "sortie": [
+        "            0x08015878      ldr   r0, [0x0801594c]                     ; [0x801594c:4]=0x20000f95",
+        "            0x0801587a      ldrh.w r0, [r0, 0x15]",
+        "            0x0801587e      asrs  r0, r0, 8",
+        "            0x08015880      strb  r0, [r1, 5]",
+        "            0x08015882      ldr   r0, [0x0801594c]                     ; [0x801594c:4]=0x20000f95",
+        "            0x08015884      ldrb  r0, [r0, 0x15]",
+        "            0x08015886      strb  r0, [r1, 6]"
+      ]
+    }
+  ]
+}

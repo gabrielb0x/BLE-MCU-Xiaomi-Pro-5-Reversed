@@ -1,0 +1,36 @@
+{
+  "source": "xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
+  "extracteur": "analyse-ble/extraire_apppatch.py",
+  "releves": [
+    {
+      "evidence_id": "ev_398d19ff06e27b9cc266f99f44fd8759c92a07d99034ca4e980a09c092ffa77c",
+      "sujet": "apppatch-0015.bin",
+      "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+      "fournisseur": {
+        "id": "rizin",
+        "name": "Rizin",
+        "version": "0.9.1"
+      },
+      "base_address": "0x0080E000",
+      "commande": "pD 8 @ 0x0081244E; pD 4 @ 0x00827342; pD 4 @ 0x0082749A; pD 24 @ 0x00827590; pD 8 @ 0x00826A2E",
+      "sortie": [
+        "            0x0081244e      ldrh.w r1, [r3, 9]",
+        "            0x00812452      rev16 r1, r1",
+        "            0x00812454      strh  r1, [r0, 0x12]",
+        "            0x00827342      mov.w sl, 2",
+        "            0x0082749a      mov.w r8, 0",
+        "            0x00827590      ldrh  r0, [r7, 0x12]",
+        "            0x00827592      cmp   r0, 3                                ; 3",
+        "        ,=< 0x00827594      bls   0x82759e",
+        "        |   0x00827596      mov   r0, sl",
+        "        |   0x00827598      strb.w sl, [r7, 0x1a]",
+        "       ,==< 0x0082759c      b     0x8275a4",
+        "       |`-> 0x0082759e      mov   r0, r8",
+        "       |    0x008275a0      strb.w r8, [r7, 0x1a]",
+        "       `--> 0x008275a4      strb.w r0, [r4, 0x34]",
+        "            0x00826a2e      ldrb.w r1, [r4, 0x34]",
+        "            0x00826a32      strb.w r1, [r0, 0x28]"
+      ]
+    }
+  ]
+}

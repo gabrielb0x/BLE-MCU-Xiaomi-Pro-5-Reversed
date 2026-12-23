@@ -24,7 +24,7 @@ Le rapport sur changement à `0x0081CD0C` couvre les services 1 et 2 en entier e
 | **1/3 · Capacité restante** | Estimation en mAh, par pas de 10. C’est une mesure distincte du pourcentage et du courant. Le code de trajet réutilise la même grandeur pour son calcul de consommation par distance. |
 | **1/4 et 1/5 · Tension et courant** | Les valeurs construites à partir du cache correspondent à des centièmes de volt et d’ampère. Le signe BLE est positif en décharge, négatif en charge. Le courant provient d’une [moyenne glissante sur dix échantillons du BMS](../analyse-mcu/courant-publie-bms.md). |
 | **1/6 · Puissance** | Produit de la tension et de la magnitude du courant, en centièmes de watt. Pour retrouver le sens du flux, consulter aussi `batCurrent`. [Calcul et quantification](mesures-electriques.md) |
-| **3/2 et 3/3 · Températures** | Deux valeurs signées distinctes. La première provient du bloc batterie, la seconde du premier octet thermique du groupe moteur. |
+| **3/2 et 3/3 · Températures** | Deux valeurs signées distinctes. `batTemp` représente la moyenne, le minimum ou le maximum des deux mesures thermiques du BMS, sélectionné en amont. `bodyTemp` provient du premier octet thermique du groupe moteur. [Origine et projection des températures](temperatures-publiees.md) |
 | **3/11 · Cycles** | Le BMS cumule la variation absolue de l’estimation de charge. Un total de 200 points de pourcentage représente un cycle équivalent charge plus décharge. Son mot série est sur 16 bits. Le BLE n’en publie que l’octet bas, donc un retour de 255 à 0 est possible. |
 | **3/12 · Santé estimée** | Indice entier entre 30 et 100. Le BMS combine un coefficient de capacité et une décote issue des cycles équivalents, selon un poids qui évolue au fil des calculs. [Formule et transport de `batSOH`](../analyse-mcu/sante-batterie-bms.md) |
 | **4/7 et 4/8 · Métadonnées brutes** | Chaînes de 20 et 16 caractères hexadécimaux minuscules, dans l’ordre des octets reçus. Le dernier demi-mot de 4/7 (octets 8–9, poids fort d’abord) vaut la référence fixe de 10 000 mAh divisée par dix. La lecture 4/8 contient deux compteurs liés aux températures de la batterie. |
@@ -48,7 +48,7 @@ La propriété **4/7** suit le même principe. Décoder les 20 caractères hexad
 | --- | --- |
 | 0 à 2 | Les 24 bits bas de l’énergie cumulée en décharge, en Wh selon la cadence nominale. L’arrondi utilise le total interne en demi-Wh. |
 | 3 à 4 | Les 16 bits bas de la quantité cumulée en décharge, en Ah selon la cadence nominale, arrondie à l’entier le plus proche, la moitié vers le haut. |
-| 5 à 6 | Un demi-mot recopié depuis un compteur BMS, homologue au compteur de décharges excessives de la 5 Plus. |
+| 5 à 6 | Compteur historique sur 16 bits des épisodes de sous-tension de cellule détectés par le moniteur BMS, avec un chemin de conservation persistante. [Identification dans la 5 Pro](../analyse-mcu/compteur-evenements-bms.md) |
 | 7 | L’octet bas d’un indice de baisse de tension des cellules, borné entre 120 et 10 000, puis divisé par 40. Le résultat peut redescendre quand l’octet bas reboucle. [Origine de l’indice](../analyse-mcu/variation-tension-bms.md) |
 | 8 à 9 | La référence de capacité fixe divisée par dix. Ce firmware prépare 1 000 pour une référence de 10 000 mAh. |
 
@@ -58,6 +58,8 @@ Le groupe **4/1 à 4/4** force un terminateur après respectivement 6, 18, 4 et 
 
 ## Trajets et entretien
 
+- **2/7 `driveState`** est l'indicateur de mouvement mesuré (0 au repos, 2 en mouvement). Il est dérivé de la mesure instantanée du moteur. [Classification et projection BLE](etat-mouvement.md)
+- **2/1 `speed`, 2/8 `driveTime`, 1/9 `currentMileage` et 2/9 `maxSpeed`** ont deux rythmes d'actualisation. Les trois premières lectures sont rafraîchies par tranches de distance et excluent les échantillons immobiles dans le calcul du trajet. `maxSpeed` peut diminuer dès un ralentissement. [Comparaison des lectures sur un trajet fictif](rythme-statistiques.md)
 - **6/1 à 6/5** donnent les emplacements 0–1, 2–3, 4–5, 6–7 et 8–9. Chaque entrée contient, dans l’ordre, la durée, la distance, la vitesse moyenne et une statistique de vitesse haute. Le cache multiplie chaque valeur par dix avant de l’écrire sur 16 bits. Pour une entrée qui tient dans 16 caractères, `0120002301860240` se lit comme 12 minutes, 2,3 km, 18,6 km/h de moyenne et 24,0 km/h pour la dernière statistique. La durée d’une archive est quantifiée à la minute et le maximum archivé à l’entier. Les fiches n’incluent ni date ni position GPS. [Production et rotation des archives](archives-trajets.md)
 - **3/7** combine l’état du rappel pneus, la période configurée et les jours restants. C’est un suivi calendaire. [Format et états du rappel](preferences-locales.md#configurer-le-rappel-dentretien-des-pneus)
 - **3/8** expose quatre octets de calendrier en huit caractères. Pour des demi-octets décimaux, on obtient `AAAAMMJJ`. Le firmware met à jour ces octets via le chemin du calendrier applicatif. Par exemple, la routine à `0x00812C1A` initialise les quatre octets à `20 21 08 31` en notation hexadécimale. Le getter ne calcule aucun âge du firmware. Quand le cache contient un demi-octet entre 10 et 15, l’ajout de `0x30` donne un caractère entre `:` et `?`. [Instructions du calendrier et du getter](preuves-rea-donnees-lecture-5pro.json)

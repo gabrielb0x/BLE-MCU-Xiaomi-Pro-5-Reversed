@@ -69,7 +69,7 @@ Une seule plage thermique doit correspondre. En état BMS 0, chaque passage admi
 | --- | --- |
 | 0–2 | `0x0800B57C` cumule l’énergie en décharge en demi-Wh à cadence nominale. Le producteur des métadonnées divise ce cumul par deux, arrondit vers le haut s’il est impair et conserve 24 bits en Wh. |
 | 3–4 | `0x0800B490` cumule la quantité en décharge en mAh à cadence nominale. Le producteur des métadonnées divise le cumul par 1 000, ajoute un si le reste atteint 500, puis conserve 16 bits en Ah. |
-| 5–6 | Copie des 16 bits de `0x20000FAA`. Le firmware 5 Plus publie le champ homologue sous le nom `Bat_Over_Dis_Times`. |
+| 5–6 | Copie des 16 bits du compteur historique des épisodes de sous-tension de cellule détectés par le moniteur du BMS. [Producteur et chemin de conservation](compteur-evenements-bms.md) |
 | 7 | Le BMS borne le mot `0x20000F81` entre 120 et 10 000, conserve l’octet bas et divise cet octet par 40. Le mot vient d’un [indice de baisse de la somme des tensions des cellules](variation-tension-bms.md). |
 | 8–9 | Quotient entier par dix de la référence fixe en `0x20000FD7`, soit 1 000 pour la référence de 10 000 mAh. |
 
