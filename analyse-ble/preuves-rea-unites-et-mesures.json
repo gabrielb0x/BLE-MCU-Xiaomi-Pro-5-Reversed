@@ -1,0 +1,64 @@
+{
+  "source": "xiaomi.scooter.5pro-ble-2.7.0_0015.bin",
+  "extracteur": "analyse-ble/extraire_apppatch.py",
+  "releves": [
+    {
+      "evidence_id": "ev_c165b6220f9bc591b05812b21027226d99d305d725e8ba3d3737d147440630e0",
+      "sujet": "apppatch-0015.bin",
+      "sha256": "95edba0d2d4a46405bfbb1a433b7ad4c1c72fc1787bc76eefe99a727c711bbae",
+      "fournisseur": {
+        "id": "rizin",
+        "name": "Rizin",
+        "version": "0.9.1"
+      },
+      "base_address": "0x0080E000",
+      "commande": "pD 28 @ 0x00813AF6; pD 16 @ 0x008275A8; pD 6 @ 0x008275E6; pD 8 @ 0x00826AEC; pD 12 @ 0x0082743C; pD 6 @ 0x008269BC; pD 16 @ 0x00826A80; pD 16 @ 0x00826AA0; pD 20 @ 0x00826A36",
+      "sortie": [
+        "        :   0x00813af6      ldr   r0, [0x00813ed8]                     ; [0x813ed8:4]=0x2086e0",
+        "        :   0x00813af8      ldrb  r1, [r0, 5]",
+        "        :   0x00813afa      ldr   r0, [0x00813edc]                     ; [0x813edc:4]=0x20826c",
+        "        :   0x00813afc      cmp   r1, 4                                ; 4",
+        "       ,==< 0x00813afe      beq   0x813b0c",
+        "       |:   0x00813b00      ldrb.w r1, [r0, 0x2d]",
+        "       |:   0x00813b04      movs  r0, 0",
+        "       |:   0x00813b06      pop.w {r3, r4, r5, r6, r7, lr}",
+        "       |`=< 0x00813b0a      b     0x8138be",
+        "       `--> 0x00813b0c      ldrb.w r1, [r0, 0x2e]",
+        "            0x00813b10      movs  r0, 4",
+        "            0x008275a8      ldr   r0, [0x008276a4]                     ; [0x8276a4:4]=0x2086e0",
+        "            0x008275aa      ldrb  r0, [r0, 5]",
+        "            0x008275ac      cmp   r0, 4                                ; 4",
+        "        ,=< 0x008275ae      beq   0x8275e6",
+        "        |   0x008275b0      ldrb.w r0, [r5, 0x2d]",
+        "        |   0x008275b4      strb.w r0, [r4, 0x47]",
+        "        :   0x008275e6      ldrb.w r0, [r5, 0x2e]",
+        "        `=< 0x008275ea      b     0x8275b4",
+        "            0x00826aec      ldrb.w r1, [r4, 0x47]",
+        "            0x00826af0      strb.w r1, [r0, 0x49]",
+        "            0x0082743c      ldrb.w r1, [r5, 0x40]",
+        "        ,=< 0x00827440      cbz   r1, 0x827444",
+        "        |   0x00827442      movs  r1, 1",
+        "        `-> 0x00827444      strb.w r1, [r4, 0x24]",
+        "            0x008269bc      ldrb.w r2, [r4, 0x24]",
+        "            0x008269c0      strb  r2, [r0, 0x18]",
+        "            0x00826a80      vldr  s2, [r4, 0x10]",
+        "            0x00826a84      vmul.f32 s2, s2, s1",
+        "            0x00826a88      vcvt.s32.f32 s2, s2",
+        "            0x00826a8c      vstr  s2, [r0, 4]",
+        "            0x00826aa0      vldr  s0, [r4, 0x30]",
+        "            0x00826aa4      vmul.f32 s0, s0, s1",
+        "            0x00826aa8      vcvt.s32.f32 s0, s0",
+        "            0x00826aac      vstr  s0, [r0, 0x24]",
+        "            0x00826a36      vldr  s2, [r4, 0x18]",
+        "            0x00826a3a      vldr  s1, [0x00826ba4]",
+        "            0x00826a3e      vmul.f32 s2, s2, s1",
+        "            0x00826a42      vcvt.s32.f32 s2, s2",
+        "            0x00826a46      vstr  s2, [r0, 0xc]"
+      ]
+    }
+  ],
+  "comparaisons_thumb": {
+    "combinaisons": 240,
+    "lectures_d_objet_par_cas": 5
+  }
+}

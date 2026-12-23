@@ -197,3 +197,4 @@ MCU moteur	comparee	0x5160	analyse-mcu/age-batterie-bms.md
 AppPatch	comparee	0x0081213C	analyse-mcu/age-batterie-bms.md
 MCU BMS	comparee	0x0800E708	analyse-mcu/horloges-bms.md
 MCU BMS	relue	0x08005034 0x080050E0 0x08012CDC 0x0800E5B0 0x0800E4B4 0x0800E580 0x0800E598 0x08015148 0x0800B8C8 0x08005600	analyse-mcu/horloges-bms.md
+AppPatch	comparee	0x00813984 0x00827242 0x008268AC 0x0081C256 0x0081B7C8 0x0081B8C8 0x0081BAC4	analyse-ble/reglages-affichage-application.md

@@ -11,6 +11,8 @@ L’AppPatch `2.7.0_0015` traite un rappel calendaire d’entretien des pneus et
 
 `0x00813AF6` sélectionne le champ `+0x2E` pour la variante de présentation 4 et `+0x2D` dans les autres cas. Le facteur de `0x008138BE` vaut environ 0,621 si le champ vaut zéro, et exactement 1 sinon. Au démarrage, `0x0081154E` relit les deux emplacements via `0x00818398` et `0x00818794`. Le réglage change le rendu local des chiffres et du témoin d’unité. [Calcul des glyphes](utilitaires-instantane.md#deux-glyphes-dans-la-vue-locale)
 
+Les lecteurs de l’instantané sélectionnent le même champ pour la préférence d’unité. Les distances du trajet, du cumul et de l’autonomie conservent leur échelle métrique sous les deux unités d’affichage. La présence de cette préférence dans le menu actuel reste à confirmer. [Comparaison avec Xiaomi Home et essais du rendu](reglages-affichage-application.md)
+
 ## Configurer le rappel d’entretien des pneus
 
 Sur la **Xiaomi Electric Scooter 5 Pro**, `tyreKeepDate` se lit et s’écrit dans la session BLE Mi appairée, avec **SIID `3` et PIID `7`**. La valeur est de type texte. Le rappel indique quand contrôler les pneus selon un calendrier. La pression réelle se mesure au manomètre. [Relevés du rappel](preuves-rea-rappel-pneus.json)

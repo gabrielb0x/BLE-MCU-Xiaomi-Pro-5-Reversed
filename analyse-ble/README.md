@@ -3,7 +3,7 @@
 | Pour étudier | Point d’entrée |
 | --- | --- |
 | Les images et leurs rôles | [Architecture de l’AppPatch et du RomPatch](architecture-ble.md) · [Conteneur BLE](format-conteneur.md) |
-| Les réglages locaux et le diagnostic de production | [Unités et rappel d’entretien des pneus](preferences-locales.md) · [État FactoryTest et lectures de contrôle](factory-test.md) |
+| Les réglages locaux et le diagnostic de production | [Unités et rappel d’entretien des pneus](preferences-locales.md) · [Réglages d’affichage et Xiaomi Home](reglages-affichage-application.md) · [État FactoryTest et lectures de contrôle](factory-test.md) |
 | Les échanges et l’afficheur | [Catalogue des lectures 5 Pro](donnees-lecture-5pro.md) · [Télémétrie sortante](telemetrie-sortante.md) · [Capacité restante](capacite-restante.md) · [Mesures électriques](mesures-electriques.md) · [Lecture du cache](lecture-cache.md) · [Diagnostics](diagnostics.md) · [Vues et intensité de l’afficheur](selection-afficheur.md) · [Chiffres, jauge et changements d’unité](vues-locales.md) · [Indicateurs GPIO](indicateurs-gpio.md) |
 | Les autres modèles | [Comparaison des AppPatch de la série 5](comparaison-serie-5.md) · [Conteneurs de la série 5](../docs/COMPARAISON-SERIE-5.md) |
 | Les mesures et les statistiques | [Étalonnage analogique](etalon-analogique.md) · [Filtrage](filtrage-analogique.md) · [Trajet](trajet.md) · [Autonomie, consommation et durée](projection-trajet.md) · [Archives](archives-trajets.md) |
